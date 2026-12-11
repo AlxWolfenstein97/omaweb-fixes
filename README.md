@@ -127,6 +127,29 @@ before it uses a fix, so a bad fix is refused on both ends:
 - no backslash escapes, which could hide any of the above;
 - at most 256 KiB.
 
+## How fixes are chosen
+
+Fixes stay small. When a site looks wrong, look for the cause in this order,
+and stop at the first that fits:
+
+1. **The engine.** A bug or gap in OmaWeb or its Dark Reader patch fixes every
+   site at once (Dark Reader skipping `light-dark()` with hex colors, a style
+   for a browser add-on holding Dark Reader back). Those go to OmaWeb itself.
+2. **A pattern.** One fix for a shared tool covers every site using it: a
+   consent banner vendor, Google's Material buttons.
+3. **The engine choice for a site.** A header line, no CSS: `@engine reader`
+   with `@styles off`, `@remap on` or `@remap off`.
+4. **A few selectors** for one thing that's actually wrong, in the theme's
+   roles. Never a hand-written theme for a whole site: that's Catppuccin's
+   work, in [catppuccin/userstyles](https://github.com/catppuccin/userstyles).
+
+Pick colors from a reference, not from numbers alone:
+`python3 tools/compare.py <site>` shows the site in its own light and dark
+colors next to every engine. Map what the site means onto the roles: its
+raised surfaces onto surface0/1, an "on" control onto the accent, a
+destructive button onto red, a main button onto the accent with base text.
+Check the result the same way before pushing.
+
 ## Adding a fix
 
 Hand-written fixes go in `fixes/<site>.css`. Generated ones get a recipe in
