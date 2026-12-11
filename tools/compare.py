@@ -244,6 +244,18 @@ def main() -> int:
                          | {"palette": ((found[n].get(site) or {}).get("measure") or found[n].get(site) or {}).get("onPalette")}
                          for n in names}
         print(f"  {site}: {path.name if path else 'no shots'}")
+    # The skipped variants rest on styled(): a site it calls unstyled but that
+    # OmaWeb painted with a style means the skip hid something (the page-side
+    # engine guess can also mistake a site's own constructed sheets for a
+    # style, so it's a flag to look at, not a verdict).
+    if not args.all:
+        doubt = [s for s in sites if s not in keep
+                 and ((found.get("omaweb") or {}).get(s) or {}).get("engine") == "styles"]
+        if doubt:
+            print(f"compare: {len(doubt)} site(s) painted by a style that styled() missed; "
+                  f"recheck with --all: {' '.join(doubt)}")
+        for s in doubt:
+            summary[s]["doubt"] = "omaweb painted it with a style; the style variants were skipped"
     (out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     return 0
 
