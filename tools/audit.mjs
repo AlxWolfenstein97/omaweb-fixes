@@ -126,7 +126,20 @@ await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, dev
 
 const MEASURE = (rolesJson, dark) => {
   const roles = JSON.parse(rolesJson);
-  const parse = (c) => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[\s,\/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p[3] ?? 1 }; };
+  // Any CSS color (rgb, oklab, oklch, color(), ...) through a canvas, which
+  // hands back plain sRGB; the alpha is kept from the color's own text.
+  const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const parse = (c) => {
+    const m = c.match(/^rgba?\(([^)]+)\)$/);
+    if (m) { const p = m[1].split(/[\s,\/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p[3] ?? 1 }; }
+    if (!c || c === "transparent") return null;
+    const alpha = Number((c.match(/\/\s*([\d.]+)\s*\)$/) || [])[1] ?? 1);
+    ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = "#000"; ctx.fillStyle = c; ctx.globalAlpha = 1;
+    ctx.fillRect(0, 0, 1, 1);
+    const [r, g, b, a8] = ctx.getImageData(0, 0, 1, 1).data;  // already un-premultiplied
+    if (!a8) return null;
+    return { r, g, b, a: alpha };
+  };
   const hex = (h) => ({ r: parseInt(h.slice(1, 3), 16), g: parseInt(h.slice(3, 5), 16), b: parseInt(h.slice(5, 7), 16) });
   const palette = Object.values(roles).map(hex);
   const over = (c, under) => ({ r: c.r * c.a + under.r * (1 - c.a), g: c.g * c.a + under.g * (1 - c.a), b: c.b * c.a + under.b * (1 - c.a), a: 1 });
