@@ -6,7 +6,7 @@
 /* The common consent tools (OneTrust, CookieYes, Cookiebot, Didomi,
    Quantcast, Osano, Google's Funding Choices) paint their own white panels over pages a Catppuccin
    style already themes. Same look everywhere: a raised panel, theme text,
-   the accent for the main button. Only ever used where a style paints. */
+   the accent for the main button. Used where a style or the remap paints. */
 
 #onetrust-banner-sdk, #onetrust-pc-sdk, #onetrust-banner-sdk .ot-sdk-container,
 #onetrust-button-group-parent, #onetrust-pc-sdk .ot-pc-footer,

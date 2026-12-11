@@ -26,8 +26,9 @@ html[dark] {
 - **`@match`** works like Stylus and the Catppuccin styles: `domain`,
   `prefix`, `url` or `regexp`, one per line, as many as needed.
 - **`@engine`** says which pages the fix belongs to: `styles` (pages a
-  Catppuccin style paints), `reader` (pages under Dark Reader's engine) or
-  `any`.
+  Catppuccin style paints, and from OmaWeb 1.4.2 pages the remap paints),
+  `remap` (remapped pages only, OmaWeb 1.4.2 and later), `reader` (pages
+  under Dark Reader's engine) or `any`.
 - **Colors are roles, never values.** `var(--omaweb-base)`,
   `var(--omaweb-surface0)`, `var(--omaweb-text)`, `var(--omaweb-accent)` and
   the rest of Catppuccin's 26 names. OmaWeb fills them in from the current

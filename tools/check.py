@@ -5,7 +5,8 @@ before it uses a fix, so a fix that slips past this repo is still refused.
 A fix is plain CSS that only recolors:
 
 * a header naming the fix, where it applies (@match) and which engine's
-  pages it belongs to (@engine styles | reader | any);
+  pages it belongs to (@engine styles | remap | reader | any;
+  styles fixes also apply on remapped pages);
 * no way to load anything: no url(), image-set(), @import or @font-face, so a
   fix can't fetch a file or report which pages you visit;
 * nothing that runs code: no expression(), behavior, -moz-binding or
@@ -29,7 +30,7 @@ import sys
 from pathlib import Path
 
 MAX_BYTES = 256 * 1024
-ENGINES = {"styles", "reader", "any"}
+ENGINES = {"styles", "remap", "reader", "any"}
 MATCH_TYPES = {"domain", "prefix", "url", "regexp"}
 
 FORBIDDEN = [

@@ -77,7 +77,10 @@ const EXT = join(homedir(), ".local/share/omaweb/webext/OmaWeb");
 if (WEB) {
   mkdirSync(join(profile, "NativeMessagingHosts"), { recursive: true });
   const hostJson = join(homedir(), ".config/chromium/NativeMessagingHosts/io.github.alxwolfenstein97.omaweb.json");
-  writeFileSync(join(profile, "NativeMessagingHosts", "io.github.alxwolfenstein97.omaweb.json"), readFileSync(hostJson));
+  // AUDIT_HOST: another omaweb-host (a working copy) in place of the installed one.
+  const manifest = JSON.parse(readFileSync(hostJson, "utf8"));
+  if (process.env.AUDIT_HOST) manifest.path = process.env.AUDIT_HOST;
+  writeFileSync(join(profile, "NativeMessagingHosts", "io.github.alxwolfenstein97.omaweb.json"), JSON.stringify(manifest));
 }
 const chrome = spawn(BROWSER, [
   "--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
@@ -468,6 +471,8 @@ if (WEB) {
       else {
         await sleep(2000);  // a style's own check runs after load
         r.engine = await evaluate(`(${ENGINE.toString()})()`);
+        // AUDIT_EVAL: an expression to print per site, for debugging.
+        if (process.env.AUDIT_EVAL) console.log(JSON.stringify(await evaluate(process.env.AUDIT_EVAL)));
         const m = await evaluate(`(${MEASURE.toString()})(${JSON.stringify(JSON.stringify(roles))}, ${index.theme.mode !== "light"})`);
         Object.assign(r, { onPalette: m.onPalette, bright: m.bright, text: m.text, off: (m.off || []).slice(0, 4) });
         r.status = m.onPalette >= 0.85 && m.bright < 0.08 && m.text >= 0.6 ? "themed"
