@@ -89,6 +89,11 @@
       "status": "themed",
       "palette": 0.97,
       "note": "login page"
+    },
+    "chatgpt-signed-in": {
+      "status": "themed",
+      "palette": 1.0,
+      "note": "signed in, ChatGPT serves its older build, which the Catppuccin style still covers; the 'off' text was the theme's text color at 80% written as oklab(), which the check doesn't read yet. Colors only, no chats read."
     }
   }
 }
