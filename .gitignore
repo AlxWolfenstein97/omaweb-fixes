@@ -6,3 +6,5 @@ node_modules/
 *.tmp
 reports/**/*.png
 reports/**/suggest/
+reports/compare/
+reports/*/web/
