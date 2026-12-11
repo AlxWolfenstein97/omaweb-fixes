@@ -1,0 +1,33 @@
+/* ==OmaWebFix==
+@name Bing home page
+@match domain bing.com
+@engine styles
+==/OmaWebFix== */
+/* The Catppuccin style themes the results; the newer home page keeps a
+   white search box with black text, and Bing's cookie banner stays light. */
+#sb_form {
+  background-color: var(--omaweb-surface0) !important;
+  border-color: var(--omaweb-surface1) !important;
+}
+#sb_form textarea, #sb_form input, #sb_form .sb_form_ic {
+  background-color: transparent !important;
+  color: var(--omaweb-text) !important;
+}
+#sb_form textarea::placeholder { color: var(--omaweb-overlay1) !important; }
+#bnp_container {
+  background-color: var(--omaweb-mantle) !important;
+  color: var(--omaweb-text) !important;
+}
+#bnp_container div, #bnp_container span, #bnp_container p {
+  color: var(--omaweb-text) !important;
+}
+#bnp_container a { color: var(--omaweb-accent) !important; }
+#bnp_container button, #bnp_container a[role="button"],
+#bnp_container #bnp_btn_accept, #bnp_container #bnp_btn_reject,
+#bnp_container #bnp_btn_reject * {
+  background-color: var(--omaweb-surface0) !important;
+  color: var(--omaweb-text) !important;
+  border-color: var(--omaweb-surface2) !important;
+}
+#bnp_container #bnp_btn_accept { background-color: var(--omaweb-accent) !important; border-color: var(--omaweb-accent) !important; }
+#bnp_container #bnp_btn_accept, #bnp_container #bnp_btn_accept * { color: var(--omaweb-base) !important; }
