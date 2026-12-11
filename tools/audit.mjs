@@ -253,6 +253,8 @@ async function audit(style) {
   await sleep(800);
   const m = await evaluate(`(${MEASURE.toString()})(${JSON.stringify(JSON.stringify(roles))}, ${index.theme.mode !== "light"})`);
   Object.assign(m, await evaluate(`(${HITS.toString()})()`));
+  // AUDIT_EVAL: an extra expression to run on each page, for digging in.
+  if (process.env.AUDIT_EVAL) m.eval = await evaluate(process.env.AUDIT_EVAL).catch((e) => String(e));
   const shot = await send("Page.captureScreenshot", { format: "png" });
   writeFileSync(join(outDir, `${style.id}.png`), Buffer.from(shot.data, "base64"));
   const verdict = m.onPalette >= 0.85 && m.bright < 0.08 && m.text >= 0.6 ? "themed"
@@ -268,6 +270,7 @@ for (const [i, style] of styles.entries()) {
   results.push(r);
   const pct = (v) => (v == null ? "  -" : String(Math.round(v * 100)).padStart(3) + "%");
   console.log(`${String(i + 1).padStart(3)}/${styles.length} ${r.status.padEnd(8)} ${style.id.padEnd(28)} palette ${pct(r.onPalette)} bright ${pct(r.bright)} text ${pct(r.text)} hits ${pct(r.hits)} ${r.reason || (r.off || []).slice(0, 3).join(", ")}`);
+  if (r.eval !== undefined) console.log("        eval:", JSON.stringify(r.eval));
   if (r.gates?.length && process.env.AUDIT_VERBOSE) console.log(`        missing: ${r.gates.join(" | ")}`);
   if (i < styles.length - 1) await sleep(DELAY);
 }

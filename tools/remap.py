@@ -89,13 +89,31 @@ def hue_role(h: float) -> str:
     return "pink"
 
 
+def _position(l: float, bg_l: float, fg_l: float) -> float:
+    """Where a lightness sits between the site's background (0) and text (1)."""
+    return (l - bg_l) / (fg_l - bg_l) if fg_l != bg_l else 0.0
+
+
 def role_for(color: tuple[float, float, float, float], bg_l: float, fg_l: float) -> str:
     r, g, b, _a = color
     h, s, l = _hls(r, g, b)
     if s < 0.2 or l < 0.06 or l > 0.97:
-        t = (l - bg_l) / (fg_l - bg_l) if fg_l != bg_l else 0.0
-        return min(RAMP, key=lambda item: abs(item[1] - t))[0]
+        return min(RAMP, key=lambda item: abs(item[1] - _position(l, bg_l, fg_l)))[0]
     return hue_role(h)
+
+
+def tint_share(color: tuple[float, float, float, float], bg_l: float, fg_l: float) -> int | None:
+    """A colored surface close to the site's background (light blue on white,
+    deep blue on black) is a tint, not a color: the share of the role to mix
+    into the background, or None for a real color."""
+    r, g, b, _a = color
+    h, s, l = _hls(r, g, b)
+    if s < 0.2 or l < 0.06 or l > 0.97:
+        return None
+    t = _position(l, bg_l, fg_l)
+    if t >= 0.3:
+        return None
+    return 12 if t < 0.12 else 22
 
 
 def lightness(value: str) -> float:
@@ -105,12 +123,17 @@ def lightness(value: str) -> float:
     return _hls(*color[:3])[2]
 
 
-def remap_value(value: str, bg: str, fg: str) -> str | None:
+def remap_value(value: str, bg: str, fg: str, role: str | None = None) -> str | None:
     color = parse_color(value)
     if not color:
         return None
-    role = role_for(color, lightness(bg), lightness(fg))
+    bg_l, fg_l = lightness(bg), lightness(fg)
     alpha = color[3]
+    tint = None if role else tint_share(color, bg_l, fg_l)
+    role = role or role_for(color, bg_l, fg_l)
+    if tint:
+        mixed = f"color-mix(in srgb, var(--omaweb-{role}) {tint}%, var(--omaweb-base))"
+        return mixed if alpha >= 1 else f"rgb(from {mixed} r g b / {round(alpha, 3):g})"
     if alpha >= 1:
         return f"var(--omaweb-{role})"
     return f"rgb(from var(--omaweb-{role}) r g b / {round(alpha, 3):g})"
@@ -186,7 +209,9 @@ def build(css: str, recipe: dict) -> tuple[str, dict[str, int]]:
             value = found[var].get(name) or (found[var].get(spec["fallback"]) if spec.get("fallback") else None)
             if not value:
                 continue
-            mapped = remap_value(value, spec["background"], spec["text"])
+            # Hand-picked roles from the recipe win over the rules.
+            pinned = next((r for pat, r in (recipe.get("pins") or {}).items() if re.search(pat, var)), None)
+            mapped = remap_value(value, spec["background"], spec["text"], pinned)
             if mapped:
                 lines.append(f"  {var}: {mapped} !important;")
         counts[name] = len(lines)

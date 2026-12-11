@@ -1,0 +1,34 @@
+{
+  "name": "TabNews",
+  "description": "TabNews opens in its light mode, which the Catppuccin style doesn't cover (it themes the dark mode). The light mode's Primer color variables, mapped onto the theme's roles.",
+  "match": [
+    {
+      "type": "domain",
+      "value": "tabnews.com.br"
+    }
+  ],
+  "engine": "styles",
+  "source": {
+    "page": "https://www.tabnews.com.br/",
+    "stylesheet": "/_next/static/immutable/chunks/[A-Za-z0-9_-]+\\.css"
+  },
+  "variables": "^--[A-Za-z]",
+  "modes": {
+    "light": {
+      "from": [
+        "[data-color-mode=light][data-light-theme=light]"
+      ],
+      "selector": "[data-color-mode=light][data-light-theme=light]",
+      "background": "#ffffff",
+      "text": "#1f2328"
+    }
+  },
+  "pins": {
+    "^--header-bgColor": "mantle",
+    "^--header-fgColor-default": "text",
+    "^--header-fgColor-logo": "text",
+    "^--header-borderColor": "surface0",
+    "^--bgColor-muted$": "mantle",
+    "^--bgColor-inset$": "crust"
+  }
+}

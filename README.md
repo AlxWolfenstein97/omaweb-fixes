@@ -47,7 +47,13 @@ are generated instead of hand-written:
   every color onto a role: grays by where they sit between the site's
   background and text (base, surfaces, overlays, subtexts, text), colors by
   hue (red, peach, yellow, green, teal, then blues and purples on the accent,
-  as Catppuccin's styles put links, then pink), keeping transparency;
+  as Catppuccin's styles put links, then pink), keeping transparency. A
+  colored panel close to the site's background (light blue on white) is a
+  tint, not a color: it becomes a little of the role mixed into the theme's
+  background, so it stays a quiet panel in a dark theme;
+- a recipe can pin roles by hand (`"pins"`: TabNews's header is always
+  `mantle`), so the parts that matter look designed while the rest follows
+  the site;
 - a daily job reruns it and commits only when the site changed, so a
   reshuffle on the site's side is followed within a day.
 

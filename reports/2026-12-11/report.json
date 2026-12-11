@@ -1925,23 +1925,23 @@
       "id": "tabnews",
       "url": "https://tabnews.com.br/",
       "landed": "https://www.tabnews.com.br/",
-      "status": "broken",
+      "status": "themed",
       "title": "TabNews: Conteúdos para quem trabalha com Programação e Tecnologia",
       "host": "www.tabnews.com.br",
-      "onPalette": 0.0659432387312187,
-      "bright": 0.9340567612687813,
-      "sampled": 1198,
-      "text": 0.9361702127659575,
-      "textCount": 94,
-      "off": [
-        "#ffffff 93%",
-        "text #ffffff x5",
-        "text #1a7f37 x1"
-      ],
-      "hits": 0.02631578947368421,
-      "rules": 76,
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1199,
+      "text": 1,
+      "textCount": 91,
+      "off": [],
+      "hits": 0.05128205128205128,
+      "rules": 78,
       "gates": [
         ":root:has(div[data-color-mode=\"dark\"])"
+      ],
+      "eval": [
+        "TabNews\nRele rgb(205, 214, 244) on rgba(0, 0, 0, 0) @16,16 190w",
+        "Recentes rgb(205, 214, 244) on rgba(0, 0, 0, 0) @222,22 62w"
       ]
     },
     {
@@ -2150,7 +2150,7 @@
       "title": "YouTube",
       "host": "www.youtube.com",
       "onPalette": 1,
-      "bright": 0.004166666666666667,
+      "bright": 0,
       "sampled": 1200,
       "text": 1,
       "textCount": 34,
