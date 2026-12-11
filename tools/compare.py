@@ -222,7 +222,10 @@ def main() -> int:
     names = [n for n in args.variants.split(",") if n in VARIANTS]
     if not sites or not names:
         p.error("no sites or variants")
-    out = Path(args.out) if args.out else ROOT / "reports" / "compare" / datetime.date.today().isoformat()
+    # Absolute: the configs under it reach OmaWeb's host through the browser,
+    # which starts the host in another folder, where a relative path leads
+    # nowhere and the host falls back to the default engines.
+    out = (Path(args.out) if args.out else ROOT / "reports" / "compare" / datetime.date.today().isoformat()).resolve()
     out.mkdir(parents=True, exist_ok=True)
     keep = set(sites) if args.all else styled(sites)
     # Views run side by side (--jobs browsers at once; most of a page's time is
