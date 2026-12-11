@@ -20,6 +20,7 @@ it.
 
     python3 tools/compare.py bing.com voice.google.com
     python3 tools/compare.py --fixed              # every site a fix names
+    python3 tools/compare.py --styles             # every Catppuccin style's page
     python3 tools/compare.py --survey reports/<date>/web.json   # a whole audit
     python3 tools/compare.py --variants site-light,reader,omaweb example.com
 
@@ -81,6 +82,38 @@ def styled(sites: list[str]) -> set[str]:
     index.load()
     real = [b["matches"] for b in index.blocks if not b.get("fix") and not b.get("overlay")]
     return {s for s in sites if any(fixes.matches(f"https://{s}/", m) for m in real)}
+
+
+def style_sites() -> list[str]:
+    """One page per Catppuccin style in OmaWeb's index, picked as
+    tools/audit.mjs picks it: audit/pages.json first, then the main address
+    a regexp leads with, the shortest public domain, a prefix rule. Add-on
+    styles (no site of their own) and self-hosted ones are left out."""
+    index = json.loads((Path(os.environ.get("OMAWEB_INDEX") or HOME / ".local/share/omaweb/index.json")).read_text())
+    pages = json.loads((ROOT / "audit" / "pages.json").read_text())
+    out = []
+    for style in index.get("styles") or []:
+        entry = pages.get(style["id"]) or {}
+        if entry.get("skip") or style["id"] in ("shinigami-eyes", "indie-wiki-buddy"):
+            continue
+        url = entry.get("url")
+        rules = [m for b in style.get("blocks") or [] for m in b.get("matches") or []]
+        if not url:
+            for m in rules:
+                lead = m["type"] == "regexp" and re.match(r"^\^?https?(?:\??|\[s\]\?)?://((?:[a-z0-9-]|\\?\.)+)", m["value"], re.I)
+                if lead and not re.search(r"[*+?(\[]", lead[1]):
+                    url = "https://" + lead[1].replace("\\.", ".") + "/"
+                    break
+        if not url:
+            domains = sorted((m["value"].removeprefix("*.") for m in rules if m["type"] == "domain"
+                              and not re.search(r"example\.|localhost|\.local$|^\d", m["value"])), key=len)
+            url = f"https://{domains[0]}/" if domains else next(
+                (m["value"] for m in rules if m["type"] == "prefix" and m["value"].startswith("https://")), None)
+        if url:
+            site = re.sub(r"^https?://", "", url).rstrip("/")
+            if site not in out:
+                out.append(site)
+    return out
 
 
 def fixed_sites() -> list[str]:
@@ -169,6 +202,7 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("sites", nargs="*")
     p.add_argument("--fixed", action="store_true", help="every site a fix names")
+    p.add_argument("--styles", action="store_true", help="the page each Catppuccin style is for")
     p.add_argument("--survey", metavar="WEB_JSON", help="every reachable site in an audit web.json")
     p.add_argument("--all", action="store_true", help="run every variant on every site")
     p.add_argument("--variants", default=",".join(VARIANTS))
@@ -179,6 +213,8 @@ def main() -> int:
     p.add_argument("--delay", type=int, default=4000)
     args = p.parse_args()
     sites = args.sites + (fixed_sites() if args.fixed else [])
+    if args.styles:
+        sites += [s for s in style_sites() if s not in sites]
     if args.survey:
         sites += [r["site"] for r in json.loads(Path(args.survey).read_text())["results"]
                   if r.get("status") != "blocked" and r["site"] not in sites]
