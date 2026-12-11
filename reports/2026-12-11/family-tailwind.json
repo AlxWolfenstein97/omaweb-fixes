@@ -1,0 +1,102 @@
+{
+ "date": "2026-12-11",
+ "theme": "catppuccin",
+ "family": "tailwind",
+ "results": [
+  {
+   "site": "cloudflare.com",
+   "detected": 21,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.2355478861087144,
+    "text": 0.1111111111111111
+   },
+   "onPalette": 0.2355478861087144,
+   "bright": 0.010353753235547885,
+   "text": 0.1111111111111111,
+   "off": [
+    "#ff5e1f 75%",
+    "#fffbf5 1%",
+    "text #fffbf5 x7",
+    "text #f0e3de x7",
+    "text #ff5b66 x1",
+    "text #ff5e1f x1"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "anthropic.com",
+   "detected": 20,
+   "page": "light",
+   "before": {
+    "onPalette": 0.17857142857142858,
+    "text": 0.7058823529411765
+   },
+   "onPalette": 0.20833333333333334,
+   "bright": 0.7916666666666666,
+   "text": 0.7058823529411765,
+   "off": [
+    "#faf9f5 79%",
+    "text #faf9f5 x5"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "shopify.com",
+   "detected": 2,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.6308724832214765,
+    "text": 0
+   },
+   "onPalette": 0.6308724832214765,
+   "bright": 0.1610738255033557,
+   "text": 0.14285714285714285,
+   "off": [
+    "#000000 21%",
+    "#ffffff 16%",
+    "text #000000 x4",
+    "text #ffffff x2"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "linktr.ee",
+   "detected": 11,
+   "page": "light",
+   "before": {
+    "onPalette": 0.006688963210702341,
+    "text": 0.5
+   },
+   "onPalette": 0.07190635451505016,
+   "bright": 0.8461538461538461,
+   "text": 0.75,
+   "off": [
+    "#d2e823 85%",
+    "#780016 7%",
+    "#254f1a 2%",
+    "text #254f1a x2",
+    "text #f3f3f1 x1"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "nvidia.com",
+   "detected": 10,
+   "page": "dark",
+   "before": {
+    "onPalette": 0,
+    "text": 0.5652173913043478
+   },
+   "onPalette": 0.3034825870646766,
+   "bright": 0.6965174129353234,
+   "text": 0.6086956521739131,
+   "off": [
+    "#ffffff 70%",
+    "text #000000 x8",
+    "text #ffffff x1"
+   ],
+   "status": "broken"
+  }
+ ]
+}

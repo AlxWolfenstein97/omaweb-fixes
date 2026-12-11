@@ -13,7 +13,12 @@ A fix is plain CSS that only recolors:
 * no backslash escapes, which could hide any of the above;
 * at most 256 KiB.
 
-    python3 tools/check.py              # every file in fixes/
+A family (families/*.css, one style for every site on a framework) passes
+all of that, and is narrower still: its header names a @detect pattern, a
+plain regular expression over the root's variable names, and its rules may
+only set CSS variables, on the root, for a light or a dark page.
+
+    python3 tools/check.py              # every file in fixes/ and families/
     python3 tools/check.py FILE...
 """
 
@@ -81,12 +86,58 @@ def problems(text: str) -> list[str]:
     return found
 
 
+_FAMILY_HEADER = re.compile(r"^/\* ==OmaWebFamily==\n(.*?)\n==/OmaWebFamily== \*/\n", re.S)
+_FAMILY_SELECTOR = re.compile(r'^:root\[data-omaweb-page="(?:light|dark)"\]$')
+
+
+def family_problems(text: str) -> list[str]:
+    found = []
+    if len(text.encode("utf-8")) > MAX_BYTES:
+        found.append("larger than 256 KiB")
+    m = _FAMILY_HEADER.match(text)
+    if not m:
+        return found + ["missing the ==OmaWebFamily== header"]
+    meta = {}
+    for line in m.group(1).splitlines():
+        key, _, value = line.strip().partition(" ")
+        if key.startswith("@"):
+            meta[key[1:]] = value.strip()
+    if not meta.get("name"):
+        found.append("no @name")
+    detect = meta.get("detect", "")
+    if not detect or len(detect) > 300:
+        found.append("no @detect, or one over 300 characters")
+    else:
+        try:
+            re.compile(detect)
+        except re.error:
+            found.append("@detect is not a regular expression")
+    for pattern, label in FORBIDDEN:
+        if pattern.search(text[m.end():]):
+            found.append(f"uses {label}")
+    if text.count("{") != text.count("}"):
+        found.append("unbalanced braces")
+    body = re.sub(r"/\*.*?\*/", "", text[m.end():], flags=re.S)
+    for selector, block in re.findall(r"([^{}]*)\{([^{}]*)\}", body):
+        if not _FAMILY_SELECTOR.match(selector.strip()):
+            found.append(f"rule outside the root: {selector.strip()[:60]}")
+        for decl in filter(None, (d.strip() for d in block.split(";"))):
+            if not decl.startswith("--"):
+                found.append(f"sets more than variables: {decl[:60]}")
+                break
+    if re.sub(r"([^{}]*)\{([^{}]*)\}", "", body).strip():
+        found.append("text outside rules")
+    return found
+
+
 def main(argv: list[str]) -> int:
     root = Path(__file__).resolve().parents[1]
-    files = [Path(a) for a in argv] or sorted((root / "fixes").glob("*.css"))
+    files = [Path(a) for a in argv] or (sorted((root / "fixes").glob("*.css"))
+                                         + sorted((root / "families").glob("*.css")))
     bad = 0
     for path in files:
-        issues = problems(path.read_text(encoding="utf-8"))
+        text = path.read_text(encoding="utf-8")
+        issues = family_problems(text) if path.parent.name == "families" else problems(text)
         print(f"{'FAIL' if issues else 'ok  '} {path.name}" + (f": {'; '.join(issues)}" if issues else ""))
         bad += bool(issues)
     return 1 if bad else 0

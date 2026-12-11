@@ -355,6 +355,141 @@ async function audit(style) {
   return { id: style.id, url: target.url, landed: url.replace(/[?#].*/, ""), status: verdict, ...m };
 }
 
+// ------------------------------------------------------------------ families
+// AUDIT_FAMILY=tailwind node tools/audit.mjs site.com other.org ...
+// Visits each site as it is (no Catppuccin style), checks the family's
+// @detect against the root's variables, marks the page light or dark the
+// way OmaWeb does, applies the family and measures.
+
+const PAGE_MODE = () => {
+  const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const lum = (c) => {
+    ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = "#000"; ctx.fillStyle = c; ctx.fillRect(0, 0, 1, 1);
+    const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+    return a < 128 ? null : (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  };
+  const votes = [];
+  for (let y = 60; y < innerHeight; y += 120) for (let x = 40; x < innerWidth; x += 160) {
+    for (let el = document.elementFromPoint(x, y); el; el = el.parentElement) {
+      if (/^(IMG|VIDEO|CANVAS|SVG|PICTURE|IFRAME)$/i.test(el.tagName)) break;
+      const l = lum(getComputedStyle(el).backgroundColor);
+      if (l != null) { votes.push(l); break; }
+    }
+  }
+  if (!votes.length) votes.push(lum(getComputedStyle(document.documentElement).backgroundColor) ?? 1);
+  votes.sort((a, b) => a - b);
+  return votes[Math.floor(votes.length / 2)] >= 0.5 ? "light" : "dark";
+};
+
+const DETECT = (pattern) => {
+  const rx = new RegExp(pattern);
+  const cs = getComputedStyle(document.documentElement);
+  let n = 0;
+  for (let i = 0; i < cs.length; i++) if (cs[i].startsWith("--") && rx.test(cs[i])) n++;
+  return n;
+};
+
+// The live variables remap: every color variable on the root, read as the
+// browser sees it, mapped the way tools/remap.py maps a site's sheet:
+// grays by where they sit between the page and its text, colors by hue,
+// colors close to the page as tints.
+const VARS_REMAP = (pageMode) => {
+  const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const rgba = (c) => {
+    ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = "#0000"; ctx.fillStyle = c;
+    if (ctx.fillStyle === "rgba(0, 0, 0, 0)" && !/^(transparent|#0000(0000)?)$/.test(c.trim())) {
+      ctx.fillStyle = "#010203"; ctx.fillStyle = c; if (ctx.fillStyle === "#010203") return null;
+    }
+    ctx.fillRect(0, 0, 1, 1);
+    const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+    return { r, g, b, a: a / 255 };
+  };
+  const hsl = ({ r, g, b }) => {
+    r /= 255; g /= 255; b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+    if (!d) return { h: 0, s: 0, l };
+    const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    const h = (max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60;
+    return { h, s, l };
+  };
+  const RAMP = [["crust", -0.06], ["mantle", -0.03], ["base", 0], ["surface0", 0.1], ["surface1", 0.17], ["surface2", 0.25],
+    ["overlay0", 0.35], ["overlay1", 0.45], ["overlay2", 0.55], ["subtext0", 0.68], ["subtext1", 0.8], ["text", 1]];
+  const hue = (h) => h < 15 || h >= 345 ? "red" : h < 40 ? "peach" : h < 70 ? "yellow" : h < 165 ? "green" : h < 195 ? "teal" : h < 320 ? "accent" : "pink";
+  const bgL = pageMode === "light" ? 1 : 0.07, fgL = pageMode === "light" ? 0.1 : 0.93;
+  const cs = getComputedStyle(document.documentElement);
+  const out = [];
+  for (let i = 0; i < cs.length; i++) {
+    const name = cs[i];
+    if (!name.startsWith("--") || name.startsWith("--omaweb-")) continue;
+    const v = cs.getPropertyValue(name).trim();
+    if (!v || v.length > 80 || /var\(|,.*,.*,.*,/.test(v) || !/^(#|rgb|hsl|oklch|oklab|lab|lch|color\(|[a-z]+$)/i.test(v)) continue;
+    if (/^[a-z]+$/i.test(v) && !/^(white|black)$/i.test(v)) continue;
+    const c = rgba(v);
+    if (!c || c.a === 0) continue;
+    const { h, s, l } = hsl(c);
+    const t = (l - bgL) / (fgL - bgL);
+    let val;
+    if (s < 0.2 || l < 0.06 || l > 0.97) val = `var(--omaweb-${RAMP.reduce((a, b) => Math.abs(b[1] - t) < Math.abs(a[1] - t) ? b : a)[0]})`;
+    else if (t < 0.3) val = `color-mix(in srgb, var(--omaweb-${hue(h)}) ${t < 0.12 ? 12 : 22}%, var(--omaweb-base))`;
+    else val = `var(--omaweb-${hue(h)})`;
+    if (c.a < 0.999) val = `rgb(from ${val} r g b / ${Math.round(c.a * 1000) / 1000})`;
+    out.push(`${name}: ${val} !important`);
+  }
+  return { n: out.length, css: `:root { ${out.join("; ")} }` };
+};
+
+if (process.env.AUDIT_FAMILY) {
+  const name = process.env.AUDIT_FAMILY;
+  const live = name === "vars";
+  const css = live ? "" : readFileSync(join(ROOT, "families", `${name}.css`), "utf8");
+  const detect = live ? "^--" : css.match(/^@detect (\S+)$/m)[1];
+  const famDir = join(outDir, `family-${name}`);
+  mkdirSync(famDir, { recursive: true });
+  const out = [];
+  for (const [i, site] of want.entries()) {
+    let r = { site };
+    try {
+      await send("Page.navigate", { url: `https://${site}/` });
+      await waitFor("Page.loadEventFired", 25000);
+      await sleep(2500);
+      const head = await evaluate(`({ title: document.title, text: (document.body?.innerText || "").slice(0, 600) })`);
+      if (BLOCKED.test(head.title) || BLOCKED.test(head.text)) r.status = "blocked";
+      else {
+        r.detected = await evaluate(`(${DETECT.toString()})(${JSON.stringify(detect)})`);
+        r.page = await evaluate(`(${PAGE_MODE.toString()})()`);
+        const before = await evaluate(`(${MEASURE.toString()})(${JSON.stringify(JSON.stringify(roles))}, ${index.theme.mode !== "light"})`);
+        r.before = { onPalette: before.onPalette, text: before.text };
+        if (!r.detected) r.status = "not-detected";
+        else {
+          let sheet = css;
+          if (live) { const v = await evaluate(`(${VARS_REMAP.toString()})(${JSON.stringify(r.page)})`); sheet = v.css; r.remapped = v.n; }
+          await evaluate(`(() => { document.documentElement.setAttribute("data-omaweb-page", ${JSON.stringify(r.page)});
+            const s = document.createElement("style"); s.id = "omaweb-audit"; s.textContent = ${JSON.stringify(ROLES_CSS + "\n" + sheet)};
+            document.documentElement.appendChild(s); })()`);
+          await sleep(800);
+          const m = await evaluate(`(${MEASURE.toString()})(${JSON.stringify(JSON.stringify(roles))}, ${index.theme.mode !== "light"})`);
+          Object.assign(r, { onPalette: m.onPalette, bright: m.bright, text: m.text, off: m.off });
+          r.status = m.onPalette >= 0.85 && m.bright < 0.08 && m.text >= 0.6 ? "themed"
+            : m.onPalette >= 0.6 && m.bright < 0.25 ? "partial" : "broken";
+          const shot = await send("Page.captureScreenshot", { format: "png" });
+          writeFileSync(join(famDir, `${site}.png`), Buffer.from(shot.data, "base64"));
+        }
+      }
+    } catch (e) { r.status = "error"; r.reason = String(e.message || e).slice(0, 120); }
+    out.push(r);
+    const pct = (v) => (v == null ? "  -" : String(Math.round(v * 100)).padStart(3) + "%");
+    console.log(`${String(i + 1).padStart(3)}/${want.length} ${r.status.padEnd(12)} ${site.padEnd(26)} ${(r.page || "").padEnd(5)} vars ${String(r.remapped ?? r.detected ?? "-").padStart(3)} before ${pct(r.before?.onPalette)} after ${pct(r.onPalette)} bright ${pct(r.bright)} text ${pct(r.text)} ${(r.off || []).slice(0, 3).join(", ")}`);
+    if (i < want.length - 1) await sleep(DELAY);
+  }
+  writeFileSync(join(outDir, `family-${name}.json`), JSON.stringify({ date, theme: index.theme.name, family: name, results: out }, null, 1) + "\n");
+  const counts = {};
+  for (const r of out) counts[r.status] = (counts[r.status] || 0) + 1;
+  console.log(JSON.stringify(counts));
+  ws.close(); chrome.kill(); await sleep(500);
+  rmSync(profile, { recursive: true, force: true });
+  process.exit(0);
+}
+
 const styles = index.styles.filter((s) => !want.length || want.includes(s.id));
 const results = [];
 for (const [i, style] of styles.entries()) {

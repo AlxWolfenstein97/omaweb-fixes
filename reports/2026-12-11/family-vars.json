@@ -1,0 +1,1058 @@
+{
+ "date": "2026-12-11",
+ "theme": "catppuccin",
+ "family": "vars",
+ "results": [
+  {
+   "site": "google.com",
+   "detected": 118,
+   "page": "light",
+   "before": {
+    "onPalette": 0,
+    "text": 0.6774193548387096
+   },
+   "remapped": 72,
+   "onPalette": 0.9926131117266851,
+   "bright": 0,
+   "text": 0.967741935483871,
+   "off": [
+    "#0b57d0 1%",
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "cloudflare.com",
+   "detected": 432,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.2355478861087144,
+    "text": 0.1111111111111111
+   },
+   "remapped": 184,
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "amazonaws.com",
+   "detected": 1,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.8795454545454545,
+    "text": 0.5862068965517241
+   },
+   "remapped": 0,
+   "onPalette": 0.8795454545454545,
+   "bright": 0.12045454545454545,
+   "text": 0.5862068965517241,
+   "off": [
+    "#f9f8f6 9%",
+    "#ffffff 2%",
+    "#ff9900 1%",
+    "text #ffffff x8",
+    "#edeae1 1%",
+    "text #000000 x2",
+    "text #eaeded x1",
+    "text #0972d3 x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "youtube.com",
+   "detected": 1229,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.004166666666666667,
+    "text": 0.7941176470588235
+   },
+   "remapped": 584,
+   "onPalette": 0.9983333333333333,
+   "bright": 0.0016666666666666668,
+   "text": 1,
+   "off": [
+    "#f8f8f8 0%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "apple.com",
+   "detected": 99,
+   "page": "light",
+   "before": {
+    "onPalette": 0.017857142857142856,
+    "text": 0.5
+   },
+   "remapped": 44,
+   "onPalette": 0.49404761904761907,
+   "bright": 0.4642857142857143,
+   "text": 0.5,
+   "off": [
+    "#fafafc 46%",
+    "#0071e3 4%",
+    "text #ffffff x2"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "instagram.com",
+   "detected": 1666,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.9823008849557522,
+    "text": 0.525
+   },
+   "remapped": 718,
+   "onPalette": 0.9823008849557522,
+   "bright": 0,
+   "text": 0.525,
+   "off": [
+    "#133b6d 2%",
+    "text #f8f9f9 x7",
+    "text #f3f4f5 x5",
+    "text #00376b x2",
+    "text #f5f5f5 x2",
+    "text #4ba9fe x1",
+    "text #ffffff x1",
+    "text #4a5df9 x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "azure.com",
+   "detected": 1850,
+   "page": "light",
+   "before": {
+    "onPalette": 0.020833333333333332,
+    "text": 0.5263157894736842
+   },
+   "remapped": 1327,
+   "onPalette": 0.37797619047619047,
+   "bright": 0.6190476190476191,
+   "text": 0.631578947368421,
+   "off": [
+    "#f2f2f2 31%",
+    "#ffffff 22%",
+    "#ebebeb 4%",
+    "#f4fafd 4%",
+    "text #000000 x5",
+    "text #0067b8 x2",
+    "#0078d4 0%"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "centinel-analytica.com",
+   "detected": 116,
+   "page": "dark",
+   "before": {
+    "onPalette": 0,
+    "text": 0.4666666666666667
+   },
+   "remapped": 39,
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "twitter.com",
+   "detected": 0,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.36666666666666664,
+    "text": 1
+   },
+   "status": "not-detected"
+  },
+  {
+   "site": "triplinkintl.com",
+   "detected": 135,
+   "page": "dark",
+   "before": {
+    "onPalette": 0,
+    "text": 0.14285714285714285
+   },
+   "remapped": 29,
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "wikipedia.org",
+   "detected": 422,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.9639175257731959,
+    "text": 0.9821428571428571
+   },
+   "remapped": 173,
+   "onPalette": 0.9656357388316151,
+   "bright": 0.03436426116838488,
+   "text": 1,
+   "off": [
+    "#ffffff 3%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "fastly.net",
+   "detected": 120,
+   "page": "dark",
+   "before": {
+    "onPalette": 0,
+    "text": 0.2222222222222222
+   },
+   "remapped": 51,
+   "onPalette": 0.542713567839196,
+   "bright": 0,
+   "text": 0.8888888888888888,
+   "off": [
+    "#000000 42%",
+    "#0067d1 4%",
+    "text #ffffff x2"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "x.com",
+   "detected": 0,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.36666666666666664,
+    "text": 1
+   },
+   "status": "not-detected"
+  },
+  {
+   "site": "youtu.be",
+   "detected": 1229,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.004166666666666667,
+    "text": 0.7941176470588235
+   },
+   "remapped": 584,
+   "onPalette": 0.9983333333333333,
+   "bright": 0.0016666666666666668,
+   "text": 1,
+   "off": [
+    "#f8f8f8 0%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "pinterest.com",
+   "detected": 2717,
+   "page": "light",
+   "before": {
+    "onPalette": 0.11275964391691394,
+    "text": 0.05263157894736842
+   },
+   "remapped": 1689,
+   "onPalette": 0.34619188921859545,
+   "bright": 0.6538081107814046,
+   "text": 1,
+   "off": [
+    "#ffffff 65%"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "icloud.com",
+   "detected": 2,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.9961575408261287,
+    "text": 0.3333333333333333
+   },
+   "remapped": 2,
+   "onPalette": 0.9961575408261287,
+   "bright": 0.0038424591738712775,
+   "text": 0.3333333333333333,
+   "off": [
+    "#ffffff 0%",
+    "text #fafafb x2"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "wordpress.org",
+   "detected": 259,
+   "page": "light",
+   "before": {
+    "onPalette": 0,
+    "text": 0.8095238095238095
+   },
+   "remapped": 78,
+   "onPalette": 0.9024081115335868,
+   "bright": 0.09252217997465145,
+   "text": 0.9523809523809523,
+   "off": [
+    "#ffffff 9%",
+    "#3858e9 1%",
+    "text #ffffff x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "yahoo.com",
+   "detected": 976,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.9924568965517241,
+    "text": 0.3103448275862069
+   },
+   "remapped": 71,
+   "onPalette": 0.9924568965517241,
+   "bright": 0.00646551724137931,
+   "text": 0.3103448275862069,
+   "off": [
+    "text #efeeec x26",
+    "text #000000 x5",
+    "text #ffffff x5",
+    "#a47eff 0%",
+    "#ffffff 0%",
+    "text #f0f3f5 x2",
+    "#000000 0%",
+    "text #a47eff x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "opera.com",
+   "detected": 81,
+   "page": "light",
+   "before": {
+    "onPalette": 0.001176470588235294,
+    "text": 0
+   },
+   "remapped": 53,
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9629629629629629,
+   "off": [
+    "text #000000 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "amazonvideo.com",
+   "detected": 536,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.7625418060200669,
+    "text": 0.36363636363636365
+   },
+   "remapped": 169,
+   "onPalette": 0.7625418060200669,
+   "bright": 0.05351170568561873,
+   "text": 0.36363636363636365,
+   "off": [
+    "#00050d 17%",
+    "#ffffff 5%",
+    "text #ffffff x12",
+    "#157bcf 1%",
+    "text #00050d x2"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "roblox.com",
+   "detected": 684,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.989501312335958,
+    "text": 0.35294117647058826
+   },
+   "remapped": 383,
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.8235294117647058,
+   "off": [
+    "text #70a0ff x2",
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "vimeo.com",
+   "detected": 528,
+   "page": "light",
+   "before": {
+    "onPalette": 0,
+    "text": 1
+   },
+   "remapped": 302,
+   "onPalette": 0.3088888888888889,
+   "bright": 0.6911111111111111,
+   "text": 1,
+   "off": [
+    "#fafcfd 66%",
+    "#17d5ff 4%"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "qq.com",
+   "detected": 16,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.9987437185929648,
+    "text": 0.23943661971830985
+   },
+   "remapped": 12,
+   "onPalette": 0.9987437185929648,
+   "bright": 0,
+   "text": 0.2535211267605634,
+   "off": [
+    "text #e6e6e6 x48",
+    "text #ffffff x5",
+    "#3377ff 0%"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "intuit.com",
+   "detected": 1036,
+   "page": "light",
+   "before": {
+    "onPalette": 0,
+    "text": 0.4375
+   },
+   "remapped": 574,
+   "onPalette": 0.9121621621621622,
+   "bright": 0.08783783783783784,
+   "text": 0.4375,
+   "off": [
+    "#ffffff 9%",
+    "text #ffffff x5",
+    "text #000000 x4"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "mozilla.org",
+   "detected": 113,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.4451219512195122,
+    "text": 0.08333333333333333
+   },
+   "remapped": 37,
+   "onPalette": 0.9329268292682927,
+   "bright": 0.06707317073170732,
+   "text": 0.5,
+   "off": [
+    "#ffffff 7%",
+    "text #ffffff x4",
+    "text #000000 x2"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "workers.dev",
+   "detected": 425,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.9866555462885738,
+    "text": 0.27586206896551724
+   },
+   "remapped": 184,
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "f5.com",
+   "detected": 207,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.011727078891257996,
+    "text": 0.6842105263157895
+   },
+   "remapped": 77,
+   "onPalette": 0.6364605543710021,
+   "bright": 0,
+   "text": 1,
+   "off": [
+    "#000000 36%"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "t.me",
+   "detected": 11,
+   "page": "light",
+   "before": {
+    "onPalette": 0,
+    "text": 0.02564102564102564
+   },
+   "remapped": 1,
+   "onPalette": 0,
+   "bright": 0.996938775510204,
+   "text": 0.02564102564102564,
+   "off": [
+    "#ffffff 100%",
+    "text #0088cc x34",
+    "text #000000 x4",
+    "#0088cc 0%"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "wordpress.com",
+   "detected": 562,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.15873015873015872,
+    "text": 0.43478260869565216
+   },
+   "remapped": 197,
+   "onPalette": 0.15873015873015872,
+   "bright": 0.8035714285714286,
+   "text": 0.43478260869565216,
+   "off": [
+    "#ffffff 80%",
+    "#3858e9 4%",
+    "text #3858e9 x8",
+    "text #ffffff x4",
+    "text #000000 x1"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "nginx.com",
+   "detected": 207,
+   "page": "light",
+   "before": {
+    "onPalette": 0,
+    "text": 0.6451612903225806
+   },
+   "remapped": 77,
+   "onPalette": 0.6076421248835042,
+   "bright": 0.14911463187325255,
+   "text": 0.8064516129032258,
+   "off": [
+    "#000000 24%",
+    "#ffffff 13%",
+    "#439cd3 2%",
+    "text #ffffff x3",
+    "text #000000 x2",
+    "text #35699a x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "chatgpt.com",
+   "status": "blocked"
+  },
+  {
+   "site": "europa.eu",
+   "detected": 837,
+   "page": "light",
+   "before": {
+    "onPalette": 0.006589785831960461,
+    "text": 0.2857142857142857
+   },
+   "remapped": 301,
+   "onPalette": 0.039538714991762765,
+   "bright": 0.9604612850082372,
+   "text": 0.47619047619047616,
+   "off": [
+    "#ffffff 65%",
+    "#ebebeb 24%",
+    "#eeeeee 7%",
+    "text #ffffff x10",
+    "text #004494 x1"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "ui.com",
+   "detected": 1737,
+   "page": "light",
+   "before": {
+    "onPalette": 0,
+    "text": 0.2857142857142857
+   },
+   "remapped": 980,
+   "onPalette": 0,
+   "bright": 0.9725609756097561,
+   "text": 0.2857142857142857,
+   "off": [
+    "#ffffff 97%",
+    "#007aff 2%",
+    "text #000000 x7",
+    "text #ffffff x2",
+    "#006fff 0%",
+    "text #007aff x1"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "bit.ly",
+   "detected": 298,
+   "page": "dark",
+   "before": {
+    "onPalette": 0,
+    "text": 0.05263157894736842
+   },
+   "remapped": 103,
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9473684210526315,
+   "off": [
+    "text #031f39 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "t-online.de",
+   "detected": 177,
+   "page": "light",
+   "before": {
+    "onPalette": 1,
+    "text": 1
+   },
+   "remapped": 61,
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "openai.com",
+   "status": "blocked"
+  },
+  {
+   "site": "yandex.net",
+   "detected": 323,
+   "page": "dark",
+   "before": {
+    "onPalette": 1,
+    "text": 0.6666666666666666
+   },
+   "remapped": 231,
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "android.com",
+   "detected": 96,
+   "page": "light",
+   "before": {
+    "onPalette": 0.012557077625570776,
+    "text": 0.5625
+   },
+   "remapped": 75,
+   "onPalette": 0.012557077625570776,
+   "bright": 0.886986301369863,
+   "text": 0.5625,
+   "off": [
+    "#ffffff 89%",
+    "#000000 9%",
+    "#1a73e8 1%",
+    "text #ffffff x6",
+    "text #1a73e8 x1"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "lencr.org",
+   "detected": 97,
+   "page": "dark",
+   "before": {
+    "onPalette": 0,
+    "text": 0.24
+   },
+   "remapped": 31,
+   "onPalette": 0.2580101180438449,
+   "bright": 0.7419898819561551,
+   "text": 0.4,
+   "off": [
+    "#ffffff 73%",
+    "text #000000 x15",
+    "#eeeeff 1%"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "windows.com",
+   "detected": 366,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.9983319432860718,
+    "text": 0.25
+   },
+   "remapped": 163,
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "cloudflare-dns.com",
+   "detected": 62,
+   "page": "light",
+   "before": {
+    "onPalette": 0,
+    "text": 0
+   },
+   "remapped": 35,
+   "onPalette": 0,
+   "bright": 1,
+   "text": 0,
+   "off": [
+    "#ffffff 93%",
+    "#f3f7fe 7%",
+    "text #ffffff x1"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "shopify.com",
+   "detected": 542,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.6308724832214765,
+    "text": 0
+   },
+   "remapped": 309,
+   "onPalette": 0.697986577181208,
+   "bright": 0.09395973154362416,
+   "text": 0.2857142857142857,
+   "off": [
+    "#000000 21%",
+    "#ffffff 9%",
+    "text #000000 x3",
+    "text #ffffff x2"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "tumblr.com",
+   "detected": 486,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.7818499127399651,
+    "text": 0.3
+   },
+   "remapped": 426,
+   "onPalette": 0.8219895287958116,
+   "bright": 0,
+   "text": 1,
+   "off": [
+    "#7c5cff 16%",
+    "#7155e8 2%"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "ubuntu.com",
+   "detected": 79,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.9972014925373134,
+    "text": 0.09523809523809523
+   },
+   "remapped": 51,
+   "onPalette": 0.9972014925373134,
+   "bright": 0,
+   "text": 0.09523809523809523,
+   "off": [
+    "text #ffffff x18",
+    "#008013 0%",
+    "text #000000 x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "vk.com",
+   "detected": 1099,
+   "page": "dark",
+   "before": {
+    "onPalette": 1,
+    "text": 0.8333333333333334
+   },
+   "remapped": 762,
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.8333333333333334,
+   "off": [
+    "text #529ef4 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "discord.gg",
+   "detected": 3773,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.08280254777070063,
+    "text": 0.3333333333333333
+   },
+   "remapped": 1750,
+   "onPalette": 0.33121019108280253,
+   "bright": 0.6687898089171974,
+   "text": 0.4444444444444444,
+   "off": [
+    "#ffffff 67%",
+    "text #00b0f4 x2",
+    "text #ffffff x2",
+    "text #000000 x1"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "telegram.org",
+   "detected": 11,
+   "page": "light",
+   "before": {
+    "onPalette": 0,
+    "text": 0.02564102564102564
+   },
+   "remapped": 1,
+   "onPalette": 0,
+   "bright": 0.996938775510204,
+   "text": 0.02564102564102564,
+   "off": [
+    "#ffffff 100%",
+    "text #0088cc x34",
+    "text #000000 x4",
+    "#0088cc 0%"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "creativecommons.org",
+   "detected": 92,
+   "page": "light",
+   "before": {
+    "onPalette": 0.17761332099907493,
+    "text": 0
+   },
+   "remapped": 26,
+   "onPalette": 0.17761332099907493,
+   "bright": 0.8001850138760407,
+   "text": 0,
+   "off": [
+    "#ffffff 80%",
+    "#000000 2%",
+    "text #000000 x8",
+    "text #0000ee x1",
+    "text #ffffff x1"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "pages.dev",
+   "detected": 425,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.9899665551839465,
+    "text": 0.18181818181818182
+   },
+   "remapped": 184,
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "samsungcloud.com",
+   "detected": 508,
+   "page": "light",
+   "before": {
+    "onPalette": 0,
+    "text": 0.6
+   },
+   "remapped": 279,
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "discord.com",
+   "detected": 3773,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.08280254777070063,
+    "text": 0.3333333333333333
+   },
+   "remapped": 1750,
+   "onPalette": 0.33121019108280253,
+   "bright": 0.6687898089171974,
+   "text": 0.4444444444444444,
+   "off": [
+    "#ffffff 67%",
+    "text #00b0f4 x2",
+    "text #ffffff x2",
+    "text #000000 x1"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "flickr.com",
+   "detected": 157,
+   "page": "light",
+   "before": {
+    "onPalette": 0.4099722991689751,
+    "text": 0.4074074074074074
+   },
+   "remapped": 149,
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9642857142857143,
+   "off": [
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "snapchat.com",
+   "detected": 207,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.9514415781487102,
+    "text": 0.45
+   },
+   "remapped": 93,
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.95,
+   "off": [
+    "text #0096e5 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "mts.ru",
+   "detected": 689,
+   "page": "light",
+   "before": {
+    "onPalette": 0.0066945606694560665,
+    "text": 0.7448275862068966
+   },
+   "remapped": 346,
+   "onPalette": 0.9841004184100418,
+   "bright": 0,
+   "text": 0.993103448275862,
+   "off": [
+    "#007cff 1%",
+    "#a347ff 0%",
+    "#ff0032 0%",
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "telekom.net",
+   "detected": 271,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.18665276329509906,
+    "text": 0
+   },
+   "remapped": 81,
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "soundcloud.com",
+   "detected": 333,
+   "page": "dark",
+   "before": {
+    "onPalette": 0.21796759941089838,
+    "text": 0.28
+   },
+   "remapped": 132,
+   "onPalette": 0.21796759941089838,
+   "bright": 0.7452135493372607,
+   "text": 0.28,
+   "off": [
+    "#f3f3f3 72%",
+    "#000000 4%",
+    "#ffffff 3%",
+    "text #ffffff x8",
+    "text #000000 x7",
+    "text #3860be x2",
+    "text #699fff x1"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "unity3d.com",
+   "status": "blocked"
+  },
+  {
+   "site": "vk.ru",
+   "detected": 1099,
+   "page": "dark",
+   "before": {
+    "onPalette": 1,
+    "text": 0.8333333333333334
+   },
+   "remapped": 762,
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.8333333333333334,
+   "off": [
+    "text #529ef4 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "publicnode.com",
+   "detected": 181,
+   "page": "dark",
+   "before": {
+    "onPalette": 1,
+    "text": 0.4782608695652174
+   },
+   "remapped": 80,
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "withgoogle.com",
+   "detected": 118,
+   "page": "light",
+   "before": {
+    "onPalette": 0,
+    "text": 0.6666666666666666
+   },
+   "remapped": 72,
+   "onPalette": 0.9417744916820703,
+   "bright": 0.05545286506469501,
+   "text": 0.9666666666666667,
+   "off": [
+    "#f7f8fa 6%",
+    "#0b57d0 0%",
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  }
+ ]
+}
