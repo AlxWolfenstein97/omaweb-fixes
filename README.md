@@ -36,7 +36,10 @@ html[dark] {
   the remap off them even where it's switched on everywhere. **`@styles off`**
   (1.5.3 and later) keeps the Catppuccin styles off the matched pages, for a
   page a style claims but wasn't written for (a company site on a domain
-  whose style themes the app). Such a fix can be a header and nothing else.
+  whose style themes the app). Such a fix can be a header and nothing else. Fixes can also paint from **`--omaweb-light-*`** and **`--omaweb-dark-*`**
+(1.5.7 and later): the theme in its own mode, and a twin OmaWeb makes from it
+in the other, for a site the user set to the opposite mode. Give the plain
+role as the fallback: `var(--omaweb-light-base, var(--omaweb-base))`.
 - **Colors are roles, never values.** `var(--omaweb-base)`,
   `var(--omaweb-surface0)`, `var(--omaweb-text)`, `var(--omaweb-accent)` and
   the rest of Catppuccin's 26 names. OmaWeb fills them in from the current

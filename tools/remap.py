@@ -237,6 +237,12 @@ def build(css: str, recipe: dict) -> tuple[str, dict[str, int]]:
                 mapped = remap_lightdark(value, recipe, pinned)
             else:
                 mapped = remap_value(value, spec["background"], spec["text"], pinned)
+            # "roles": paint this mode from --omaweb-<mode>-*, the theme in
+            # its own mode or OmaWeb's made-up twin in the other (1.5.7+).
+            if mapped and spec.get("roles") in ("light", "dark"):
+                # With the plain role behind it, for OmaWeb before 1.5.7.
+                mapped = re.sub(r"var\(--omaweb-([a-z0-9]+)\)",
+                                lambda m: f"var(--omaweb-{spec['roles']}-{m[1]}, var(--omaweb-{m[1]}))", mapped)
             if mapped:
                 lines.append(f"  {var}: {mapped} !important;")
         counts[name] = len(lines)
