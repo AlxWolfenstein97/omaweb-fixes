@@ -25,10 +25,11 @@
         "[dark]",
         "html[dark]"
       ],
-      "selector": "[dark]",
+      "selector": "html, [dark]",
       "background": "#0f0f0f",
       "text": "#f1f1f1",
-      "fallback": "root"
+      "fallback": "root",
+      "scheme": "dark"
     },
     "light": {
       "from": [
@@ -36,9 +37,10 @@
         "html[light]"
       ],
       "fallback": "root",
-      "selector": "html:not([dark])",
+      "selector": "html, [dark]",
       "background": "#ffffff",
-      "text": "#0f0f0f"
+      "text": "#0f0f0f",
+      "scheme": "light"
     }
   }
 }

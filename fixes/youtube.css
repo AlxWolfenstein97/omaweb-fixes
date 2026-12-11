@@ -5,7 +5,8 @@
 @generated sites/youtube.json by tools/regenerate.py
 @variables dark 165, light 165
 ==/OmaWebFix== */
-[dark] {
+@media (prefers-color-scheme: dark) {
+html, [dark] {
   --t02c0a2c868c14ce8: var(--omaweb-text) !important;
   --t08a7c6c176cbc5c2: var(--omaweb-surface0) !important;
   --t0a1249f7c9e82b5e: rgb(from var(--omaweb-crust) r g b / 0.1) !important;
@@ -172,8 +173,10 @@
   --tff65993384bb4560: color-mix(in srgb, var(--omaweb-accent) 22%, var(--omaweb-base)) !important;
   --tffc2fd3a644f6275: var(--omaweb-text) !important;
 }
+}
 
-html:not([dark]) {
+@media (prefers-color-scheme: light) {
+html, [dark] {
   --t02c0a2c868c14ce8: var(--omaweb-subtext1) !important;
   --t08a7c6c176cbc5c2: var(--omaweb-base) !important;
   --t0a1249f7c9e82b5e: rgb(from var(--omaweb-base) r g b / 0.2) !important;
@@ -339,4 +342,5 @@ html:not([dark]) {
   --tfaae96692cc182e4: var(--omaweb-accent) !important;
   --tff65993384bb4560: color-mix(in srgb, var(--omaweb-accent) 22%, var(--omaweb-base)) !important;
   --tffc2fd3a644f6275: var(--omaweb-text) !important;
+}
 }

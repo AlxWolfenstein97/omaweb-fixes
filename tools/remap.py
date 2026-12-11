@@ -241,5 +241,12 @@ def build(css: str, recipe: dict) -> tuple[str, dict[str, int]]:
                 lines.append(f"  {var}: {mapped} !important;")
         counts[name] = len(lines)
         if lines:
-            blocks.append(f"{spec['selector']} {{\n" + "\n".join(lines) + "\n}\n")
+            block = f"{spec['selector']} {{\n" + "\n".join(lines) + "\n}\n"
+            # "scheme": the mode's mapping goes where the theme is light or
+            # dark, whatever the site's own switch says. Omarchy keeps the
+            # browser's color scheme paired with the theme's, so a site set
+            # to light on a dark theme still gets the dark theme's mapping.
+            if spec.get("scheme") in ("light", "dark"):
+                block = f"@media (prefers-color-scheme: {spec['scheme']}) {{\n{block}}}\n"
+            blocks.append(block)
     return "\n".join(blocks), counts
