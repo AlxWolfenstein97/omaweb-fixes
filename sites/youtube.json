@@ -1,0 +1,44 @@
+{
+  "name": "YouTube",
+  "description": "YouTube's own palette, kept in scrambled --t<hex> variables the Catppuccin style doesn't reach, mapped onto the theme's roles.",
+  "match": [
+    {
+      "type": "domain",
+      "value": "youtube.com"
+    }
+  ],
+  "engine": "styles",
+  "source": {
+    "page": "https://www.youtube.com/",
+    "stylesheet": "(?:https://www\\.youtube\\.com)?/s/_/ytmainappweb/_/ss/k=ytmainappweb\\.[a-z_]+\\.[^\"'\\s]*"
+  },
+  "variables": "^--t[0-9a-f]{16}$",
+  "modes": {
+    "root": {
+      "from": [
+        ":root",
+        "html"
+      ]
+    },
+    "dark": {
+      "from": [
+        "[dark]",
+        "html[dark]"
+      ],
+      "selector": "html[dark]",
+      "background": "#0f0f0f",
+      "text": "#f1f1f1",
+      "fallback": "root"
+    },
+    "light": {
+      "from": [
+        "[light]",
+        "html[light]"
+      ],
+      "fallback": "root",
+      "selector": "html:not([dark])",
+      "background": "#ffffff",
+      "text": "#0f0f0f"
+    }
+  }
+}

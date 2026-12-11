@@ -1,0 +1,42 @@
+name: fixes
+
+# Every push: check every fix against the security baseline.
+# Every day: rebuild the generated fixes from the sites' live stylesheets and
+# commit them when a site changed its palette.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every fix
+        run: python3 tools/check.py
+
+  regenerate:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerate
+        run: python3 tools/regenerate.py
+      - name: Check again
+        run: python3 tools/check.py
+      - name: Commit changes
+        run: |
+          if [ -n "$(git status --porcelain fixes)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add fixes
+            git commit -m "Regenerate fixes: $(git status --porcelain fixes | awk '{print $2}' | xargs -n1 basename | tr '\n' ' ')"
+            git push
+          fi
