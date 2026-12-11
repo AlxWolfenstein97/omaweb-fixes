@@ -1,0 +1,32 @@
+/* ==OmaWebFix==
+@name X cookie bar
+@match domain x.com
+@match domain twitter.com
+@engine styles
+==/OmaWebFix== */
+/* Logged out, X's cookie bar stays a white panel under the Catppuccin
+   style, which already turns its text light: light on white. */
+body > div > section[aria-labelledby] {
+  background-color: var(--omaweb-mantle) !important;
+  color: var(--omaweb-text) !important;
+}
+body > div > section[aria-labelledby] :is(div, span, h1, h2, p) {
+  color: var(--omaweb-text) !important;
+  background-color: transparent !important;
+}
+body > div > section[aria-labelledby] a, body > div > section[aria-labelledby] a * {
+  color: var(--omaweb-accent) !important;
+  background-color: transparent !important;
+}
+body > div > section[aria-labelledby] button {
+  background-color: var(--omaweb-surface0) !important;
+}
+body > div > section[aria-labelledby] button, body > div > section[aria-labelledby] button * {
+  color: var(--omaweb-text) !important;
+}
+body > div > section[aria-labelledby] button:first-of-type {
+  background-color: var(--omaweb-accent) !important;
+}
+body > div > section[aria-labelledby] button:first-of-type * {
+  color: var(--omaweb-base) !important;
+}
