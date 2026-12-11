@@ -1,0 +1,10 @@
+/* ==OmaWebFix==
+@name Pages a Catppuccin style claims but wasn't written for
+@match url https://codeberg.org/
+@match prefix https://app.formative.com/login
+@engine reader
+@styles off
+==/OmaWebFix== */
+/* Codeberg's style themes Forgejo; its front page is a marketing page in its
+   own colors. Formative's style themes the app after sign-in; the login page
+   keeps a white panel. Dark Reader's engine paints these pages instead. */
