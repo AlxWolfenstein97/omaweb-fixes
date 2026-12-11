@@ -81,6 +81,8 @@ def problems(text: str) -> list[str]:
         found.append(f"bad @engine {meta.get('engine')}")
     if meta.get("remap", "on") not in ("on", "off"):
         found.append(f"bad @remap {meta.get('remap')}")
+    if meta.get("styles", "on") not in ("on", "off"):
+        found.append(f"bad @styles {meta.get('styles')}")
     for pattern, label in FORBIDDEN:
         if pattern.search(text):
             found.append(f"uses {label}")

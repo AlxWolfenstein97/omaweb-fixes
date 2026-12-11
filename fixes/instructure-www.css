@@ -1,0 +1,10 @@
+/* ==OmaWebFix==
+@name Instructure's own site
+@match domain www.instructure.com
+@engine reader
+@styles off
+==/OmaWebFix== */
+/* The Catppuccin style is written for Canvas (school.instructure.com); on
+   the company site it leaves the header white and much of the text
+   near-black on the themed background. Dark Reader's engine paints it
+   instead; Canvas keeps its style. */
