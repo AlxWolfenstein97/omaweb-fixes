@@ -1,0 +1,2186 @@
+{
+  "date": "2026-12-11",
+  "theme": "catppuccin",
+  "mode": "dark",
+  "omaweb": "1.3.0",
+  "build": "d040203eb46733d0f475",
+  "results": [
+    {
+      "id": "advent-of-code",
+      "url": "https://adventofcode.com/",
+      "landed": "https://adventofcode.com/",
+      "status": "themed",
+      "title": "Advent of Code 2026",
+      "host": "adventofcode.com",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1200,
+      "text": 1,
+      "textCount": 42,
+      "off": [],
+      "hits": 0.06382978723404255,
+      "rules": 188,
+      "gates": []
+    },
+    {
+      "id": "alacritty.org",
+      "url": "https://alacritty.org/",
+      "landed": "https://alacritty.org/",
+      "status": "themed",
+      "title": "Alacritty - A cross-platform, OpenGL terminal emulator",
+      "host": "alacritty.org",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 863,
+      "text": 1,
+      "textCount": 12,
+      "off": [],
+      "hits": 0.5882352941176471,
+      "rules": 17,
+      "gates": []
+    },
+    {
+      "id": "alternativeto",
+      "url": "https://alternativeto.net/",
+      "status": "blocked",
+      "reason": "bot check or block page"
+    },
+    {
+      "id": "amplenote",
+      "url": "https://amplenote.com/",
+      "status": "blocked",
+      "reason": "bot check or block page"
+    },
+    {
+      "id": "anilist",
+      "url": "https://anilist.co/",
+      "landed": "https://anilist.co/",
+      "status": "partial",
+      "title": "AniList: Track, Discover, Share Anime & Manga",
+      "host": "anilist.co",
+      "onPalette": 0.9897435897435898,
+      "bright": 0.0008547008547008547,
+      "sampled": 1170,
+      "text": 0.5384615384615384,
+      "textCount": 13,
+      "off": [
+        "#3577ff 1%",
+        "text #ecf6fe x4",
+        "#d9e6ff 0%",
+        "text #f0f3f6 x1",
+        "text #f7fafc x1"
+      ],
+      "hits": 0.030612244897959183,
+      "rules": 196,
+      "gates": [
+        ".site-theme-dark"
+      ]
+    },
+    {
+      "id": "anonymous-overflow",
+      "status": "skipped",
+      "reason": "ao.vern.cc is a parked domain now; the style's other instances are self-hosted"
+    },
+    {
+      "id": "arch-wiki",
+      "url": "https://wiki.archlinux.org/",
+      "status": "blocked",
+      "reason": "bot check or block page"
+    },
+    {
+      "id": "boringproxy",
+      "status": "skipped",
+      "reason": "no public address to visit (self-hosted or pattern-only)"
+    },
+    {
+      "id": "brave-search",
+      "url": "https://search.brave.com/",
+      "landed": "https://search.brave.com/",
+      "status": "themed",
+      "title": "Private Search Engine - Brave Search",
+      "host": "search.brave.com",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1184,
+      "text": 1,
+      "textCount": 15,
+      "off": [],
+      "hits": 0.11666666666666667,
+      "rules": 60,
+      "gates": [
+        ":root.light",
+        ":root.dark"
+      ]
+    },
+    {
+      "id": "bsky",
+      "url": "https://bsky.app/",
+      "landed": "https://bsky.app/",
+      "status": "themed",
+      "title": "Discover — Bluesky",
+      "host": "bsky.app",
+      "onPalette": 1,
+      "bright": 0.027417027417027416,
+      "sampled": 693,
+      "text": 0.8235294117647058,
+      "textCount": 17,
+      "off": [
+        "text #4d97ff x3"
+      ],
+      "hits": 0.06363636363636363,
+      "rules": 330,
+      "gates": []
+    },
+    {
+      "id": "bstats",
+      "url": "https://bstats.org/",
+      "landed": "https://bstats.org/",
+      "status": "themed",
+      "title": "bStats",
+      "host": "bstats.org",
+      "onPalette": 0.9849749582637729,
+      "bright": 0.0008347245409015025,
+      "sampled": 1198,
+      "text": 0.8333333333333334,
+      "textCount": 12,
+      "off": [
+        "#059669 1%",
+        "#10b981 0%",
+        "text #ffffff x1",
+        "text #059669 x1"
+      ],
+      "hits": 0.03571428571428571,
+      "rules": 140,
+      "gates": []
+    },
+    {
+      "id": "canvas-lms",
+      "url": "https://instructure.com/",
+      "landed": "https://www.instructure.com/",
+      "status": "broken",
+      "title": "Instructure: Leading EdTech for K–12, Higher Ed & Business",
+      "host": "www.instructure.com",
+      "onPalette": 0.6804232804232804,
+      "bright": 0.31957671957671957,
+      "sampled": 945,
+      "text": 0.6333333333333333,
+      "textCount": 30,
+      "off": [
+        "#ffffff 17%",
+        "#f0f2f3 15%",
+        "text #0e35b3 x6",
+        "text #ffffff x3",
+        "text #0e68b3 x2"
+      ],
+      "hits": 0.013173652694610778,
+      "rules": 835,
+      "gates": []
+    },
+    {
+      "id": "chatgpt",
+      "url": "https://chatgpt.com/",
+      "status": "blocked",
+      "reason": "bot check or block page"
+    },
+    {
+      "id": "chatreplay",
+      "url": "https://chatreplay.stream/",
+      "landed": "https://chatreplay.stream/",
+      "status": "themed",
+      "title": "ChatReplay",
+      "host": "chatreplay.stream",
+      "onPalette": 0.9931506849315068,
+      "bright": 0,
+      "sampled": 876,
+      "text": 0.6808510638297872,
+      "textCount": 47,
+      "off": [
+        "text #ffffff x15",
+        "#040404 1%"
+      ],
+      "hits": 0.24324324324324326,
+      "rules": 37,
+      "gates": []
+    },
+    {
+      "id": "chess.com",
+      "url": "https://chess.com/",
+      "status": "blocked",
+      "reason": "bot check or block page"
+    },
+    {
+      "id": "cinny",
+      "url": "https://cinny.in/",
+      "landed": "https://cinny.in/",
+      "status": "themed",
+      "title": "Cinny | Site",
+      "host": "cinny.in",
+      "onPalette": 0.995,
+      "bright": 0.015,
+      "sampled": 800,
+      "text": 1,
+      "textCount": 13,
+      "off": [
+        "#ffffff 0%",
+        "#f2f2f2 0%"
+      ],
+      "hits": 0.29411764705882354,
+      "rules": 17,
+      "gates": [
+        ".dark-theme, .butter-theme",
+        ":root body.oq6d071w, .silver-theme body.oq6d071w, :root._15q3ngn0, .silver-theme._15q3ngn0",
+        ".dark-theme body.oq6d071w, .butter-theme body.oq6d071w, .dark-theme._15q3ngn0, .butter-the"
+      ]
+    },
+    {
+      "id": "claude",
+      "url": "https://claude.ai/",
+      "status": "blocked",
+      "reason": "bot check or block page"
+    },
+    {
+      "id": "cobalt",
+      "url": "https://cobalt.tools/",
+      "landed": "https://cobalt.tools/",
+      "status": "themed",
+      "title": "cobalt",
+      "host": "cobalt.tools",
+      "onPalette": 1,
+      "bright": 0.005,
+      "sampled": 1200,
+      "text": 1,
+      "textCount": 15,
+      "off": [],
+      "hits": 0.16666666666666666,
+      "rules": 30,
+      "gates": [
+        "[data-theme=\"light\"]"
+      ]
+    },
+    {
+      "id": "codeberg",
+      "url": "https://codeberg.org/",
+      "landed": "https://codeberg.org/",
+      "status": "partial",
+      "title": "Codeberg.org",
+      "host": "codeberg.org",
+      "onPalette": 0.9041095890410958,
+      "bright": 0.0958904109589041,
+      "sampled": 219,
+      "text": 0.625,
+      "textCount": 16,
+      "off": [
+        "#ffea69 10%",
+        "text #cba6f7 x4",
+        "text #ffffff x1",
+        "text #144b49 x1"
+      ],
+      "hits": 0.5,
+      "rules": 10,
+      "gates": []
+    },
+    {
+      "id": "crates.io",
+      "url": "https://crates.io/",
+      "landed": "https://crates.io/",
+      "status": "themed",
+      "title": "crates.io: Rust Package Registry",
+      "host": "crates.io",
+      "onPalette": 1,
+      "bright": 0.00667779632721202,
+      "sampled": 1198,
+      "text": 1,
+      "textCount": 35,
+      "off": [],
+      "hits": 0.12048192771084337,
+      "rules": 166,
+      "gates": [
+        ":root[data-color-scheme=\"light\"]"
+      ]
+    },
+    {
+      "id": "crowdin",
+      "url": "https://crowdin.com/",
+      "landed": "https://crowdin.com/",
+      "status": "partial",
+      "title": "Crowdin: Localization Platform to Manage Your Translation",
+      "host": "crowdin.com",
+      "onPalette": 0.905829596412556,
+      "bright": 0.09417040358744394,
+      "sampled": 1115,
+      "text": 0.75,
+      "textCount": 16,
+      "off": [
+        "#ffffff 8%",
+        "#f4f4f4 1%",
+        "text #ffffff x3",
+        "text #fafafa x1"
+      ],
+      "hits": 0.5,
+      "rules": 6,
+      "gates": []
+    },
+    {
+      "id": "deepl",
+      "url": "https://www.deepl.com/",
+      "landed": "https://www.deepl.com/en",
+      "status": "themed",
+      "title": "DeepL AI Platform: Translation, Voice & API",
+      "host": "www.deepl.com",
+      "onPalette": 1,
+      "bright": 0.016792611251049538,
+      "sampled": 1191,
+      "text": 1,
+      "textCount": 27,
+      "off": [],
+      "hits": 0.14339622641509434,
+      "rules": 265,
+      "gates": []
+    },
+    {
+      "id": "deepseek",
+      "url": "https://chat.deepseek.com",
+      "status": "blocked",
+      "reason": "bot check or block page"
+    },
+    {
+      "id": "desmos",
+      "status": "skipped",
+      "reason": "no public address to visit (self-hosted or pattern-only)"
+    },
+    {
+      "id": "dev.to",
+      "url": "https://dev.to/",
+      "landed": "https://dev.to/",
+      "status": "themed",
+      "title": "DEV Community",
+      "host": "dev.to",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 991,
+      "text": 1,
+      "textCount": 48,
+      "off": [],
+      "hits": 0.125,
+      "rules": 48,
+      "gates": [
+        "body.dark-theme",
+        "body.light-theme"
+      ]
+    },
+    {
+      "id": "devdocs",
+      "url": "https://devdocs.io/",
+      "landed": "https://devdocs.io/",
+      "status": "themed",
+      "title": "DevDocs API Documentation",
+      "host": "devdocs.io",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1184,
+      "text": 1,
+      "textCount": 61,
+      "off": [],
+      "hits": 0.4166666666666667,
+      "rules": 12,
+      "gates": [
+        "html._theme-default"
+      ]
+    },
+    {
+      "id": "docs.deno.com",
+      "url": "https://docs.deno.com/",
+      "landed": "https://docs.deno.com/runtime/",
+      "status": "partial",
+      "title": "Get started with Deno | Deno Docs",
+      "host": "docs.deno.com",
+      "onPalette": 0.9831223628691983,
+      "bright": 0.016877637130801686,
+      "sampled": 1185,
+      "text": 0.22784810126582278,
+      "textCount": 79,
+      "off": [
+        "text #e5eaea x47",
+        "#70ffaf 2%",
+        "text #70ffaf x14"
+      ],
+      "hits": 0.07894736842105263,
+      "rules": 114,
+      "gates": [
+        ":root.light"
+      ]
+    },
+    {
+      "id": "docs.rs",
+      "url": "https://docs.rs/",
+      "landed": "https://docs.rs/",
+      "status": "themed",
+      "title": "Docs.rs",
+      "host": "docs.rs",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1200,
+      "text": 1,
+      "textCount": 45,
+      "off": [],
+      "hits": 0.06666666666666667,
+      "rules": 60,
+      "gates": [
+        ":root[data-docs-rs-theme=\"dark\"]",
+        ":root[data-docs-rs-theme=\"light\"]"
+      ]
+    },
+    {
+      "id": "duckduckgo",
+      "url": "https://duck.ai/",
+      "landed": "https://duck.ai/",
+      "status": "partial",
+      "title": "Duck.ai by DuckDuckGo. Private AI chat. Free.",
+      "host": "duck.ai",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1187,
+      "text": 0.4117647058823529,
+      "textCount": 17,
+      "off": [
+        "text #ffffff x8",
+        "text #75b6eb x2"
+      ],
+      "hits": 0.011834319526627219,
+      "rules": 507,
+      "gates": [
+        ":root.dark-bg",
+        ":root.no-theme"
+      ]
+    },
+    {
+      "id": "ecosia",
+      "url": "https://ecosia.org/",
+      "status": "blocked",
+      "reason": "bot check or block page"
+    },
+    {
+      "id": "elk",
+      "url": "https://elk.zone/",
+      "landed": "https://elk.zone/m.webtoo.ls/public/local",
+      "status": "themed",
+      "title": "Local Timeline | Elk",
+      "host": "elk.zone",
+      "onPalette": 1,
+      "bright": 0.01381509032943677,
+      "sampled": 941,
+      "text": 0.9615384615384616,
+      "textCount": 52,
+      "off": [
+        "text #4ade80 x1",
+        "text #fb7185 x1"
+      ],
+      "hits": 0.23076923076923078,
+      "rules": 26,
+      "gates": [
+        ":root.light"
+      ]
+    },
+    {
+      "id": "formative",
+      "url": "https://goformative.com/",
+      "landed": "https://app.formative.com/login",
+      "status": "broken",
+      "title": "Log in",
+      "host": "app.formative.com",
+      "onPalette": 0.6010016694490818,
+      "bright": 0.3823038397328882,
+      "sampled": 1198,
+      "text": 0.5555555555555556,
+      "textCount": 18,
+      "off": [
+        "#ffffff 38%",
+        "#0d64f2 2%",
+        "text #0d64f2 x5",
+        "text #a50000 x2",
+        "text #ffffff x1"
+      ],
+      "hits": 0.018867924528301886,
+      "rules": 371,
+      "gates": []
+    },
+    {
+      "id": "freedesktop",
+      "url": "https://www.freedesktop.org/",
+      "landed": "https://www.freedesktop.org/",
+      "status": "themed",
+      "title": "Freedesktop.org",
+      "host": "www.freedesktop.org",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1186,
+      "text": 0.8333333333333334,
+      "textCount": 24,
+      "off": [
+        "text #ebecf0 x4"
+      ],
+      "hits": 0.4117647058823529,
+      "rules": 17,
+      "gates": []
+    },
+    {
+      "id": "ghostty.org",
+      "url": "https://ghostty.org/",
+      "landed": "https://ghostty.org/",
+      "status": "themed",
+      "title": "Ghostty",
+      "host": "ghostty.org",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1200,
+      "text": 0.9908256880733946,
+      "textCount": 109,
+      "off": [
+        "text #ffffff x1"
+      ],
+      "hits": 0.375,
+      "rules": 8,
+      "gates": []
+    },
+    {
+      "id": "github",
+      "url": "https://github.com/catppuccin/userstyles",
+      "landed": "https://github.com/catppuccin/userstyles",
+      "status": "themed",
+      "title": "GitHub - catppuccin/userstyles: 🖌 Soothing pastel userstyles · GitHub",
+      "host": "github.com",
+      "onPalette": 0.9337248322147651,
+      "bright": 0.0041946308724832215,
+      "sampled": 1192,
+      "text": 0.9393939393939394,
+      "textCount": 132,
+      "off": [
+        "#000000 6%",
+        "text #ffffff x7",
+        "#ffffff 0%",
+        "text #000000 x1"
+      ],
+      "hits": 0.05185185185185185,
+      "rules": 135,
+      "gates": [
+        "[data-color-mode][data-color-mode=\"auto\"][data-dark-theme=\"light\"]",
+        "[data-color-mode=\"light\"][data-light-theme=\"light\"], [data-color-mode=\"dark\"][data-dark-th"
+      ]
+    },
+    {
+      "id": "gleam.run",
+      "url": "https://gleam.run/",
+      "landed": "https://gleam.run/",
+      "status": "themed",
+      "title": "Gleam programming language",
+      "host": "gleam.run",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 958,
+      "text": 1,
+      "textCount": 23,
+      "off": [],
+      "hits": 0.21153846153846154,
+      "rules": 52,
+      "gates": [
+        "body.theme-light",
+        "body.theme-dark"
+      ]
+    },
+    {
+      "id": "gmail",
+      "url": "https://mail.google.com/",
+      "landed": "https://accounts.google.com/v3/signin/identifier",
+      "status": "nomatch",
+      "reason": "landed on an address the style doesn't cover"
+    },
+    {
+      "id": "go.dev",
+      "url": "https://go.dev/",
+      "landed": "https://go.dev/",
+      "status": "themed",
+      "title": "The Go Programming Language",
+      "host": "go.dev",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1052,
+      "text": 1,
+      "textCount": 26,
+      "off": [],
+      "hits": 0.18518518518518517,
+      "rules": 108,
+      "gates": [
+        ":root[data-theme=\"dark\"]",
+        ":root[data-theme=\"light\"]"
+      ]
+    },
+    {
+      "id": "google",
+      "status": "skipped",
+      "reason": "no public address to visit (self-hosted or pattern-only)"
+    },
+    {
+      "id": "google-drive",
+      "url": "https://drive.google.com/",
+      "landed": "https://accounts.google.com/v3/signin/identifier",
+      "status": "nomatch",
+      "reason": "landed on an address the style doesn't cover"
+    },
+    {
+      "id": "google-gemini",
+      "url": "https://gemini.google.com/",
+      "landed": "https://gemini.google.com/app",
+      "status": "themed",
+      "title": "Google Gemini",
+      "host": "gemini.google.com",
+      "onPalette": 0.9907949790794979,
+      "bright": 0,
+      "sampled": 1195,
+      "text": 0.6486486486486487,
+      "textCount": 37,
+      "off": [
+        "#1f3b9b 1%",
+        "text #e6e6e6 x11",
+        "text #ff4747 x1",
+        "text #9e9eff x1"
+      ],
+      "hits": 0.1,
+      "rules": 80,
+      "gates": [
+        ":root .light-theme"
+      ]
+    },
+    {
+      "id": "google-photos",
+      "url": "https://photos.google.com/",
+      "landed": "https://www.google.com/photos/about/",
+      "status": "nomatch",
+      "reason": "landed on an address the style doesn't cover"
+    },
+    {
+      "id": "grabify",
+      "url": "https://grabify.link/",
+      "landed": "https://grabify.link/",
+      "status": "themed",
+      "title": "Grabify IP Logger & URL Shortener",
+      "host": "grabify.link",
+      "onPalette": 1,
+      "bright": 0.06315789473684211,
+      "sampled": 95,
+      "text": 1,
+      "textCount": 6,
+      "off": [],
+      "hits": 0.4421052631578947,
+      "rules": 95,
+      "gates": []
+    },
+    {
+      "id": "graphite",
+      "url": "https://app.graphite.com/",
+      "landed": "https://app.graphite.com/",
+      "status": "partial",
+      "title": "Graphite - Graphite",
+      "host": "app.graphite.com",
+      "onPalette": 0.9829205807002562,
+      "bright": 0,
+      "sampled": 1171,
+      "text": 0.2222222222222222,
+      "textCount": 9,
+      "off": [
+        "#2657d5 2%",
+        "text #fcfcfd x4",
+        "text #e8e8ed x3"
+      ],
+      "hits": 0,
+      "rules": 6,
+      "gates": [
+        ":root[data-theme=\"light\"]",
+        ":root[data-theme=\"dark\"]"
+      ]
+    },
+    {
+      "id": "hackage",
+      "url": "https://hackage.haskell.org/",
+      "landed": "https://hackage.haskell.org/",
+      "status": "themed",
+      "title": "Introduction | Hackage",
+      "host": "hackage.haskell.org",
+      "onPalette": 1,
+      "bright": 0.06197654941373534,
+      "sampled": 1194,
+      "text": 1,
+      "textCount": 42,
+      "off": [],
+      "hits": 0.09302325581395349,
+      "rules": 129,
+      "gates": []
+    },
+    {
+      "id": "hacker-news",
+      "url": "https://news.ycombinator.com/",
+      "landed": "https://news.ycombinator.com/",
+      "status": "themed",
+      "title": "Hacker News",
+      "host": "news.ycombinator.com",
+      "onPalette": 1,
+      "bright": 0.027522935779816515,
+      "sampled": 1199,
+      "text": 1,
+      "textCount": 235,
+      "off": [],
+      "hits": 0.6428571428571429,
+      "rules": 28,
+      "gates": []
+    },
+    {
+      "id": "have-i-been-pwned",
+      "url": "https://haveibeenpwned.com/",
+      "landed": "https://haveibeenpwned.com/",
+      "status": "themed",
+      "title": "Have I Been Pwned: Check if your email address has been exposed in a data breach",
+      "host": "haveibeenpwned.com",
+      "onPalette": 0.9954296160877514,
+      "bright": 0.004570383912248629,
+      "sampled": 1094,
+      "text": 0.7368421052631579,
+      "textCount": 19,
+      "off": [
+        "#f6f8fa 0%",
+        "text #1d72a7 x3",
+        "text #f6f8fa x2"
+      ],
+      "hits": 0.13333333333333333,
+      "rules": 75,
+      "gates": []
+    },
+    {
+      "id": "holodex",
+      "url": "https://holodex.net/",
+      "landed": "https://holodex.net/",
+      "status": "themed",
+      "title": "Holodex",
+      "host": "holodex.net",
+      "onPalette": 0.9761336515513126,
+      "bright": 0,
+      "sampled": 838,
+      "text": 0.6938775510204082,
+      "textCount": 98,
+      "off": [
+        "text #ffffff x30",
+        "#7c0609 2%"
+      ],
+      "hits": 0.4166666666666667,
+      "rules": 48,
+      "gates": [
+        ":root:has(.theme--light)"
+      ]
+    },
+    {
+      "id": "home-manager-options-search",
+      "url": "https://home-manager-options.extranix.com/",
+      "landed": "https://home-manager-options.extranix.com/",
+      "status": "themed",
+      "title": "Home Manager - Option Search",
+      "host": "home-manager-options.extranix.com",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1186,
+      "text": 1,
+      "textCount": 57,
+      "off": [],
+      "hits": 0.7727272727272727,
+      "rules": 22,
+      "gates": []
+    },
+    {
+      "id": "homepage",
+      "url": "https://homepage../",
+      "landed": "chrome-error://chromewebdata/",
+      "status": "nomatch",
+      "reason": "landed on an address the style doesn't cover"
+    },
+    {
+      "id": "hoogle",
+      "url": "https://hoogle.haskell.org/",
+      "landed": "https://hoogle.haskell.org/",
+      "status": "themed",
+      "title": "Hoogle",
+      "host": "hoogle.haskell.org",
+      "onPalette": 1,
+      "bright": 0.03361344537815126,
+      "sampled": 1190,
+      "text": 1,
+      "textCount": 24,
+      "off": [],
+      "hits": 0.40476190476190477,
+      "rules": 42,
+      "gates": []
+    },
+    {
+      "id": "hoppscotch",
+      "url": "https://hoppscotch.io/",
+      "landed": "https://hoppscotch.io/",
+      "status": "themed",
+      "title": "Hoppscotch • Open source API development ecosystem • Hoppscotch",
+      "host": "hoppscotch.io",
+      "onPalette": 1,
+      "bright": 0.006785411365564037,
+      "sampled": 1179,
+      "text": 0.975609756097561,
+      "textCount": 41,
+      "off": [
+        "text #10b981 x1"
+      ],
+      "hits": 0.3125,
+      "rules": 16,
+      "gates": [
+        ":root.light"
+      ]
+    },
+    {
+      "id": "hyperpipe",
+      "url": "https://hyperpipe.surge.sh/",
+      "landed": "https://hyperpipe.surge.sh/",
+      "status": "themed",
+      "title": "Hyperpipe",
+      "host": "hyperpipe.surge.sh",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1044,
+      "text": 1,
+      "textCount": 30,
+      "off": [],
+      "hits": 0.3333333333333333,
+      "rules": 9,
+      "gates": []
+    },
+    {
+      "id": "ichi.moe",
+      "url": "https://ichi.moe/",
+      "landed": "https://ichi.moe/",
+      "status": "themed",
+      "title": "ichi.moe - Japanese transliteration and dictionary service",
+      "host": "ichi.moe",
+      "onPalette": 1,
+      "bright": 0.004545454545454545,
+      "sampled": 1100,
+      "text": 1,
+      "textCount": 20,
+      "off": [],
+      "hits": 0.35555555555555557,
+      "rules": 45,
+      "gates": []
+    },
+    {
+      "id": "indie-wiki-buddy",
+      "url": "https://ya.ru/",
+      "landed": "https://ya.ru/",
+      "status": "themed",
+      "title": "Яндекс — быстрый поиск в интернете",
+      "host": "ya.ru",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1194,
+      "text": 0.6666666666666666,
+      "textCount": 6,
+      "off": [
+        "text #ffffff x2"
+      ],
+      "hits": 0,
+      "rules": 3,
+      "gates": []
+    },
+    {
+      "id": "inoreader",
+      "url": "https://inoreader.com/",
+      "landed": "https://www.inoreader.com/",
+      "status": "partial",
+      "title": "Inoreader - RSS reader and news aggregator",
+      "host": "www.inoreader.com",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 91,
+      "text": 0.5,
+      "textCount": 6,
+      "off": [
+        "text #fefefe x3"
+      ],
+      "hits": 0.1875,
+      "rules": 80,
+      "gates": []
+    },
+    {
+      "id": "instagram",
+      "url": "https://instagram.com/",
+      "landed": "https://www.instagram.com/",
+      "status": "themed",
+      "title": "Instagram",
+      "host": "www.instagram.com",
+      "onPalette": 0.9823008849557522,
+      "bright": 0,
+      "sampled": 1017,
+      "text": 0.875,
+      "textCount": 40,
+      "off": [
+        "#133b6d 2%",
+        "text #00376b x2",
+        "text #4ba9fe x1",
+        "text #ffffff x1",
+        "text #4a5df9 x1"
+      ],
+      "hits": 0.07575757575757576,
+      "rules": 132,
+      "gates": [
+        "._aa4c, ._aa4c .x1qjc9v5, ._aa4c .x9f619, ._aa4c .x78zum5, ._aa4c .xdt5ytf, ._aa4c .x1iyjq"
+      ]
+    },
+    {
+      "id": "invidious",
+      "url": "https://yewtu.be/",
+      "landed": "https://yewtu.be/",
+      "status": "themed",
+      "title": "Invidious - search",
+      "host": "yewtu.be",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1200,
+      "text": 1,
+      "textCount": 14,
+      "off": [],
+      "hits": 0.04878048780487805,
+      "rules": 123,
+      "gates": []
+    },
+    {
+      "id": "invokeai",
+      "status": "skipped",
+      "reason": "no public address to visit (self-hosted or pattern-only)"
+    },
+    {
+      "id": "jisho",
+      "url": "https://jisho.org/",
+      "landed": "https://jisho.org/",
+      "status": "themed",
+      "title": "Jisho.org: Japanese Dictionary",
+      "host": "jisho.org",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1184,
+      "text": 1,
+      "textCount": 32,
+      "off": [],
+      "hits": 0.1039426523297491,
+      "rules": 279,
+      "gates": []
+    },
+    {
+      "id": "keybr.com",
+      "url": "https://keybr.com/",
+      "landed": "https://www.keybr.com/",
+      "status": "themed",
+      "title": "Practice",
+      "host": "www.keybr.com",
+      "onPalette": 1,
+      "bright": 0.0017513134851138354,
+      "sampled": 1142,
+      "text": 1,
+      "textCount": 209,
+      "off": [],
+      "hits": 0.3333333333333333,
+      "rules": 9,
+      "gates": [
+        "html[data-color=\"dark\"]",
+        "html[data-color=\"light\"]"
+      ]
+    },
+    {
+      "id": "keyoxide",
+      "url": "https://docs.keyoxide.org/",
+      "landed": "https://docs.keyoxide.org/",
+      "status": "themed",
+      "title": "Keyoxide Docs",
+      "host": "docs.keyoxide.org",
+      "onPalette": 1,
+      "bright": 0.007556675062972292,
+      "sampled": 1191,
+      "text": 1,
+      "textCount": 84,
+      "off": [],
+      "hits": 0.23809523809523808,
+      "rules": 21,
+      "gates": []
+    },
+    {
+      "id": "lastfm",
+      "url": "https://last.fm/",
+      "landed": "https://www.last.fm/",
+      "status": "themed",
+      "title": "Last.fm - Rate Limited",
+      "host": "www.last.fm",
+      "onPalette": 0.9341317365269461,
+      "bright": 0,
+      "sampled": 1169,
+      "text": 1,
+      "textCount": 12,
+      "off": [
+        "#000000 7%"
+      ],
+      "hits": 0.0111731843575419,
+      "rules": 179,
+      "gates": []
+    },
+    {
+      "id": "learn-x-in-y-minutes",
+      "url": "https://learnxinyminutes.com/",
+      "landed": "https://learnxinyminutes.com/",
+      "status": "themed",
+      "title": "Learn X in Y Minutes: Scenic Programming Language Tours",
+      "host": "learnxinyminutes.com",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1200,
+      "text": 1,
+      "textCount": 66,
+      "off": [],
+      "hits": 0.1111111111111111,
+      "rules": 72,
+      "gates": [
+        "html.light",
+        "html.dark"
+      ]
+    },
+    {
+      "id": "lemmy",
+      "url": "https://lemmy.ml/",
+      "status": "blocked",
+      "reason": "bot check or block page"
+    },
+    {
+      "id": "libreddit",
+      "url": "https://r.nf/",
+      "landed": "https://r.nf/",
+      "status": "themed",
+      "title": "R.NF - R.NF is a decentralized space for open discussion, built on Lemmy",
+      "host": "r.nf",
+      "onPalette": 0.9958333333333333,
+      "bright": 0.0025,
+      "sampled": 1200,
+      "text": 0.7625,
+      "textCount": 80,
+      "off": [
+        "text #66d7ba x7",
+        "text #3498db x5",
+        "#00bc8c 0%",
+        "text #000000 x3",
+        "text #ffffff x3",
+        "#e74c3c 0%",
+        "text #00bc8c x1"
+      ],
+      "hits": 0.375,
+      "rules": 8,
+      "gates": []
+    },
+    {
+      "id": "lichess",
+      "url": "https://lichess.org/",
+      "status": "blocked",
+      "reason": "bot check or block page"
+    },
+    {
+      "id": "lingva",
+      "url": "https://lingva.ml/",
+      "landed": "https://lingva.ml/",
+      "status": "broken",
+      "title": "Free Auto Detect to Slovenian Translator | Lingva.ml",
+      "host": "lingva.ml",
+      "onPalette": 0,
+      "bright": 1,
+      "sampled": 1200,
+      "text": 0.9166666666666666,
+      "textCount": 24,
+      "off": [
+        "#ffffff 42%",
+        "#f8fafc 36%",
+        "#f1f5f9 17%",
+        "#f8f9fa 4%",
+        "#10b981 0%",
+        "text #10b981 x1",
+        "text #ffffff x1"
+      ],
+      "hits": 0,
+      "rules": 36,
+      "gates": []
+    },
+    {
+      "id": "linkedin",
+      "url": "https://www.linkedin.com/",
+      "landed": "https://www.linkedin.com/",
+      "status": "broken",
+      "title": "Autentificați-vă sau înscrieți-vă | LinkedIn",
+      "host": "www.linkedin.com",
+      "onPalette": 0,
+      "bright": 0.9912280701754386,
+      "sampled": 912,
+      "text": 0.7777777777777778,
+      "textCount": 27,
+      "off": [
+        "#ffffff 95%",
+        "#f4f2ee 4%",
+        "#0a66c2 1%",
+        "text #0a66c2 x5",
+        "text #ffffff x1"
+      ],
+      "hits": 0.3,
+      "rules": 10,
+      "gates": [
+        ":root.theme--dark, :root.theme--mercado-dark"
+      ]
+    },
+    {
+      "id": "listenbrainz",
+      "url": "https://listenbrainz.org/",
+      "landed": "https://listenbrainz.org/",
+      "status": "partial",
+      "title": "ListenBrainz",
+      "host": "listenbrainz.org",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 812,
+      "text": 0.48148148148148145,
+      "textCount": 27,
+      "off": [
+        "text #f5f3fa x14"
+      ],
+      "hits": 0.1830065359477124,
+      "rules": 153,
+      "gates": []
+    },
+    {
+      "id": "lobste.rs",
+      "url": "https://lobste.rs/",
+      "landed": "https://lobste.rs/",
+      "status": "themed",
+      "title": "Lobsters",
+      "host": "lobste.rs",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1193,
+      "text": 1,
+      "textCount": 197,
+      "off": [],
+      "hits": 0.2222222222222222,
+      "rules": 18,
+      "gates": [
+        "html:has(head > link[rel=\"stylesheet\"][href^=\"/assets/light-\"])",
+        "html:has(head > link[rel=\"stylesheet\"][href^=\"/assets/dark-\"])"
+      ]
+    },
+    {
+      "id": "mastodon",
+      "url": "https://fosstodon.org/",
+      "landed": "https://fosstodon.org/explore",
+      "status": "themed",
+      "title": "Explore - Fosstodon",
+      "host": "fosstodon.org",
+      "onPalette": 1,
+      "bright": 0.013157894736842105,
+      "sampled": 988,
+      "text": 1,
+      "textCount": 37,
+      "off": [],
+      "hits": 0.3333333333333333,
+      "rules": 12,
+      "gates": [
+        "[data-color-scheme=\"light\"]"
+      ]
+    },
+    {
+      "id": "mdbook",
+      "url": "https://doc.redox-os.org/",
+      "landed": "https://doc.redox-os.org/",
+      "status": "partial",
+      "title": "",
+      "host": "doc.redox-os.org",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1200,
+      "text": 0,
+      "textCount": 5,
+      "off": [
+        "text #9e9eff x5"
+      ],
+      "hits": 0.2222222222222222,
+      "rules": 9,
+      "gates": []
+    },
+    {
+      "id": "mdn",
+      "url": "https://developer.mozilla.org/",
+      "landed": "https://developer.mozilla.org/en-US/",
+      "status": "themed",
+      "title": "MDN Web Docs",
+      "host": "developer.mozilla.org",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1055,
+      "text": 1,
+      "textCount": 58,
+      "off": [],
+      "hits": 0.1111111111111111,
+      "rules": 18,
+      "gates": [
+        ".light",
+        ".dark"
+      ]
+    },
+    {
+      "id": "microsoft-word",
+      "url": "https://live.com/",
+      "landed": "https://www.microsoft.com/en-us/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook",
+      "status": "nomatch",
+      "reason": "landed on an address the style doesn't cover"
+    },
+    {
+      "id": "migadu-webmail",
+      "url": "https://webmail.migadu.com/",
+      "landed": "https://webmail.migadu.com/",
+      "status": "themed",
+      "title": "Migadu Webmail",
+      "host": "webmail.migadu.com",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1200,
+      "text": 1,
+      "textCount": 9,
+      "off": [],
+      "hits": 0.09230769230769231,
+      "rules": 65,
+      "gates": []
+    },
+    {
+      "id": "minesweeper",
+      "url": "https://minesweeper.online/",
+      "landed": "https://minesweeper.online/",
+      "status": "themed",
+      "title": "Minesweeper Online",
+      "host": "minesweeper.online",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1111,
+      "text": 1,
+      "textCount": 48,
+      "off": [],
+      "hits": 0.5074626865671642,
+      "rules": 67,
+      "gates": []
+    },
+    {
+      "id": "modrinth",
+      "url": "https://modrinth.com/",
+      "landed": "https://modrinth.com/",
+      "status": "broken",
+      "title": "Modrinth",
+      "host": "modrinth.com",
+      "onPalette": 0.1891891891891892,
+      "bright": 0,
+      "sampled": 74,
+      "text": 1,
+      "textCount": 2,
+      "off": [
+        "#00bd3c 81%"
+      ],
+      "hits": 0.36363636363636365,
+      "rules": 22,
+      "gates": []
+    },
+    {
+      "id": "namemc",
+      "url": "https://namemc.com/",
+      "status": "blocked",
+      "reason": "bot check or block page"
+    },
+    {
+      "id": "neovim.io",
+      "url": "https://neovim.io/",
+      "landed": "https://neovim.io/",
+      "status": "themed",
+      "title": "Neovim",
+      "host": "neovim.io",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1050,
+      "text": 1,
+      "textCount": 49,
+      "off": [],
+      "hits": 0.6923076923076923,
+      "rules": 13,
+      "gates": []
+    },
+    {
+      "id": "nitter",
+      "url": "https://t.com.sb/",
+      "landed": "chrome-error://chromewebdata/",
+      "status": "nomatch",
+      "reason": "landed on an address the style doesn't cover"
+    },
+    {
+      "id": "nixos-manual",
+      "url": "https://nixos.org/manual/",
+      "landed": "https://nixos.org/learn/",
+      "status": "nomatch",
+      "reason": "landed on an address the style doesn't cover"
+    },
+    {
+      "id": "nixos-search",
+      "url": "https://search.nixos.org/",
+      "landed": "https://search.nixos.org/packages",
+      "status": "themed",
+      "title": "NixOS Search - Packages",
+      "host": "search.nixos.org",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1197,
+      "text": 1,
+      "textCount": 13,
+      "off": [],
+      "hits": 0.2,
+      "rules": 15,
+      "gates": [
+        ":root[data-theme=\"dark\"]",
+        ":root[data-theme=\"light\"]"
+      ]
+    },
+    {
+      "id": "npm",
+      "url": "https://www.npmjs.com/",
+      "status": "blocked",
+      "reason": "bot check or block page"
+    },
+    {
+      "id": "npmx",
+      "url": "https://npmx.dev/",
+      "landed": "https://npmx.dev/",
+      "status": "themed",
+      "title": "npmx - Package Browser for the npm Registry",
+      "host": "npmx.dev",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1182,
+      "text": 1,
+      "textCount": 0,
+      "off": [],
+      "hits": 0.5,
+      "rules": 6,
+      "gates": [
+        ":root[data-theme=\"light\"]"
+      ]
+    },
+    {
+      "id": "ollama",
+      "url": "https://ollama.com/",
+      "landed": "https://ollama.com/",
+      "status": "themed",
+      "title": "Ollama · Run AI models locally and in the cloud",
+      "host": "ollama.com",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1192,
+      "text": 1,
+      "textCount": 25,
+      "off": [],
+      "hits": 0.23255813953488372,
+      "rules": 43,
+      "gates": []
+    },
+    {
+      "id": "openmediavault",
+      "status": "skipped",
+      "reason": "no public address to visit (self-hosted or pattern-only)"
+    },
+    {
+      "id": "paste.rs",
+      "url": "https://paste.rs/",
+      "landed": "https://paste.rs/",
+      "status": "themed",
+      "title": "Rocket Powered Pastebin",
+      "host": "paste.rs",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1200,
+      "text": 1,
+      "textCount": 3,
+      "off": [],
+      "hits": 0.13333333333333333,
+      "rules": 30,
+      "gates": []
+    },
+    {
+      "id": "pcpartpicker",
+      "url": "https://pcpartpicker.com/",
+      "status": "blocked",
+      "reason": "bot check or block page"
+    },
+    {
+      "id": "perplexity",
+      "url": "https://perplexity.ai/",
+      "landed": "https://www.perplexity.ai/",
+      "status": "themed",
+      "title": "Perplexity",
+      "host": "www.perplexity.ai",
+      "onPalette": 0.974937343358396,
+      "bright": 0,
+      "sampled": 1197,
+      "text": 0.8,
+      "textCount": 20,
+      "off": [
+        "#016a71 3%",
+        "text #ffffff x2",
+        "text #4e99a3 x2"
+      ],
+      "hits": 0.03888888888888889,
+      "rules": 180,
+      "gates": []
+    },
+    {
+      "id": "phanpy",
+      "url": "https://phanpy.social/",
+      "landed": "https://phanpy.social/",
+      "status": "themed",
+      "title": "Phanpy",
+      "host": "phanpy.social",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 698,
+      "text": 1,
+      "textCount": 3,
+      "off": [],
+      "hits": 0.1875,
+      "rules": 16,
+      "gates": [
+        ":root.is-light"
+      ]
+    },
+    {
+      "id": "picrew",
+      "url": "https://picrew.me/",
+      "landed": "https://picrew.me/en",
+      "status": "broken",
+      "title": "Picrew | The Character Maker & Creator",
+      "host": "picrew.me",
+      "onPalette": 0.1982651796778191,
+      "bright": 0.7769516728624535,
+      "sampled": 807,
+      "text": 0.7096774193548387,
+      "textCount": 31,
+      "off": [
+        "#ffffff 59%",
+        "#f5f5f5 14%",
+        "#ffbd16 5%",
+        "#1967d2 2%",
+        "#ff597e 1%",
+        "text #ffffff x4",
+        "text #000000 x3",
+        "text #ff587e x1"
+      ],
+      "hits": 0.049079754601226995,
+      "rules": 326,
+      "gates": []
+    },
+    {
+      "id": "pinterest",
+      "status": "skipped",
+      "reason": "no public address to visit (self-hosted or pattern-only)"
+    },
+    {
+      "id": "planet-minecraft",
+      "url": "https://planetminecraft.com/",
+      "status": "blocked",
+      "reason": "bot check or block page"
+    },
+    {
+      "id": "poe",
+      "url": "https://poe.com",
+      "status": "blocked",
+      "reason": "bot check or block page"
+    },
+    {
+      "id": "porkbun",
+      "url": "https://porkbun.com/",
+      "landed": "https://porkbun.com/",
+      "status": "themed",
+      "title": "",
+      "host": "porkbun.com",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1200,
+      "text": 1,
+      "textCount": 0,
+      "off": [],
+      "hits": 0.04838709677419355,
+      "rules": 62,
+      "gates": []
+    },
+    {
+      "id": "pronouns.cc",
+      "url": "https://pronouns.cc/",
+      "landed": "https://pronouns.cc/",
+      "status": "themed",
+      "title": "pronouns.cc",
+      "host": "pronouns.cc",
+      "onPalette": 1,
+      "bright": 0.0042158516020236085,
+      "sampled": 1186,
+      "text": 1,
+      "textCount": 43,
+      "off": [],
+      "hits": 0.125,
+      "rules": 48,
+      "gates": [
+        ":root[data-bs-theme=\"light\"]"
+      ]
+    },
+    {
+      "id": "pronouns.page",
+      "url": "https://pronom.it/",
+      "landed": "https://pronom.it/",
+      "status": "partial",
+      "title": "Pronom.it",
+      "host": "pronom.it",
+      "onPalette": 0.8690575479566305,
+      "bright": 0.13094245204336946,
+      "sampled": 1199,
+      "text": 1,
+      "textCount": 27,
+      "off": [
+        "#ffffff 13%"
+      ],
+      "hits": 0.2153846153846154,
+      "rules": 130,
+      "gates": [
+        "body:not([data-theme=\"dark\"])"
+      ]
+    },
+    {
+      "id": "proton",
+      "status": "skipped",
+      "reason": "no public address to visit (self-hosted or pattern-only)"
+    },
+    {
+      "id": "pypi",
+      "url": "https://pypi.org/",
+      "landed": "https://pypi.org/",
+      "status": "partial",
+      "title": "PyPI · The Python Package Index",
+      "host": "pypi.org",
+      "onPalette": 0.7712363330529857,
+      "bright": 0.2287636669470143,
+      "sampled": 1189,
+      "text": 1,
+      "textCount": 20,
+      "off": [
+        "#f9f9f9 23%",
+        "#fddd8c 0%"
+      ],
+      "hits": 0.17532467532467533,
+      "rules": 154,
+      "gates": []
+    },
+    {
+      "id": "pythonanywhere",
+      "url": "https://eu.pythonanywhere.com/",
+      "landed": "https://eu.pythonanywhere.com/",
+      "status": "themed",
+      "title": "Host, run, and code Python in the cloud: PythonAnywhere",
+      "host": "eu.pythonanywhere.com",
+      "onPalette": 1,
+      "bright": 0.059003051881993895,
+      "sampled": 983,
+      "text": 1,
+      "textCount": 21,
+      "off": [],
+      "hits": 0.1596958174904943,
+      "rules": 263,
+      "gates": []
+    },
+    {
+      "id": "quizlet",
+      "url": "https://quizlet.com/",
+      "status": "blocked",
+      "reason": "bot check or block page"
+    },
+    {
+      "id": "raindrop",
+      "url": "https://app.raindrop.io/",
+      "landed": "https://app.raindrop.io/account/login",
+      "status": "themed",
+      "title": "Sign in",
+      "host": "app.raindrop.io",
+      "onPalette": 1,
+      "bright": 0.020100502512562814,
+      "sampled": 1194,
+      "text": 1,
+      "textCount": 8,
+      "off": [],
+      "hits": 0.10416666666666667,
+      "rules": 48,
+      "gates": [
+        "[data-theme=\"day\"], [data-theme=\"sunset\"], [data-theme=\"day\"] [data-theme], [data-theme=\"s",
+        "[class^=\"theme-\"][data-index=\"0\"], [class^=\"theme-\"][data-index=\"2\"] > [class^=\"main-\"], [",
+        "[class^=\"theme-\"][data-index=\"1\"], [class^=\"theme-\"][data-index=\"2\"] > [class^=\"sidebar-\"]"
+      ]
+    },
+    {
+      "id": "react.dev",
+      "url": "https://react.dev/",
+      "landed": "https://react.dev/",
+      "status": "themed",
+      "title": "React",
+      "host": "react.dev",
+      "onPalette": 1,
+      "bright": 0.007594936708860759,
+      "sampled": 1185,
+      "text": 1,
+      "textCount": 17,
+      "off": [],
+      "hits": 0.18181818181818182,
+      "rules": 220,
+      "gates": []
+    },
+    {
+      "id": "reddit",
+      "url": "https://reddit.com/",
+      "landed": "https://www.reddit.com/",
+      "status": "themed",
+      "title": "",
+      "host": "www.reddit.com",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1090,
+      "text": 1,
+      "textCount": 3,
+      "off": [],
+      "hits": 0.2222222222222222,
+      "rules": 27,
+      "gates": []
+    },
+    {
+      "id": "regex101",
+      "url": "https://regex101.com/",
+      "landed": "https://regex101.com/",
+      "status": "themed",
+      "title": "regex101: Online Regex Tester, Builder, Converter & Debugger",
+      "host": "regex101.com",
+      "onPalette": 0.8946078431372549,
+      "bright": 0.007352941176470588,
+      "sampled": 816,
+      "text": 0.7368421052631579,
+      "textCount": 76,
+      "off": [
+        "#163452 10%",
+        "text #60b2ff x8",
+        "text #6bc68a x8",
+        "#f5d880 1%",
+        "text #e3c77d x3",
+        "#423922 0%",
+        "text #f5d880 x1"
+      ],
+      "hits": 0.5,
+      "rules": 8,
+      "gates": [
+        ":root[data-theme=\"light\"]"
+      ]
+    },
+    {
+      "id": "rentry.co",
+      "url": "https://rentry./",
+      "landed": "chrome-error://chromewebdata/",
+      "status": "nomatch",
+      "reason": "landed on an address the style doesn't cover"
+    },
+    {
+      "id": "scalar",
+      "url": "https://scalar.com/",
+      "landed": "https://scalar.com/",
+      "status": "themed",
+      "title": "Scalar — API Documentation, SDKs & Hosted MCP Servers",
+      "host": "scalar.com",
+      "onPalette": 1,
+      "bright": 0.019524617996604415,
+      "sampled": 1178,
+      "text": 1,
+      "textCount": 32,
+      "off": [],
+      "hits": 0.4117647058823529,
+      "rules": 17,
+      "gates": [
+        ".light-mode"
+      ]
+    },
+    {
+      "id": "searchix",
+      "url": "https://searchix.ovh/",
+      "landed": "https://searchix.ovh/",
+      "status": "themed",
+      "title": "Searchix",
+      "host": "searchix.ovh",
+      "onPalette": 1,
+      "bright": 0.0016666666666666668,
+      "sampled": 1200,
+      "text": 1,
+      "textCount": 27,
+      "off": [],
+      "hits": 1,
+      "rules": 4,
+      "gates": []
+    },
+    {
+      "id": "searxng",
+      "url": "https://search.bus-hit.me/",
+      "landed": "chrome-error://chromewebdata/",
+      "status": "nomatch",
+      "reason": "landed on an address the style doesn't cover"
+    },
+    {
+      "id": "seventv",
+      "url": "https://twitch.tv/",
+      "landed": "https://www.twitch.tv/",
+      "status": "partial",
+      "title": "Twitch",
+      "host": "www.twitch.tv",
+      "onPalette": 0.6612410986775178,
+      "bright": 0.002034587995930824,
+      "sampled": 983,
+      "text": 0.21311475409836064,
+      "textCount": 61,
+      "off": [
+        "#451093 32%",
+        "text #efeff1 x29",
+        "text #ffffff x14",
+        "#54239c 1%",
+        "text #bf94ff x3",
+        "#9147ff 0%",
+        "#ffffff 0%",
+        "text #000000 x2"
+      ],
+      "hits": 0.02,
+      "rules": 50,
+      "gates": []
+    },
+    {
+      "id": "shinigami-eyes",
+      "url": "https://c.im/",
+      "landed": "https://c.im/explore",
+      "status": "themed",
+      "title": "Trending - C.IM",
+      "host": "c.im",
+      "onPalette": 0.9916839916839917,
+      "bright": 0,
+      "sampled": 962,
+      "text": 0.6,
+      "textCount": 50,
+      "off": [
+        "text #eeedf3 x19",
+        "#5638cc 1%",
+        "text #ffffff x1"
+      ],
+      "hits": 0.3333333333333333,
+      "rules": 3,
+      "gates": []
+    },
+    {
+      "id": "snapchat-web",
+      "url": "https://www.snapchat.com/web",
+      "landed": "https://www.snapchat.com/web",
+      "status": "themed",
+      "title": "Snapchat for Web.",
+      "host": "www.snapchat.com",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1158,
+      "text": 1,
+      "textCount": 3,
+      "off": [],
+      "hits": 0.13636363636363635,
+      "rules": 22,
+      "gates": [
+        ":root[theme=\"light\"], :root[theme=\"light\"] body > main#root *"
+      ]
+    },
+    {
+      "id": "snips-sh",
+      "url": "https://snips.sh/",
+      "landed": "https://snips.sh/",
+      "status": "themed",
+      "title": "snips.sh",
+      "host": "snips.sh",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1194,
+      "text": 1,
+      "textCount": 45,
+      "off": [],
+      "hits": 0.6666666666666666,
+      "rules": 3,
+      "gates": []
+    },
+    {
+      "id": "spotify-web",
+      "url": "https://open.spotify.com/",
+      "landed": "https://open.spotify.com/",
+      "status": "themed",
+      "title": "Spotify - Web Player: Listen to Music, Podcasts, and Audiobooks Online",
+      "host": "open.spotify.com",
+      "onPalette": 0.9523809523809523,
+      "bright": 0.012531328320802004,
+      "sampled": 1197,
+      "text": 0.7662337662337663,
+      "textCount": 77,
+      "off": [
+        "#000000 4%",
+        "#ffffff 1%",
+        "text #ffffff x14",
+        "text #000000 x4"
+      ],
+      "hits": 0.24509803921568626,
+      "rules": 102,
+      "gates": []
+    },
+    {
+      "id": "stack-overflow",
+      "url": "https://superuser.com/",
+      "landed": "https://superuser.com/",
+      "status": "partial",
+      "title": "Super User",
+      "host": "superuser.com",
+      "onPalette": 0.8186440677966101,
+      "bright": 0.18135593220338983,
+      "sampled": 1180,
+      "text": 1,
+      "textCount": 149,
+      "off": [
+        "#edf5fd 18%"
+      ],
+      "hits": 0.0728476821192053,
+      "rules": 151,
+      "gates": [
+        "body:not(.theme-highcontrast).unified-theme.theme-dark, body:not(.theme-highcontrast).unif",
+        "body:not(.theme-highcontrast).unified-theme.theme-system, body:not(.theme-highcontrast).un",
+        "body:not(.theme-highcontrast).unified-theme.theme-system"
+      ]
+    },
+    {
+      "id": "startpage",
+      "url": "https://startpage.com/",
+      "status": "blocked",
+      "reason": "bot check or block page"
+    },
+    {
+      "id": "status.cafe",
+      "url": "https://status.cafe/",
+      "landed": "https://status.cafe/",
+      "status": "themed",
+      "title": "Status Cafe",
+      "host": "status.cafe",
+      "onPalette": 1,
+      "bright": 0.015873015873015872,
+      "sampled": 1197,
+      "text": 0.96,
+      "textCount": 50,
+      "off": [
+        "text #006400 x1",
+        "text #9e9eff x1"
+      ],
+      "hits": 0.3684210526315789,
+      "rules": 19,
+      "gates": [
+        ":root input"
+      ]
+    },
+    {
+      "id": "substack",
+      "url": "https://substack.com/",
+      "landed": "https://substack.com/",
+      "status": "themed",
+      "title": "Substack",
+      "host": "substack.com",
+      "onPalette": 0.9530075187969925,
+      "bright": 0.046992481203007516,
+      "sampled": 1064,
+      "text": 0.6981132075471698,
+      "textCount": 53,
+      "off": [
+        "#ffffff 5%",
+        "text #ffffff x16"
+      ],
+      "hits": 0.15384615384615385,
+      "rules": 26,
+      "gates": []
+    },
+    {
+      "id": "syncthing",
+      "status": "skipped",
+      "reason": "no public address to visit (self-hosted or pattern-only)"
+    },
+    {
+      "id": "tabnews",
+      "url": "https://tabnews.com.br/",
+      "landed": "https://www.tabnews.com.br/",
+      "status": "broken",
+      "title": "TabNews: Conteúdos para quem trabalha com Programação e Tecnologia",
+      "host": "www.tabnews.com.br",
+      "onPalette": 0.0659432387312187,
+      "bright": 0.9340567612687813,
+      "sampled": 1198,
+      "text": 0.9361702127659575,
+      "textCount": 94,
+      "off": [
+        "#ffffff 93%",
+        "text #ffffff x5",
+        "text #1a7f37 x1"
+      ],
+      "hits": 0.02631578947368421,
+      "rules": 76,
+      "gates": [
+        ":root:has(div[data-color-mode=\"dark\"])"
+      ]
+    },
+    {
+      "id": "tldraw",
+      "url": "https://tldraw.com/",
+      "landed": "https://www.tldraw.com/",
+      "status": "themed",
+      "title": "tldraw • very good free whiteboard",
+      "host": "www.tldraw.com",
+      "onPalette": 0.9991666666666666,
+      "bright": 0.006666666666666667,
+      "sampled": 1200,
+      "text": 1,
+      "textCount": 4,
+      "off": [
+        "#6ed166 0%"
+      ],
+      "hits": 0.046296296296296294,
+      "rules": 324,
+      "gates": [
+        ".tl-theme__dark",
+        ":root:has(.tl-container.tl-theme__dark) .cl-modalContent",
+        ":root:has(.tl-container.tl-theme__light) .cl-modalContent"
+      ]
+    },
+    {
+      "id": "trinket",
+      "url": "https://trinket.io/",
+      "landed": "https://trinket.io/",
+      "status": "themed",
+      "title": "Trinket has shut down",
+      "host": "trinket.io",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1186,
+      "text": 0.8823529411764706,
+      "textCount": 17,
+      "off": [
+        "text #e6e8ea x2"
+      ],
+      "hits": 0.029045643153526972,
+      "rules": 241,
+      "gates": []
+    },
+    {
+      "id": "tuta",
+      "url": "https://app.tuta.com/",
+      "landed": "https://app.tuta.com/login",
+      "status": "themed",
+      "title": "Tuta: Login & Sign up for free",
+      "host": "app.tuta.com",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1194,
+      "text": 0.6923076923076923,
+      "textCount": 13,
+      "off": [
+        "text #f3ecec x3",
+        "text #561d22 x1"
+      ],
+      "hits": 0.2222222222222222,
+      "rules": 36,
+      "gates": []
+    },
+    {
+      "id": "twitch",
+      "url": "https://twitch.tv/",
+      "landed": "https://www.twitch.tv/",
+      "status": "themed",
+      "title": "Twitch",
+      "host": "www.twitch.tv",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 984,
+      "text": 1,
+      "textCount": 66,
+      "off": [],
+      "hits": 0.03968253968253968,
+      "rules": 378,
+      "gates": [
+        ".tw-root--theme-light, .tw-root--theme-light .tw-dialog-layer, .tw-root--theme-light [clas"
+      ]
+    },
+    {
+      "id": "twitter",
+      "url": "https://x.com/",
+      "landed": "chrome-error://chromewebdata/",
+      "status": "nomatch",
+      "reason": "landed on an address the style doesn't cover"
+    },
+    {
+      "id": "vercel",
+      "url": "https://vercel.com/",
+      "landed": "https://vercel.com/",
+      "status": "themed",
+      "title": "Agentic Infrastructure - Vercel",
+      "host": "vercel.com",
+      "onPalette": 1,
+      "bright": 0.0075,
+      "sampled": 1200,
+      "text": 1,
+      "textCount": 17,
+      "off": [],
+      "hits": 0.18181818181818182,
+      "rules": 22,
+      "gates": [
+        ":root.light-theme"
+      ]
+    },
+    {
+      "id": "vikunja",
+      "url": "https://try.vikunja.io/",
+      "landed": "https://try.vikunja.io/login",
+      "status": "themed",
+      "title": "Login | Vikunja",
+      "host": "try.vikunja.io",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 373,
+      "text": 0.8823529411764706,
+      "textCount": 17,
+      "off": [
+        "text #e5e7eb x2"
+      ],
+      "hits": 0.08928571428571429,
+      "rules": 112,
+      "gates": [
+        ":root.light"
+      ]
+    },
+    {
+      "id": "web.dev",
+      "url": "https://web.dev",
+      "landed": "https://web.dev/",
+      "status": "themed",
+      "title": "web.dev",
+      "host": "web.dev",
+      "onPalette": 0.92,
+      "bright": 0.074,
+      "sampled": 1000,
+      "text": 0.8666666666666667,
+      "textCount": 15,
+      "off": [
+        "#e8f0fe 7%",
+        "#1a73e8 1%",
+        "text #1967d2 x1",
+        "text #ffffff x1"
+      ],
+      "hits": 0.6,
+      "rules": 15,
+      "gates": []
+    },
+    {
+      "id": "wiki.nixos.org",
+      "url": "https://wiki.nixos.org/",
+      "landed": "https://wiki.nixos.org/wiki/NixOS_Wiki",
+      "status": "themed",
+      "title": "NixOS Wiki - Official NixOS Wiki",
+      "host": "wiki.nixos.org",
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1188,
+      "text": 1,
+      "textCount": 73,
+      "off": [],
+      "hits": 0.17511520737327188,
+      "rules": 217,
+      "gates": []
+    },
+    {
+      "id": "wikipedia",
+      "url": "https://wikidata.org/",
+      "landed": "https://www.wikidata.org/wiki/Wikidata:Main_Page",
+      "status": "themed",
+      "title": "Wikidata",
+      "host": "www.wikidata.org",
+      "onPalette": 0.9664138678223185,
+      "bright": 0.0021668472372697724,
+      "sampled": 923,
+      "text": 0.9615384615384616,
+      "textCount": 52,
+      "off": [
+        "#006699 2%",
+        "#339966 2%",
+        "#ffffff 0%",
+        "text #ffffff x2"
+      ],
+      "hits": 0.05865921787709497,
+      "rules": 358,
+      "gates": [
+        ":root.skin-theme-clientpref-night",
+        ":root:has(.central-featured)"
+      ]
+    },
+    {
+      "id": "wikiwand",
+      "url": "https://wikiwand.com/",
+      "status": "blocked",
+      "reason": "bot check or block page"
+    },
+    {
+      "id": "youtube",
+      "url": "https://youtube.com/",
+      "landed": "https://www.youtube.com/",
+      "status": "themed",
+      "title": "YouTube",
+      "host": "www.youtube.com",
+      "onPalette": 1,
+      "bright": 0.004166666666666667,
+      "sampled": 1200,
+      "text": 1,
+      "textCount": 34,
+      "off": [],
+      "hits": 0.10282776349614396,
+      "rules": 389,
+      "gates": [
+        ":root[dark], :root[dark] [dark], :root[dark] [system-icons], :root[dark] [darker-dark-them",
+        "html[dark]",
+        ":root[dark]:not(.style-scope)"
+      ]
+    },
+    {
+      "id": "zen-browser-docs",
+      "url": "https://zen-browser.app/",
+      "landed": "https://zen-browser.app/",
+      "status": "themed",
+      "title": "Zen Browser",
+      "host": "zen-browser.app",
+      "onPalette": 1,
+      "bright": 0.02284527518172378,
+      "sampled": 963,
+      "text": 1,
+      "textCount": 14,
+      "off": [],
+      "hits": 0.2222222222222222,
+      "rules": 18,
+      "gates": [
+        ":root[data-theme=\"light\"], .light"
+      ]
+    }
+  ]
+}

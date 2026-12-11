@@ -51,6 +51,35 @@ are generated instead of hand-written:
 - a daily job reruns it and commits only when the site changed, so a
   reshuffle on the site's side is followed within a day.
 
+## Checking the whole set
+
+`tools/audit.mjs` checks how well every Catppuccin style themes its site, in
+whatever Omarchy theme is active. It opens each site's public front page in a
+throwaway headless Chromium (no cookies, no accounts), adds OmaWeb's compiled
+style the way the extension does, and looks at what's on screen:
+
+- **palette:** how much of the screen is in the theme's colors, sampled on a
+  grid the way your eye sees it (pictures and videos don't count, and
+  neither do dialog backdrops);
+- **bright:** how much is a bright surface on a dark theme;
+- **text:** how much visible text is in the theme's colors.
+
+Each site comes out `themed`, `partial` or `broken`, or `blocked` when the
+site answers with a bot check (left alone, never worked around). Sites are
+visited one at a time, a few seconds apart, once per run.
+
+Every run writes `reports/<date>/report.json`, kept in the repository: the
+history of what broke and when. Screenshots stay on the machine that ran it.
+
+```bash
+node tools/audit.mjs                 # every style (about 20 minutes)
+node tools/audit.mjs youtube github  # some
+AUDIT_NO_FIXES=1 node tools/audit.mjs youtube   # without this repo's fixes
+```
+
+`audit/pages.json` points a style at a better page to check when the front
+page isn't what the style is for (GitHub's logged-out landing page, say).
+
 ## The baseline every fix passes
 
 `tools/check.py` runs on every push, and OmaWeb runs the same checks again

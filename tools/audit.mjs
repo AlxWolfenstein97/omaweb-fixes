@@ -1,0 +1,291 @@
+#!/usr/bin/env node
+// Audit how well each Catppuccin style themes its site, in the current theme.
+//
+// Opens every site's public front page in a throwaway headless Chromium (no
+// cookies, no accounts), adds OmaWeb's compiled CSS the way the extension
+// does, then measures what's on screen:
+//
+//   onPalette  share of the visible area painted in one of the theme's roles
+//   bright     share of the area that is a bright surface (on a dark theme)
+//   text       share of visible text in a theme role
+//   off        the most common colors that aren't the theme's
+//
+// One site at a time with a pause between them, one page load each, so no
+// site sees more than a single visit. Sites that answer with a bot check or a
+// login wall are marked and left alone.
+//
+//   node tools/audit.mjs                 # every style
+//   node tools/audit.mjs youtube github  # some
+//   OMAWEB_INDEX=... AUDIT_DELAY=4000 node tools/audit.mjs
+//
+// Writes reports/<date>/<style>.png and reports/<date>/report.json; the
+// history of reports is how breakage shows up over time.
+
+import { spawn } from "node:child_process";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync, rmSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const INDEX = process.env.OMAWEB_INDEX || join(homedir(), ".local/share/omaweb/index.json");
+const DELAY = Number(process.env.AUDIT_DELAY || 4000);
+const BROWSER = process.env.AUDIT_BROWSER || "/usr/bin/chromium";
+const PAGES = JSON.parse(readFileSync(join(ROOT, "audit/pages.json"), "utf8"));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const index = JSON.parse(readFileSync(INDEX, "utf8"));
+const roles = index.theme.roles;
+const want = process.argv.slice(2);
+const ROLES_CSS = ":root{" + Object.entries({ ...roles, accent: roles.mauve }).map(([k, v]) => `--omaweb-${k}:${v}`).join(";") + "}";
+const FIXES = readdirSync(join(ROOT, "fixes")).filter((f) => f.endsWith(".css")).map((f) => {
+  const css = readFileSync(join(ROOT, "fixes", f), "utf8");
+  const match = [...css.matchAll(/^@match (\S+) (\S+)$/gm)].map((m) => ({ type: m[1], value: m[2] }));
+  return { id: f.slice(0, -4), css, match };
+});
+const date = new Date().toISOString().slice(0, 10);
+const outDir = join(ROOT, "reports", date);
+mkdirSync(outDir, { recursive: true });
+
+function pageFor(style) {
+  const entry = PAGES[style.id];
+  if (entry && entry.skip) return { skip: entry.skip };
+  if (entry && entry.url) return { url: entry.url };
+  // The shortest public domain is usually the site itself (github.com, not
+  // gist.github.com); a prefix rule is the next best.
+  const all = style.blocks.flatMap((b) => b.matches);
+  // A regexp that starts with a plain address names the main site (GitHub's does).
+  for (const m of all) {
+    const lead = m.type === "regexp" && m.value.match(/^\^?https?(?:\??|\[s\]\?)?:\/\/((?:[a-z0-9-]|\\?\.)+)/i);
+    if (lead && !/[*+?(\[]/.test(lead[1])) return { url: `https://${lead[1].replace(/\\./g, ".")}/` };
+  }
+  const domains = all.filter((m) => m.type === "domain" && !/example\.|localhost|\.local$|^\d/.test(m.value))
+    .map((m) => m.value.replace(/^\*\./, "")).sort((a, b) => a.length - b.length);
+  if (domains.length) return { url: `https://${domains[0]}/` };
+  const prefix = all.find((m) => m.type === "prefix" && m.value.startsWith("https://"));
+  if (prefix) return { url: prefix.value };
+  return { skip: "no public address to visit (self-hosted or pattern-only)" };
+}
+
+// ------------------------------------------------------------------ chromium + CDP
+
+const profile = join(tmpdir(), `omaweb-audit-${process.pid}`);
+const chrome = spawn(BROWSER, [
+  "--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
+  "--no-first-run", "--no-default-browser-check", "--disable-extensions",
+  "--window-size=1280,900", "--hide-scrollbars", "--mute-audio", "about:blank",
+], { stdio: ["ignore", "ignore", "pipe"] });
+const wsUrl = await new Promise((resolve, reject) => {
+  let buf = "";
+  chrome.stderr.on("data", (d) => {
+    buf += d;
+    const m = buf.match(/DevTools listening on (ws:\/\/\S+)/);
+    if (m) resolve(m[1]);
+  });
+  setTimeout(() => reject(new Error("chromium did not start")), 20000);
+});
+const port = new URL(wsUrl).port;
+const targets = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
+const ws = new WebSocket(targets.find((t) => t.type === "page").webSocketDebuggerUrl);
+await new Promise((r) => ws.addEventListener("open", r, { once: true }));
+let nextId = 0;
+const pending = new Map();
+const listeners = new Set();
+ws.addEventListener("message", (ev) => {
+  const msg = JSON.parse(ev.data);
+  if (msg.id && pending.has(msg.id)) {
+    const { resolve, reject } = pending.get(msg.id);
+    pending.delete(msg.id);
+    msg.error ? reject(new Error(msg.error.message)) : resolve(msg.result);
+  } else if (msg.method) for (const l of listeners) l(msg);
+});
+const send = (method, params = {}) => new Promise((resolve, reject) => {
+  const id = ++nextId;
+  pending.set(id, { resolve, reject });
+  ws.send(JSON.stringify({ id, method, params }));
+});
+const waitFor = (method, ms) => new Promise((resolve) => {
+  const l = (msg) => { if (msg.method === method) { listeners.delete(l); resolve(true); } };
+  listeners.add(l);
+  setTimeout(() => { listeners.delete(l); resolve(false); }, ms);
+});
+const evaluate = async (expression) => {
+  const r = await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
+  if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || "page script failed");
+  return r.result.value;
+};
+
+await send("Page.enable");
+// The extension adds CSS with chrome.scripting.insertCSS, which a page's
+// Content-Security-Policy can't block; an inline <style> can be. Match it.
+await send("Page.setBypassCSP", { enabled: true });
+await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: index.theme.mode === "light" ? "light" : "dark" }] });
+await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+
+// ------------------------------------------------------------------ the measurement (runs in the page)
+
+const MEASURE = (rolesJson, dark) => {
+  const roles = JSON.parse(rolesJson);
+  const parse = (c) => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[\s,\/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p[3] ?? 1 }; };
+  const hex = (h) => ({ r: parseInt(h.slice(1, 3), 16), g: parseInt(h.slice(3, 5), 16), b: parseInt(h.slice(5, 7), 16) });
+  const palette = Object.values(roles).map(hex);
+  const over = (c, under) => ({ r: c.r * c.a + under.r * (1 - c.a), g: c.g * c.a + under.g * (1 - c.a), b: c.b * c.a + under.b * (1 - c.a), a: 1 });
+  const dist = (a, b) => Math.abs(a.r - b.r) + Math.abs(a.g - b.g) + Math.abs(a.b - b.b);
+  // On palette: a theme role, or a blend of two (Catppuccin mixes and fades).
+  const onPalette = (c) => palette.some((p) => dist(p, c) <= 36) || palette.some((p) => palette.some((q) => {
+    for (let t = 0.1; t < 1; t += 0.1) if (dist({ r: p.r * t + q.r * (1 - t), g: p.g * t + q.g * (1 - t), b: p.b * t + q.b * (1 - t) }, c) <= 24) return true;
+    return false;
+  }));
+  const lum = (c) => (0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b) / 255;
+  const key = (c) => "#" + [c.r, c.g, c.b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
+  const W = innerWidth, H = innerHeight;
+  const MEDIA = new Set(["IMG", "VIDEO", "CANVAS", "SVG", "PICTURE", "IFRAME", "OBJECT", "EMBED"]);
+  const canvas = /dark/.test(getComputedStyle(document.documentElement).colorScheme) ? { r: 18, g: 18, b: 18, a: 1 } : { r: 255, g: 255, b: 255, a: 1 };
+  // What the eye sees at a point: the stack of elements under it, painted
+  // from the bottom up, skipping dialog backdrops. A picture on top means
+  // the point is content, not theme, and doesn't count.
+  const seen = (x, y) => {
+    const stack = document.elementsFromPoint(x, y);
+    const layers = [];
+    for (const el of stack) {
+      if (MEDIA.has(el.tagName.toUpperCase())) { if (!layers.length) return null; break; }
+      const st = getComputedStyle(el);
+      if (st.backgroundImage !== "none" && !/gradient/.test(st.backgroundImage) && !layers.length) return null;
+      const bg = parse(st.backgroundColor);
+      if (bg) bg.a *= Number(st.opacity);
+      if (!bg || bg.a <= 0.02) continue;
+      const r = el.getBoundingClientRect();
+      if (bg.a < 0.9 && r.width * r.height > 0.5 * W * H && (st.position === "fixed" || st.position === "absolute")) continue;
+      layers.push(bg);
+      if (bg.a >= 0.99) break;
+    }
+    let c = canvas;
+    for (const bg of layers.reverse()) c = over(bg, c);
+    return c;
+  };
+  let n = 0, on = 0, bright = 0;
+  const off = {};
+  for (let gy = 0; gy < 30; gy++) for (let gx = 0; gx < 40; gx++) {
+    const c = seen((gx + 0.5) * W / 40, (gy + 0.5) * H / 30);
+    if (!c) continue;
+    n++;
+    // Bright surfaces only count when they're not the theme's own: an accent
+    // banner is Catppuccin's choice, a white panel is a miss.
+    if (onPalette(c)) on++; else { off[key(c)] = (off[key(c)] || 0) + 1; if (dark && lum(c) > 0.55) bright++; }
+  }
+  let textN = 0, textOn = 0;
+  for (const el of document.querySelectorAll("body *")) {
+    if (![...el.childNodes].some((x) => x.nodeType === 3 && x.textContent.trim())) continue;
+    const r = el.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > H || r.right < 0 || r.left > W || r.width < 2) continue;
+    const st = getComputedStyle(el);
+    if (st.visibility === "hidden" || st.opacity === "0") continue;
+    const fg = parse(st.color);
+    const under = seen(Math.min(W - 1, Math.max(0, r.left + 2)), Math.min(H - 1, Math.max(0, r.top + r.height / 2)));
+    if (!fg || fg.a < 0.2 || !under) continue;
+    textN++;
+    const c = over(fg, under);
+    if (onPalette(c)) textOn++; else off["text " + key(c)] = (off["text " + key(c)] || 0) + 1;
+  }
+  return {
+    title: document.title.slice(0, 120), host: location.host,
+    onPalette: n ? on / n : 1, bright: n ? bright / n : 0, sampled: n,
+    text: textN ? textOn / textN : 1, textCount: textN,
+    off: Object.entries(off).sort((a, b) => b[1] - a[1]).slice(0, 8)
+      .map(([c, k]) => c.startsWith("text") ? `${c} x${k}` : `${c} ${Math.round((100 * k) / Math.max(1, n))}%`),
+  };
+};
+
+// How much of the style still finds its targets: the share of its rules (in
+// media queries that apply now) whose selector matches something on the page.
+// A redesign shows up here first, as rules that match nothing.
+const HITS = () => {
+  const sheet = document.getElementById("omaweb-audit")?.sheet;
+  if (!sheet) return { hits: null };
+  let total = 0, hit = 0;
+  const gates = {};
+  const walk = (rules) => {
+    for (const r of rules) {
+      if (r.media && !matchMedia(r.media.mediaText).matches) continue;
+      if (r.cssRules && !r.selectorText) { walk(r.cssRules); continue; }
+      if (!r.selectorText) continue;
+      total++;
+      let ok = false;
+      try { ok = !!document.querySelector(r.selectorText.replace(/::?(before|after|placeholder|selection|-webkit-[a-z-]+|-moz-[a-z-]+)\b/g, "")); } catch { ok = false; }
+      if (ok) hit++;
+      // The first selector of a rule that styles the whole page often gates
+      // everything (":root:not([data-theme])"): note the big ones that miss.
+      else if (r.style && r.style.length > 20) gates[r.selectorText.slice(0, 90)] = r.style.length;
+    }
+  };
+  walk(sheet.cssRules);
+  return { hits: total ? hit / total : null, rules: total,
+           gates: Object.entries(gates).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([s]) => s) };
+};
+
+const BLOCKED = /just a moment|attention required|access denied|captcha|are you a robot|verify you are human|unusual traffic|403 forbidden|request blocked/i;
+
+async function audit(style) {
+  const target = pageFor(style);
+  if (target.skip) return { id: style.id, status: "skipped", reason: target.skip };
+  await send("Page.navigate", { url: target.url });
+  await waitFor("Page.loadEventFired", 25000);
+  await sleep(2500);
+  const head = await evaluate(`({ title: document.title, text: (document.body?.innerText || "").slice(0, 2000), host: location.host })`).catch(() => null);
+  if (!head) return { id: style.id, url: target.url, status: "error", reason: "page did not answer" };
+  if (BLOCKED.test(head.title) || BLOCKED.test(head.text.slice(0, 600))) return { id: style.id, url: target.url, status: "blocked", reason: "bot check or block page" };
+  // Add the style the way the extension does: one sheet after the page's own,
+  // only the blocks whose rules match this address.
+  const url = await evaluate("location.href");
+  const host = new URL(url).hostname;
+  const matching = style.blocks.filter((b) => b.matches.some((m) =>
+    m.type === "domain" ? host === m.value.replace(/^\*\./, "") || host.endsWith("." + m.value.replace(/^\*\./, ""))
+      : m.type === "prefix" ? url.startsWith(m.value)
+      : m.type === "url" ? url === m.value
+      : (() => { try { return new RegExp(`^(?:${m.value})$`).test(url); } catch { return false; } })()));
+  if (!matching.length) return { id: style.id, url: target.url, landed: url.replace(/[?#].*/, ""), status: "nomatch", reason: "landed on an address the style doesn't cover" };
+  // OmaWeb's own fixes for this address go after the style, with the roles.
+  const fixCss = FIXES.filter((f) => f.match.some((m) => m.type === "domain" && (host === m.value || host.endsWith("." + m.value))))
+    .map((f) => f.css);
+  const sheet = matching.map((b) => readFileSync(join(index.cssRoot, b.file), "utf8"))
+    .concat(fixCss.length && !process.env.AUDIT_NO_FIXES ? [ROLES_CSS, ...fixCss] : []).join("\n");
+  await evaluate(`(() => { const s = document.createElement("style"); s.id = "omaweb-audit"; s.textContent = ${JSON.stringify(sheet)}; document.documentElement.appendChild(s); })()`);
+  await sleep(800);
+  const m = await evaluate(`(${MEASURE.toString()})(${JSON.stringify(JSON.stringify(roles))}, ${index.theme.mode !== "light"})`);
+  Object.assign(m, await evaluate(`(${HITS.toString()})()`));
+  const shot = await send("Page.captureScreenshot", { format: "png" });
+  writeFileSync(join(outDir, `${style.id}.png`), Buffer.from(shot.data, "base64"));
+  const verdict = m.onPalette >= 0.85 && m.bright < 0.08 && m.text >= 0.6 ? "themed"
+    : m.onPalette >= 0.6 && m.bright < 0.25 ? "partial" : "broken";
+  return { id: style.id, url: target.url, landed: url.replace(/[?#].*/, ""), status: verdict, ...m };
+}
+
+const styles = index.styles.filter((s) => !want.length || want.includes(s.id));
+const results = [];
+for (const [i, style] of styles.entries()) {
+  let r;
+  try { r = await audit(style); } catch (e) { r = { id: style.id, status: "error", reason: String(e.message || e).slice(0, 200) }; }
+  results.push(r);
+  const pct = (v) => (v == null ? "  -" : String(Math.round(v * 100)).padStart(3) + "%");
+  console.log(`${String(i + 1).padStart(3)}/${styles.length} ${r.status.padEnd(8)} ${style.id.padEnd(28)} palette ${pct(r.onPalette)} bright ${pct(r.bright)} text ${pct(r.text)} hits ${pct(r.hits)} ${r.reason || (r.off || []).slice(0, 3).join(", ")}`);
+  if (r.gates?.length && process.env.AUDIT_VERBOSE) console.log(`        missing: ${r.gates.join(" | ")}`);
+  if (i < styles.length - 1) await sleep(DELAY);
+}
+
+const reportPath = join(outDir, "report.json");
+const previous = existsSync(reportPath) ? JSON.parse(readFileSync(reportPath, "utf8")) : { results: [] };
+const merged = new Map(previous.results.map((r) => [r.id, r]));
+for (const r of results) merged.set(r.id, r);
+writeFileSync(reportPath, JSON.stringify({
+  date, theme: index.theme.name, mode: index.theme.mode, omaweb: index.omaweb, build: index.build,
+  results: [...merged.values()].sort((a, b) => a.id.localeCompare(b.id)),
+}, null, 2) + "\n");
+const counts = {};
+for (const r of merged.values()) counts[r.status] = (counts[r.status] || 0) + 1;
+console.log(`\n${reportPath}\n${JSON.stringify(counts)}`);
+
+ws.close();
+chrome.kill();
+await sleep(500);
+rmSync(profile, { recursive: true, force: true });
+process.exit(0);
