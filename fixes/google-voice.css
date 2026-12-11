@@ -1,0 +1,35 @@
+/* ==OmaWebFix==
+@name Google Voice call controls
+@match domain voice.google.com
+@engine reader
+==/OmaWebFix== */
+/* Voice's call controls are filled Material buttons, which the general
+   google-material-buttons fix puts on the accent. Voice draws them as raised
+   surfaces, an "on" control (muted, on hold) inverted, and hang up in red;
+   in Catppuccin terms that's a surface with text, the accent when on, and
+   red. These outrank the general fix. */
+.in-call-button .button.mat-mdc-unelevated-button:not([disabled]) {
+  background-color: var(--omaweb-surface1) !important;
+  color: var(--omaweb-text) !important;
+}
+.secondary-buttons .in-call-button .button.mat-mdc-unelevated-button:not([disabled]) {
+  background-color: var(--omaweb-surface0) !important;
+}
+.in-call-button.active .button.mat-mdc-unelevated-button:not([disabled]),
+.secondary-buttons .in-call-button.active .button.mat-mdc-unelevated-button:not([disabled]) {
+  background-color: var(--omaweb-accent) !important;
+  color: var(--omaweb-base) !important;
+}
+.in-call-button .button.mat-mdc-unelevated-button:not([disabled]) :is(.mdc-button__label, .mat-icon, svg) {
+  color: inherit !important;
+  fill: currentColor !important;
+}
+.call-end-button.mat-mdc-unelevated-button:not([disabled]),
+.call-end-button.mat-mdc-unelevated-button:not([disabled]) :is(.mdc-button__label, .mat-icon, svg) {
+  background-color: var(--omaweb-red) !important;
+  color: var(--omaweb-base) !important;
+  fill: currentColor !important;
+}
+.call-end-button.mat-mdc-unelevated-button:not([disabled]) :is(.mdc-button__label, .mat-icon, svg) {
+  background-color: transparent !important;
+}
