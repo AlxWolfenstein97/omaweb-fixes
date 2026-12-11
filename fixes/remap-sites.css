@@ -1,0 +1,9 @@
+/* ==OmaWebFix==
+@name Sites the remap paints better than Dark Reader
+@match domain auvik.com
+@match domain wordpress.org
+@engine remap
+@remap on
+==/OmaWebFix== */
+/* The audit measured these closer to the theme with the remap (the site's
+   own color variables pointed at theme roles) than with Dark Reader. */
