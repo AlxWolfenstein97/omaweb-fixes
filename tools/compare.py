@@ -20,7 +20,12 @@ it.
 
     python3 tools/compare.py bing.com voice.google.com
     python3 tools/compare.py --fixed              # every site a fix names
+    python3 tools/compare.py --survey reports/<date>/web.json   # a whole audit
     python3 tools/compare.py --variants site-light,reader,omaweb example.com
+
+Where no Catppuccin style claims a site, the style and reader variants are
+skipped: they'd repeat the site untouched and what OmaWeb does (--all runs
+them anyway).
 
 Options: --out DIR (default reports/compare/<date>), --index FILE (an OmaWeb
 index.json for another theme, e.g. a light one), --host PATH (an
@@ -52,6 +57,30 @@ VARIANTS = {
     "remap+fixes": ({"styles": False, "reader": False, "remap": True, "fixes": True}, None),
     "omaweb": (None, None),
 }
+
+
+# Variants that only differ from the others where a Catppuccin style claims
+# the site: without one, "styles" is the site untouched and "reader+fixes"
+# is what OmaWeb does. --all keeps them anyway.
+STYLE_ONLY = {"styles", "styles+fixes", "reader+fixes", "reader"}
+
+
+def styled(sites: list[str]) -> set[str]:
+    """The sites a Catppuccin style (not an add-on overlay) claims, by the
+    installed OmaWeb's own index."""
+    lib = HOME / "Work" / "omaweb" / "lib"
+    if not lib.exists():
+        lib = HOME / ".config/omarchy/plugins/io.github.alxwolfenstein97.omaweb/lib"
+    sys.path.insert(0, str(lib))
+    try:
+        from omaweb import fixes
+        from omaweb.host import Index
+    except ImportError:
+        return set(sites)
+    index = Index()
+    index.load()
+    real = [b["matches"] for b in index.blocks if not b.get("fix") and not b.get("overlay")]
+    return {s for s in sites if any(fixes.matches(f"https://{s}/", m) for m in real)}
 
 
 def fixed_sites() -> list[str]:
@@ -140,6 +169,8 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("sites", nargs="*")
     p.add_argument("--fixed", action="store_true", help="every site a fix names")
+    p.add_argument("--survey", metavar="WEB_JSON", help="every reachable site in an audit web.json")
+    p.add_argument("--all", action="store_true", help="run every variant on every site")
     p.add_argument("--variants", default=",".join(VARIANTS))
     p.add_argument("--out")
     p.add_argument("--index")
@@ -148,12 +179,19 @@ def main() -> int:
     p.add_argument("--delay", type=int, default=4000)
     args = p.parse_args()
     sites = args.sites + (fixed_sites() if args.fixed else [])
+    if args.survey:
+        sites += [r["site"] for r in json.loads(Path(args.survey).read_text())["results"]
+                  if r.get("status") != "blocked" and r["site"] not in sites]
     names = [n for n in args.variants.split(",") if n in VARIANTS]
     if not sites or not names:
         p.error("no sites or variants")
     out = Path(args.out) if args.out else ROOT / "reports" / "compare" / datetime.date.today().isoformat()
     out.mkdir(parents=True, exist_ok=True)
-    found = {name: run(out, name, sites, args) for name in names}
+    keep = set(sites) if args.all else styled(sites)
+    found = {}
+    for name in names:
+        todo = sites if name not in STYLE_ONLY or args.all else [s for s in sites if s in keep]
+        found[name] = run(out, name, todo, args) if todo else {}
     summary = {}
     for site in sites:
         path = sheet(out, site, names, found)
