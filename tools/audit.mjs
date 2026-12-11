@@ -132,7 +132,10 @@ await send("Page.enable");
 // The extension adds CSS with chrome.scripting.insertCSS, which a page's
 // Content-Security-Policy can't block; an inline <style> can be. Match it.
 await send("Page.setBypassCSP", { enabled: true });
-await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: index.theme.mode === "light" ? "light" : "dark" }] });
+// AUDIT_SCHEME=light|dark: what the browser tells sites, when it shouldn't
+// follow the theme (a site set to dark on a light theme, and the reverse).
+const SCHEME = process.env.AUDIT_SCHEME || (index.theme.mode === "light" ? "light" : "dark");
+await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: SCHEME }] });
 await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
 
 // ------------------------------------------------------------------ the measurement (runs in the page)
@@ -460,6 +463,13 @@ if (WEB) {
   const sites = want;
   const out = [];
   await sleep(3000);  // the extension's worker and host start up
+  // AUDIT_COOKIES="name=value@.example.com;...": a site's own setting to
+  // test under, like YouTube's dark appearance (PREF=f6=400@.youtube.com).
+  for (const spec of (process.env.AUDIT_COOKIES || "").split(";").filter(Boolean)) {
+    const [pair, domain] = spec.split("@");
+    const at = pair.indexOf("=");
+    await send("Network.setCookie", { name: pair.slice(0, at), value: pair.slice(at + 1), domain, path: "/", secure: true });
+  }
   for (const [i, site] of sites.entries()) {
     const r = { site };
     try {

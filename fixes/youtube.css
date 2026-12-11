@@ -5,7 +5,7 @@
 @generated sites/youtube.json by tools/regenerate.py
 @variables dark 165, light 165
 ==/OmaWebFix== */
-html[dark] {
+[dark] {
   --t02c0a2c868c14ce8: var(--omaweb-text) !important;
   --t08a7c6c176cbc5c2: var(--omaweb-surface0) !important;
   --t0a1249f7c9e82b5e: rgb(from var(--omaweb-crust) r g b / 0.1) !important;
