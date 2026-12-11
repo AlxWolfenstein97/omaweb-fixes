@@ -5,3 +5,4 @@ __pycache__/
 node_modules/
 *.tmp
 reports/**/*.png
+reports/**/suggest/

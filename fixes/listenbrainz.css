@@ -1,0 +1,9 @@
+/* ==OmaWebFix==
+@name ListenBrainz
+@match domain listenbrainz.org
+@engine styles
+==/OmaWebFix== */
+/* The home page's counter, intro text and login button keep a fixed
+   near-white, which would vanish in a light theme. */
+.number-count-group .number-count-digit, .homepage-info-text p, .homepage-info h1,
+a.login-button { color: var(--omaweb-text) !important; }

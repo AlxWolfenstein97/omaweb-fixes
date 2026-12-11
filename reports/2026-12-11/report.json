@@ -55,23 +55,17 @@
       "id": "anilist",
       "url": "https://anilist.co/",
       "landed": "https://anilist.co/",
-      "status": "partial",
+      "status": "themed",
       "title": "AniList: Track, Discover, Share Anime & Manga",
       "host": "anilist.co",
-      "onPalette": 0.9897435897435898,
-      "bright": 0.0008547008547008547,
+      "onPalette": 1,
+      "bright": 0,
       "sampled": 1170,
-      "text": 0.5384615384615384,
+      "text": 1,
       "textCount": 13,
-      "off": [
-        "#3577ff 1%",
-        "text #ecf6fe x4",
-        "#d9e6ff 0%",
-        "text #f0f3f6 x1",
-        "text #f7fafc x1"
-      ],
-      "hits": 0.030612244897959183,
-      "rules": 196,
+      "off": [],
+      "hits": 0.04878048780487805,
+      "rules": 205,
       "gates": [
         ".site-theme-dark"
       ]
@@ -174,7 +168,8 @@
       ],
       "hits": 0.013173652694610778,
       "rules": 835,
-      "gates": []
+      "gates": [],
+      "suggested": 13
     },
     {
       "id": "chatgpt",
@@ -277,7 +272,8 @@
       ],
       "hits": 0.5,
       "rules": 10,
-      "gates": []
+      "gates": [],
+      "suggested": 11
     },
     {
       "id": "crates.io",
@@ -302,22 +298,21 @@
       "id": "crowdin",
       "url": "https://crowdin.com/",
       "landed": "https://crowdin.com/",
-      "status": "partial",
+      "status": "themed",
       "title": "Crowdin: Localization Platform to Manage Your Translation",
       "host": "crowdin.com",
-      "onPalette": 0.905829596412556,
-      "bright": 0.09417040358744394,
+      "onPalette": 0.9901345291479821,
+      "bright": 0.009865470852017937,
       "sampled": 1115,
-      "text": 0.75,
-      "textCount": 16,
+      "text": 0.85,
+      "textCount": 20,
       "off": [
-        "#ffffff 8%",
         "#f4f4f4 1%",
-        "text #ffffff x3",
+        "text #ffffff x2",
         "text #fafafa x1"
       ],
-      "hits": 0.5,
-      "rules": 6,
+      "hits": 0.6666666666666666,
+      "rules": 12,
       "gates": []
     },
     {
@@ -391,21 +386,17 @@
       "id": "docs.deno.com",
       "url": "https://docs.deno.com/",
       "landed": "https://docs.deno.com/runtime/",
-      "status": "partial",
+      "status": "themed",
       "title": "Get started with Deno | Deno Docs",
       "host": "docs.deno.com",
-      "onPalette": 0.9831223628691983,
-      "bright": 0.016877637130801686,
+      "onPalette": 1,
+      "bright": 0,
       "sampled": 1185,
-      "text": 0.22784810126582278,
+      "text": 1,
       "textCount": 79,
-      "off": [
-        "text #e5eaea x47",
-        "#70ffaf 2%",
-        "text #70ffaf x14"
-      ],
-      "hits": 0.07894736842105263,
-      "rules": 114,
+      "off": [],
+      "hits": 0.09090909090909091,
+      "rules": 121,
       "gates": [
         ":root.light"
       ]
@@ -451,7 +442,8 @@
       "gates": [
         ":root.dark-bg",
         ":root.no-theme"
-      ]
+      ],
+      "suggested": 8
     },
     {
       "id": "ecosia",
@@ -502,7 +494,8 @@
       ],
       "hits": 0.018867924528301886,
       "rules": 371,
-      "gates": []
+      "gates": [],
+      "suggested": 12
     },
     {
       "id": "freedesktop",
@@ -678,21 +671,20 @@
       "id": "graphite",
       "url": "https://app.graphite.com/",
       "landed": "https://app.graphite.com/",
-      "status": "partial",
+      "status": "themed",
       "title": "Graphite - Graphite",
       "host": "app.graphite.com",
-      "onPalette": 0.9829205807002562,
+      "onPalette": 1,
       "bright": 0,
       "sampled": 1171,
-      "text": 0.2222222222222222,
+      "text": 0.6666666666666666,
       "textCount": 9,
       "off": [
-        "#2657d5 2%",
-        "text #fcfcfd x4",
-        "text #e8e8ed x3"
+        "text #fcfcfd x2",
+        "text #e8e8ed x1"
       ],
-      "hits": 0,
-      "rules": 6,
+      "hits": 0.21428571428571427,
+      "rules": 14,
       "gates": [
         ":root[data-theme=\"light\"]",
         ":root[data-theme=\"dark\"]"
@@ -905,8 +897,8 @@
       "off": [
         "text #fefefe x3"
       ],
-      "hits": 0.1875,
-      "rules": 80,
+      "hits": 0.20224719101123595,
+      "rules": 89,
       "gates": []
     },
     {
@@ -1109,50 +1101,53 @@
       ],
       "hits": 0,
       "rules": 36,
-      "gates": []
+      "gates": [],
+      "suggested": 9
     },
     {
       "id": "linkedin",
       "url": "https://www.linkedin.com/",
       "landed": "https://www.linkedin.com/",
-      "status": "broken",
-      "title": "Autentificați-vă sau înscrieți-vă | LinkedIn",
+      "status": "partial",
+      "title": "LinkedIn: Log In or Sign Up",
       "host": "www.linkedin.com",
-      "onPalette": 0,
-      "bright": 0.9912280701754386,
-      "sampled": 912,
-      "text": 0.7777777777777778,
-      "textCount": 27,
+      "onPalette": 0.8601895734597157,
+      "bright": 0.13507109004739337,
+      "sampled": 844,
+      "text": 0.34782608695652173,
+      "textCount": 23,
       "off": [
-        "#ffffff 95%",
-        "#f4f2ee 4%",
-        "#0a66c2 1%",
+        "#ffffff 14%",
+        "text #ffffff x7",
         "text #0a66c2 x5",
-        "text #ffffff x1"
+        "#0a66c2 0%",
+        "text #020202 x2",
+        "text #050505 x1"
       ],
       "hits": 0.3,
       "rules": 10,
       "gates": [
         ":root.theme--dark, :root.theme--mercado-dark"
-      ]
+      ],
+      "suggested": 16
     },
     {
       "id": "listenbrainz",
       "url": "https://listenbrainz.org/",
       "landed": "https://listenbrainz.org/",
-      "status": "partial",
+      "status": "themed",
       "title": "ListenBrainz",
       "host": "listenbrainz.org",
       "onPalette": 1,
       "bright": 0,
       "sampled": 812,
-      "text": 0.48148148148148145,
+      "text": 0.9259259259259259,
       "textCount": 27,
       "off": [
-        "text #f5f3fa x14"
+        "text #f5f3fa x2"
       ],
-      "hits": 0.1830065359477124,
-      "rules": 153,
+      "hits": 0.1875,
+      "rules": 160,
       "gates": []
     },
     {
@@ -1211,7 +1206,8 @@
       ],
       "hits": 0.2222222222222222,
       "rules": 9,
-      "gates": []
+      "gates": [],
+      "suggested": 1
     },
     {
       "id": "mdn",
@@ -1291,7 +1287,8 @@
       ],
       "hits": 0.36363636363636365,
       "rules": 22,
-      "gates": []
+      "gates": [],
+      "suggested": 1
     },
     {
       "id": "namemc",
@@ -1463,28 +1460,23 @@
     {
       "id": "picrew",
       "url": "https://picrew.me/",
-      "landed": "https://picrew.me/en",
-      "status": "broken",
-      "title": "Picrew | The Character Maker & Creator",
+      "landed": "https://picrew.me/",
+      "status": "partial",
+      "title": "Picrew メンテンナンス中",
       "host": "picrew.me",
-      "onPalette": 0.1982651796778191,
-      "bright": 0.7769516728624535,
-      "sampled": 807,
-      "text": 0.7096774193548387,
-      "textCount": 31,
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1200,
+      "text": 0.5,
+      "textCount": 4,
       "off": [
-        "#ffffff 59%",
-        "#f5f5f5 14%",
-        "#ffbd16 5%",
-        "#1967d2 2%",
-        "#ff597e 1%",
-        "text #ffffff x4",
-        "text #000000 x3",
-        "text #ff587e x1"
+        "text #ffffff x1",
+        "text #9e9eff x1"
       ],
-      "hits": 0.049079754601226995,
+      "hits": 0.009202453987730062,
       "rules": 326,
-      "gates": []
+      "gates": [],
+      "suggested": 2
     },
     {
       "id": "pinterest",
@@ -1583,7 +1575,8 @@
       ],
       "hits": 0.17532467532467533,
       "rules": 154,
-      "gates": []
+      "gates": [],
+      "suggested": 1
     },
     {
       "id": "pythonanywhere",
@@ -1750,8 +1743,8 @@
       "onPalette": 0.6612410986775178,
       "bright": 0.002034587995930824,
       "sampled": 983,
-      "text": 0.21311475409836064,
-      "textCount": 61,
+      "text": 0.22580645161290322,
+      "textCount": 62,
       "off": [
         "#451093 32%",
         "text #efeff1 x29",
@@ -1764,7 +1757,8 @@
       ],
       "hits": 0.02,
       "rules": 50,
-      "gates": []
+      "gates": [],
+      "suggested": 29
     },
     {
       "id": "shinigami-eyes",
@@ -1849,19 +1843,17 @@
       "id": "stack-overflow",
       "url": "https://superuser.com/",
       "landed": "https://superuser.com/",
-      "status": "partial",
+      "status": "themed",
       "title": "Super User",
       "host": "superuser.com",
-      "onPalette": 0.8186440677966101,
-      "bright": 0.18135593220338983,
-      "sampled": 1180,
+      "onPalette": 1,
+      "bright": 0,
+      "sampled": 1181,
       "text": 1,
-      "textCount": 149,
-      "off": [
-        "#edf5fd 18%"
-      ],
-      "hits": 0.0728476821192053,
-      "rules": 151,
+      "textCount": 151,
+      "off": [],
+      "hits": 0.10828025477707007,
+      "rules": 157,
       "gates": [
         "body:not(.theme-highcontrast).unified-theme.theme-dark, body:not(.theme-highcontrast).unif",
         "body:not(.theme-highcontrast).unified-theme.theme-system, body:not(.theme-highcontrast).un",

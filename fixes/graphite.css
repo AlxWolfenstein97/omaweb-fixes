@@ -1,0 +1,9 @@
+/* ==OmaWebFix==
+@name Graphite
+@match domain graphite.dev
+@match domain graphite.com
+@engine styles
+==/OmaWebFix== */
+/* CSS-module names keep a stable prefix; match on that, not the hash. */
+button[class*="Button_gdsButton"] { background-color: var(--omaweb-accent) !important; color: var(--omaweb-base) !important; }
+a[class*="utilities_linkBold"] { color: var(--omaweb-text) !important; }

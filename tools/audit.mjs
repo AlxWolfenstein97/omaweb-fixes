@@ -212,6 +212,75 @@ const MEASURE = (rolesJson, dark) => {
 // How much of the style still finds its targets: the share of its rules (in
 // media queries that apply now) whose selector matches something on the page.
 // A redesign shows up here first, as rules that match nothing.
+// Inspect element, automated: find what on screen misses the theme (panels,
+// text) and draft a fix for it, with each color given a Catppuccin role the
+// way tools/remap.py does. Drafts are for review, never shipped as they are.
+const SUGGEST = (rolesJson, dark) => {
+  const roles = JSON.parse(rolesJson);
+  const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const rgb = (c) => { if (!c || c === "transparent") return null; ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = "#000"; ctx.fillStyle = c; ctx.fillRect(0, 0, 1, 1); const d = ctx.getImageData(0, 0, 1, 1).data; const a = Number((c.match(/(?:,|\/)\s*([\d.]+)\s*\)$/) || [])[1] ?? 1); return d[3] ? { r: d[0], g: d[1], b: d[2], a } : null; };
+  const hex = (h) => ({ r: parseInt(h.slice(1, 3), 16), g: parseInt(h.slice(3, 5), 16), b: parseInt(h.slice(5, 7), 16) });
+  const palette = Object.values(roles).map(hex);
+  const dist = (a, b) => Math.abs(a.r - b.r) + Math.abs(a.g - b.g) + Math.abs(a.b - b.b);
+  const on = (c) => palette.some((p) => dist(p, c) <= 36) || palette.some((p) => palette.some((q) => { for (let t = 0.1; t < 1; t += 0.1) if (dist({ r: p.r * t + q.r * (1 - t), g: p.g * t + q.g * (1 - t), b: p.b * t + q.b * (1 - t) }, c) <= 24) return true; return false; }));
+  const hsl = ({ r, g, b }) => { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; if (mx === mn) return { h: 0, s: 0, l }; const d = mx - mn, s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); const h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return { h: h * 60, s, l }; };
+  const hueRole = (h) => h < 15 || h >= 345 ? "red" : h < 40 ? "peach" : h < 70 ? "yellow" : h < 165 ? "green" : h < 195 ? "teal" : h < 320 ? "accent" : "pink";
+  const W = innerWidth, H = innerHeight;
+  // A selector a redeploy won't scramble: ids and classes without long
+  // digit runs or hash-looking tails, two levels at most.
+  const stable = (c) => /^[a-zA-Z_-][\w-]{1,40}$/.test(c) && !/\d{3,}/.test(c) && !/^(x[a-z0-9]{5,8}|css-[a-z0-9]+|sc-[a-zA-Z]+|_[a-zA-Z0-9]{5,})$/.test(c) && !/[A-Z].*[0-9]|[0-9].*[A-Z]/.test(c);
+  const part = (el) => {
+    if (el.id && stable(el.id)) return `#${CSS.escape(el.id)}`;
+    const cls = [...el.classList].filter(stable).slice(0, 2);
+    const role = el.getAttribute("role");
+    return el.tagName.toLowerCase() + cls.map((c) => "." + CSS.escape(c)).join("") + (!cls.length && role ? `[role="${role}"]` : "");
+  };
+  const selector = (el) => {
+    let sel = part(el);
+    if (sel.startsWith("#") || document.querySelectorAll(sel).length <= 8) return sel;
+    const up = el.parentElement && el.parentElement !== document.body ? part(el.parentElement) : null;
+    return up ? `${up} > ${sel}` : sel;
+  };
+  const bgs = new Map(), texts = new Map();
+  for (const el of document.querySelectorAll("body, body *")) {
+    if (el.closest("#omaweb-audit")) continue;
+    const r = el.getBoundingClientRect();
+    const w = Math.min(r.right, W) - Math.max(r.left, 0), h = Math.min(r.bottom, H) - Math.max(r.top, 0);
+    if (w <= 2 || h <= 2) continue;
+    const st = getComputedStyle(el);
+    if (st.visibility === "hidden" || st.display === "none" || Number(st.opacity) === 0) continue;
+    if (["IMG", "VIDEO", "CANVAS", "SVG", "PICTURE", "IFRAME"].includes(el.tagName.toUpperCase())) continue;
+    const bg = rgb(st.backgroundColor);
+    if (bg && bg.a > 0.3 && !on(bg) && w * h > 600) {
+      const x = hsl(bg), big = w * h > 0.4 * W * H;
+      const role = x.s >= 0.25 && x.l > 0.08 && x.l < 0.92
+        ? (dark && x.l > 0.75 ? `color-mix(in srgb, var(--omaweb-${hueRole(x.h)}) 18%, var(--omaweb-base))` : `var(--omaweb-${hueRole(x.h)})`)
+        : (dark ? (x.l > 0.5 ? (big ? "var(--omaweb-base)" : "var(--omaweb-surface0)") : (x.l < 0.08 ? "var(--omaweb-crust)" : "var(--omaweb-mantle)"))
+                : (x.l < 0.5 ? (big ? "var(--omaweb-base)" : "var(--omaweb-surface0)") : "var(--omaweb-mantle)"));
+      const sel = selector(el);
+      const prev = bgs.get(sel);
+      bgs.set(sel, { role, area: (prev?.area || 0) + w * h, from: `#${[bg.r, bg.g, bg.b].map((v) => v.toString(16).padStart(2, "0")).join("")}` });
+    }
+    if ([...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) {
+      const fg = rgb(st.color);
+      if (fg && fg.a > 0.3 && !on(fg)) {
+        const x = hsl(fg);
+        const role = x.s >= 0.25 && x.l > 0.15 && x.l < 0.9 ? `var(--omaweb-${hueRole(x.h)})`
+          : (dark ? (x.l > 0.5 ? "var(--omaweb-text)" : "var(--omaweb-text)") : "var(--omaweb-text)");
+        const sel = selector(el);
+        const prev = texts.get(sel);
+        texts.set(sel, { role, n: (prev?.n || 0) + 1, from: `#${[fg.r, fg.g, fg.b].map((v) => v.toString(16).padStart(2, "0")).join("")}` });
+      }
+    }
+  }
+  const lines = [];
+  for (const [sel, v] of [...bgs].sort((a, b) => b[1].area - a[1].area).slice(0, 25))
+    lines.push(`${sel} { background-color: ${v.role} !important; } /* was ${v.from}, ${Math.round(100 * v.area / (W * H))}% */`);
+  for (const [sel, v] of [...texts].sort((a, b) => b[1].n - a[1].n).slice(0, 25))
+    lines.push(`${sel} { color: ${v.role} !important; } /* was ${v.from}, x${v.n} */`);
+  return lines.join("\n");
+};
+
 const HITS = () => {
   const sheet = document.getElementById("omaweb-audit")?.sheet;
   if (!sheet) return { hits: null };
@@ -258,7 +327,10 @@ async function audit(style) {
       : (() => { try { return new RegExp(`^(?:${m.value})$`).test(url); } catch { return false; } })()));
   if (!matching.length) return { id: style.id, url: target.url, landed: url.replace(/[?#].*/, ""), status: "nomatch", reason: "landed on an address the style doesn't cover" };
   // OmaWeb's own fixes for this address go after the style, with the roles.
-  const fixCss = FIXES.filter((f) => f.match.some((m) => m.type === "domain" && (host === m.value || host.endsWith("." + m.value))))
+  const fixCss = FIXES.filter((f) => f.match.some((m) =>
+    m.type === "domain" ? host === m.value || host.endsWith("." + m.value)
+      : m.type === "regexp" ? (() => { try { return new RegExp(`^(?:${m.value})$`).test(url); } catch { return false; } })()
+      : m.type === "prefix" ? url.startsWith(m.value) : url === m.value))
     .map((f) => f.css);
   const sheet = matching.map((b) => readFileSync(join(index.cssRoot, b.file), "utf8"))
     .concat(fixCss.length && !process.env.AUDIT_NO_FIXES ? [ROLES_CSS, ...fixCss] : []).join("\n");
@@ -266,6 +338,14 @@ async function audit(style) {
   await sleep(800);
   const m = await evaluate(`(${MEASURE.toString()})(${JSON.stringify(JSON.stringify(roles))}, ${index.theme.mode !== "light"})`);
   Object.assign(m, await evaluate(`(${HITS.toString()})()`));
+  if (process.env.AUDIT_SUGGEST && m.onPalette < 0.995 || process.env.AUDIT_SUGGEST && m.text < 0.98) {
+    const draft = await evaluate(`(${SUGGEST.toString()})(${JSON.stringify(JSON.stringify(roles))}, ${index.theme.mode !== "light"})`);
+    if (draft) {
+      mkdirSync(join(outDir, "suggest"), { recursive: true });
+      writeFileSync(join(outDir, "suggest", `${style.id}.css`), draft + "\n");
+      m.suggested = draft.split("\n").length;
+    }
+  }
   // AUDIT_EVAL: an extra expression to run on each page, for digging in.
   if (process.env.AUDIT_EVAL) m.eval = await evaluate(process.env.AUDIT_EVAL).catch((e) => String(e));
   const shot = await send("Page.captureScreenshot", { format: "png" });

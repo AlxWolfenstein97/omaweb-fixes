@@ -1,0 +1,23 @@
+/* ==OmaWebFix==
+@name Deno docs
+@match domain docs.deno.com
+@engine styles
+==/OmaWebFix== */
+/* Deno's docs keep their palette in named variables (Tailwind 4), set again
+   on every element under .dark; the Catppuccin style misses most of them.
+   Roles for both of Deno's modes, since the roles follow the theme. */
+:root, .dark, .dark * {
+  --color-background-raw: var(--omaweb-base) !important;
+  --color-background-primary: var(--omaweb-mantle) !important;
+  --color-background-secondary: var(--omaweb-surface0) !important;
+  --color-background-tertiary: var(--omaweb-surface1) !important;
+  --color-foreground-primary: var(--omaweb-text) !important;
+  --color-foreground-secondary: var(--omaweb-subtext0) !important;
+  --color-foreground-tertiary: var(--omaweb-surface1) !important;
+  --color-foreground-quaternary: var(--omaweb-surface0) !important;
+  --color-primary: var(--omaweb-accent) !important;
+  --color-header-highlight: var(--omaweb-accent) !important;
+  --color-white: var(--omaweb-mantle) !important;
+  --color-accent-fg: var(--omaweb-accent) !important;
+  --color-danger-fg: var(--omaweb-red) !important;
+}

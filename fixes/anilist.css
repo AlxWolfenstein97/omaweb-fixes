@@ -1,0 +1,10 @@
+/* ==OmaWebFix==
+@name AniList
+@match domain anilist.co
+@engine styles
+==/OmaWebFix== */
+/* The logged-out landing page keeps its own near-white headings and blue
+   join button, which would vanish in a light theme. */
+h1.heading, h3.title, div.label { color: var(--omaweb-text) !important; }
+a.join-btn { background-color: var(--omaweb-accent) !important; color: var(--omaweb-base) !important; }
+a.join-btn > div.circle { background-color: var(--omaweb-surface0) !important; }

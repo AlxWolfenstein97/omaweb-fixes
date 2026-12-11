@@ -1,0 +1,9 @@
+/* ==OmaWebFix==
+@name Inoreader
+@match domain inoreader.com
+@engine styles
+==/OmaWebFix== */
+/* Navigation links keep Inoreader's dark navy, unreadable on a dark theme. */
+a.nav-link.prg-md { color: var(--omaweb-text) !important; }
+a.nav-link.prg-md:hover { color: var(--omaweb-accent) !important; }
+a.btn.btn-tertiary { color: var(--omaweb-accent) !important; }
