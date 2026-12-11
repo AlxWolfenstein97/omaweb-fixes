@@ -58,8 +58,8 @@
       "note": "logged-out landing page"
     },
     "pcpartpicker": {
-      "status": "blocked",
-      "note": "bot check even in a real browser; left alone"
+      "status": "themed",
+      "note": "checked by eye after the user passed Cloudflare's human check themselves; header, nav, hero, buttons and cookie bar all in theme; white cards are product photos"
     },
     "startpage": {
       "status": "unchecked",
