@@ -1,0 +1,36 @@
+/* ==OmaWebFix==
+@name Sites Dark Reader paints better than the remap
+@match domain bunny.net
+@match domain fastly.com
+@match domain fastly.net
+@match domain azure.microsoft.com
+@match domain who.int
+@match domain launchdarkly.com
+@match domain bitly.com
+@match domain classlink.com
+@match domain cpanel.net
+@match domain disneyplus.com
+@match domain docker.com
+@match domain dynatrace.com
+@match domain free.fr
+@match domain harvard.edu
+@match domain ivi.tv
+@match domain mail.ru
+@match domain max.ru
+@match domain mozilla.org
+@match domain otto.de
+@match domain ovh.net
+@match domain scribd.com
+@match domain gov.uk
+@match domain shopify.com
+@match domain steampowered.com
+@match domain surveymonkey.com
+@match domain threads.com
+@match domain ubuntu.com
+@match domain yahoo.com
+@engine reader
+@remap off
+==/OmaWebFix== */
+/* These sites keep color variables but paint their pages with fixed colors
+   and gradients, so the remap only gets part of the way. Dark Reader's
+   engine handles them whole. */

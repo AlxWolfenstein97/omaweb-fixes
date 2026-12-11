@@ -29,6 +29,10 @@ html[dark] {
   Catppuccin style paints, and from OmaWeb 1.4.2 pages the remap paints),
   `remap` (remapped pages only, OmaWeb 1.4.2 and later), `reader` (pages
   under Dark Reader's engine) or `any`.
+- **`@remap off`** (OmaWeb 1.4.3 and later) keeps the remap off the
+  matched pages, so Dark Reader's engine paints them: for sites that keep
+  color variables but paint with fixed colors. Such a fix can be a header
+  and nothing else.
 - **Colors are roles, never values.** `var(--omaweb-base)`,
   `var(--omaweb-surface0)`, `var(--omaweb-text)`, `var(--omaweb-accent)` and
   the rest of Catppuccin's 26 names. OmaWeb fills them in from the current
