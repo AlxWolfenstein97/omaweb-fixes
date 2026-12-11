@@ -1,0 +1,5143 @@
+{
+ "date": "2026-12-11",
+ "theme": "catppuccin",
+ "omaweb": "1.4.0",
+ "results": [
+  {
+   "site": "google.com",
+   "engine": "styles",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9354838709677419,
+   "off": [
+    "text #0b57d0 x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "cloudflare.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.6111111111111112,
+   "off": [
+    "text #fffbf5 x4",
+    "text #f0e3de x3"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "amazonaws.com",
+   "engine": "reader",
+   "onPalette": 0.9982608695652174,
+   "bright": 0.0017391304347826088,
+   "text": 0.75,
+   "off": [
+    "text #ffffff x6",
+    "#f9f8f6 0%",
+    "text #000000 x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "microsoft.com",
+   "engine": "reader",
+   "onPalette": 0.9150066401062417,
+   "bright": 0.0849933598937583,
+   "text": 0.5333333333333333,
+   "off": [
+    "#f2f2f2 6%",
+    "#ebebeb 2%",
+    "text #000000 x4",
+    "text #0067b8 x2"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "youtube.com",
+   "engine": "styles",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "apple.com",
+   "engine": "reader",
+   "onPalette": 0.9766666666666667,
+   "bright": 0.023333333333333334,
+   "text": 1,
+   "off": [
+    "#fafafc 2%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "instagram.com",
+   "engine": "styles",
+   "onPalette": 0.9823008849557522,
+   "bright": 0,
+   "text": 0.875,
+   "off": [
+    "#133b6d 2%",
+    "text #00376b x2",
+    "text #4ba9fe x1",
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "linkedin.com",
+   "engine": "remap",
+   "onPalette": 0.9913513513513513,
+   "bright": 0,
+   "text": 1,
+   "off": [
+    "#0a66c2 1%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "azure.com",
+   "engine": "remap",
+   "onPalette": 0.39067055393586003,
+   "bright": 0.6064139941690962,
+   "text": 0.5,
+   "off": [
+    "#f2f2f2 31%",
+    "#ffffff 22%",
+    "#ebebeb 4%",
+    "#f4fafd 4%"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "centinel-analytica.com",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "twitter.com",
+   "status": "blocked"
+  },
+  {
+   "site": "mail.ru",
+   "engine": "remap",
+   "onPalette": 0.8376383763837638,
+   "bright": 0.15375153751537515,
+   "text": 0.9726027397260274,
+   "off": [
+    "#ffffff 15%",
+    "#ebebeb 1%",
+    "#005ff9 0%",
+    "#0077ff 0%"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "amazon.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "office.com",
+   "engine": "reader",
+   "onPalette": 0.9455357142857143,
+   "bright": 0.05089285714285714,
+   "text": 0.5294117647058824,
+   "off": [
+    "#f2f2f2 4%",
+    "#ebebeb 1%",
+    "text #000000 x5",
+    "#000000 0%"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "triplinkintl.com",
+   "engine": "remap",
+   "onPalette": 0,
+   "bright": 1,
+   "text": 0.6,
+   "off": [
+    "#ffffff 100%",
+    "text #000000 x2"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "sharepoint.com",
+   "engine": "reader",
+   "onPalette": 0.9319148936170213,
+   "bright": 0.06808510638297872,
+   "text": 0.6,
+   "off": [
+    "#f2f2f2 5%",
+    "#ebebeb 2%",
+    "text #000000 x4",
+    "text #0067b8 x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "github.com",
+   "engine": "reader",
+   "onPalette": 0.9930313588850174,
+   "bright": 0,
+   "text": 1,
+   "off": [
+    "#08872b 1%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "dzen.ru",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "cloud.microsoft",
+   "engine": "reader",
+   "onPalette": 0.9491071428571428,
+   "bright": 0.05089285714285714,
+   "text": 0.6470588235294118,
+   "off": [
+    "#f2f2f2 4%",
+    "#ebebeb 1%",
+    "text #000000 x4",
+    "text #0067b8 x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "wikipedia.org",
+   "engine": "styles",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "fastly.net",
+   "engine": "reader",
+   "onPalette": 0.9787985865724381,
+   "bright": 0.009422850412249705,
+   "text": 0.9404761904761905,
+   "off": [
+    "#0073eb 1%",
+    "#f8f5f4 1%",
+    "text #000000 x5"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "x.com",
+   "status": "blocked"
+  },
+  {
+   "site": "bing.com",
+   "engine": "styles",
+   "onPalette": 0.9597197898423818,
+   "bright": 0.040280210157618214,
+   "text": 0.2631578947368421,
+   "off": [
+    "#ffffff 4%",
+    "text #000000 x10",
+    "text #ffffff x4"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "doubleclick.net",
+   "engine": "reader",
+   "onPalette": 0.94,
+   "bright": 0.05,
+   "text": 0.625,
+   "off": [
+    "#ffffff 5%",
+    "#1a73e8 1%",
+    "text #ffffff x2",
+    "text #1a73e8 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "youtu.be",
+   "engine": "styles",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "pinterest.com",
+   "engine": "styles",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "cloudflare.net",
+   "status": "blocked"
+  },
+  {
+   "site": "zoom.us",
+   "engine": "reader",
+   "onPalette": 0.9773299748110831,
+   "bright": 0.0109151973131822,
+   "text": 0.7894736842105263,
+   "off": [
+    "#00053d 1%",
+    "#f3f8ff 1%",
+    "#e6f0ff 0%",
+    "#0b5cff 0%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "icloud.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "wordpress.org",
+   "engine": "remap",
+   "onPalette": 0.9024081115335868,
+   "bright": 0.09252217997465145,
+   "text": 0.9523809523809523,
+   "off": [
+    "#ffffff 9%",
+    "#3858e9 1%",
+    "text #ffffff x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "tiktok.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "googledomains.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "skype.com",
+   "engine": "reader",
+   "onPalette": 0.9177852348993288,
+   "bright": 0.0662751677852349,
+   "text": 0.5714285714285714,
+   "off": [
+    "#ffffff 7%",
+    "#5b5fc7 2%",
+    "text #000000 x3",
+    "text #ffffff x2"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "yahoo.com",
+   "engine": "remap",
+   "onPalette": 0.990301724137931,
+   "bright": 0.008620689655172414,
+   "text": 0.3157894736842105,
+   "off": [
+    "text #efeeec x26",
+    "text #000000 x5",
+    "#a47eff 0%",
+    "text #ffffff x4"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "myfritz.net",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "digicert.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "spotify.com",
+   "engine": "styles",
+   "onPalette": 0.9523809523809523,
+   "bright": 0.012531328320802004,
+   "text": 0.8,
+   "off": [
+    "#000000 4%",
+    "#ffffff 1%",
+    "text #ffffff x14",
+    "text #000000 x4"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "opera.com",
+   "engine": "remap",
+   "onPalette": 0.9882214369846879,
+   "bright": 0,
+   "text": 0.8518518518518519,
+   "off": [
+    "#5021ff 1%",
+    "text #000000 x3",
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "amazonvideo.com",
+   "engine": "reader",
+   "onPalette": 0.9666666666666667,
+   "bright": 0.02666666666666667,
+   "text": 0.84375,
+   "off": [
+    "#ffffff 3%",
+    "#1b80d5 1%",
+    "text #ffffff x3",
+    "text #00050d x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "b-cdn.net",
+   "engine": "remap",
+   "onPalette": 0,
+   "bright": 1,
+   "text": 1,
+   "off": [
+    "#e1f2ff 100%"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "roblox.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "vimeo.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "baidu.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9811320754716981,
+   "off": [
+    "text #000000 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "qq.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "ntp.org",
+   "engine": "none",
+   "onPalette": 0,
+   "bright": 0.921875,
+   "text": 0.15,
+   "off": [
+    "#ffffff 90%",
+    "#1a79c0 8%",
+    "#ffa82c 2%",
+    "text #1a79c0 x12"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "nginx.org",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "intuit.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "mozilla.org",
+   "engine": "remap",
+   "onPalette": 0.9329268292682927,
+   "bright": 0.06707317073170732,
+   "text": 0.5,
+   "off": [
+    "#ffffff 7%",
+    "text #ffffff x4",
+    "text #000000 x2"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "workers.dev",
+   "engine": "reader",
+   "onPalette": 0.995,
+   "bright": 0,
+   "text": 0.6153846153846154,
+   "off": [
+    "#ff5e1f 1%",
+    "text #fffbf5 x5",
+    "text #f0e3de x4",
+    "text #ff5e1f x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "f5.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.96,
+   "off": [
+    "text #35699a x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "blogspot.com",
+   "engine": "reader",
+   "onPalette": 0.9951690821256038,
+   "bright": 0.004830917874396135,
+   "text": 1,
+   "off": [
+    "#ff8000 0%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "t.me",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9512195121951219,
+   "off": [
+    "text #0744a6 x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "wordpress.com",
+   "engine": "reader",
+   "onPalette": 0.9952830188679245,
+   "bright": 0,
+   "text": 0.8709677419354839,
+   "off": [
+    "text #ffffff x4",
+    "#3858e9 0%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "nginx.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.967741935483871,
+   "off": [
+    "text #35699a x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "yandex.ru",
+   "engine": "remap",
+   "onPalette": 0.9341438703140831,
+   "bright": 0.06585612968591692,
+   "text": 0.9069767441860465,
+   "off": [
+    "#ffffff 6%",
+    "text #000000 x4",
+    "#e8eaed 0%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "msn.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "astrumu.io",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "chatgpt.com",
+   "status": "blocked"
+  },
+  {
+   "site": "europa.eu",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "ui.com",
+   "engine": "reader",
+   "onPalette": 0.9898785425101214,
+   "bright": 0.008097165991902834,
+   "text": 0.5789473684210527,
+   "off": [
+    "text #000000 x7",
+    "#ffffff 1%",
+    "#006fff 0%",
+    "text #006fff x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "reddit.com",
+   "engine": "styles",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "bit.ly",
+   "engine": "remap",
+   "onPalette": 0.9033613445378151,
+   "bright": 0.0025210084033613447,
+   "text": 0.47368421052631576,
+   "off": [
+    "#031f39 9%",
+    "text #fffffd x7",
+    "#fffffd 0%",
+    "text #031f39 x3"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "t-online.de",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "openai.com",
+   "status": "blocked"
+  },
+  {
+   "site": "samsung.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.875,
+   "off": [
+    "text #000000 x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "yandex.net",
+   "engine": "styles",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.8,
+   "off": [
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "github.io",
+   "engine": "styles",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "adobe.io",
+   "engine": "reader",
+   "onPalette": 0.9924242424242424,
+   "bright": 0,
+   "text": 1,
+   "off": [
+    "#0469e3 1%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "dropbox.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "android.com",
+   "engine": "reader",
+   "onPalette": 0.9772209567198178,
+   "bright": 0.01366742596810934,
+   "text": 0.75,
+   "off": [
+    "#ffffff 1%",
+    "#1a73e8 1%",
+    "text #ffffff x3",
+    "text #1a73e8 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "registrar-servers.com",
+   "engine": "none",
+   "onPalette": 0,
+   "bright": 1,
+   "text": 0.5,
+   "off": [
+    "#ffffff 100%",
+    "text #de3723 x2"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "lencr.org",
+   "engine": "remap",
+   "onPalette": 0.25295109612141653,
+   "bright": 0.7470489038785835,
+   "text": 0.36,
+   "off": [
+    "#ffffff 73%",
+    "text #000000 x15",
+    "#eeeeff 1%",
+    "#ffa300 1%"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "apache.org",
+   "engine": "reader",
+   "onPalette": 0.9927667269439421,
+   "bright": 0,
+   "text": 1,
+   "off": [
+    "#7c297d 1%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "duckdns.org",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "windows.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "cloudflare-dns.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "nic.ru",
+   "engine": "reader",
+   "onPalette": 0.9919110212335692,
+   "bright": 0,
+   "text": 0.8181818181818182,
+   "off": [
+    "#030303 1%",
+    "text #ffffff x6"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "archive.org",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "shopify.com",
+   "engine": "remap",
+   "onPalette": 0.6308724832214765,
+   "bright": 0.1610738255033557,
+   "text": 0.14285714285714285,
+   "off": [
+    "#000000 21%",
+    "#ffffff 16%",
+    "text #000000 x4",
+    "text #ffffff x2"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "cnn.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "tumblr.com",
+   "engine": "styles",
+   "onPalette": 0.7818499127399651,
+   "bright": 0.02268760907504363,
+   "text": 0.2777777777777778,
+   "off": [
+    "#7c5cff 16%",
+    "#00b8ff 2%",
+    "#000000 2%",
+    "#7053e6 2%"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "ubuntu.com",
+   "engine": "remap",
+   "onPalette": 0.9974293059125964,
+   "bright": 0,
+   "text": 0.5,
+   "off": [
+    "text #ffffff x9",
+    "#008013 0%",
+    "text #fc764c x1",
+    "text #000000 x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "vk.com",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.8333333333333334,
+   "off": [
+    "text #529ef4 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "discord.gg",
+   "engine": "reader",
+   "onPalette": 0.990726429675425,
+   "bright": 0.00927357032457496,
+   "text": 1,
+   "off": [
+    "#ffffff 1%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "telegram.org",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9512195121951219,
+   "off": [
+    "text #0744a6 x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "creativecommons.org",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9090909090909091,
+   "off": [
+    "text #000000 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "forter.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9347826086956522,
+   "off": [
+    "text #ffffff x2",
+    "text #70a9ff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "ipify.org",
+   "engine": "reader",
+   "onPalette": 0.8795986622073578,
+   "bright": 0.11036789297658862,
+   "text": 0.9230769230769231,
+   "off": [
+    "#ffffff 11%",
+    "#f7734a 1%",
+    "text #ffffff x1",
+    "text #4a90e2 x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "gravatar.com",
+   "engine": "reader",
+   "onPalette": 0.9001085776330076,
+   "bright": 0.0998914223669924,
+   "text": 0.8571428571428571,
+   "off": [
+    "#ffffff 10%",
+    "text #1d4fc4 x1",
+    "text #ffffff x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "pages.dev",
+   "engine": "reader",
+   "onPalette": 0.994991652754591,
+   "bright": 0,
+   "text": 0.5454545454545454,
+   "off": [
+    "#ff5e1f 1%",
+    "text #fffbf5 x5",
+    "text #f0e3de x4",
+    "text #ff5e1f x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "archive.ph",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "samsungcloud.com",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "paypal.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "reg.ru",
+   "engine": "reader",
+   "onPalette": 0.9898477157360406,
+   "bright": 0.01015228426395939,
+   "text": 1,
+   "off": [
+    "#ffffff 1%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "firefox-portal-detection.com",
+   "engine": "none",
+   "onPalette": 0,
+   "bright": 1,
+   "text": 0,
+   "off": [
+    "#ffffff 100%",
+    "text #ffffff x1"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "discord.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "flickr.com",
+   "engine": "remap",
+   "onPalette": 0.9930830039525692,
+   "bright": 0,
+   "text": 0.9166666666666666,
+   "off": [
+    "#ff0084 1%",
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "snapchat.com",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.95,
+   "off": [
+    "text #0096e5 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "hcaptcha.com",
+   "status": "blocked"
+  },
+  {
+   "site": "pki.goog",
+   "engine": "reader",
+   "onPalette": 0.8882402001668057,
+   "bright": 0.10508757297748124,
+   "text": 0.7777777777777778,
+   "off": [
+    "#e8f0fe 11%",
+    "#1a73e8 1%",
+    "text #1a73e8 x3",
+    "text #ffffff x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "mts.ru",
+   "engine": "remap",
+   "onPalette": 0.9857621440536013,
+   "bright": 0,
+   "text": 0.9929078014184397,
+   "off": [
+    "#007cff 1%",
+    "#a347ff 0%",
+    "#ff0032 0%",
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "doi.org",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "example.com",
+   "engine": "none",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0,
+   "off": [
+    "text #ffffff x6",
+    "text #9e9eff x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "telekom.net",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "quickconnect.to",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "archive.is",
+   "engine": "none",
+   "onPalette": 0.026733500417710943,
+   "bright": 0.9465329991645781,
+   "text": 0.2727272727272727,
+   "off": [
+    "#fffae1 90%",
+    "#ffffff 4%",
+    "#b40010 3%",
+    "text #000000 x14"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "theguardian.com",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "soundcloud.com",
+   "engine": "remap",
+   "onPalette": 0.20864381520119224,
+   "bright": 0.7540983606557377,
+   "text": 0.52,
+   "off": [
+    "#f3f3f3 73%",
+    "#000000 4%",
+    "#ffffff 3%",
+    "text #000000 x7"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "kaspersky.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9743589743589743,
+   "off": [
+    "text #23d1ae x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "unity3d.com",
+   "status": "blocked"
+  },
+  {
+   "site": "roku.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.5833333333333334,
+   "off": [
+    "text #ffffff x5"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "vk.ru",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.8333333333333334,
+   "off": [
+    "text #529ef4 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "bbc.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "publicnode.com",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.782608695652174,
+   "off": [
+    "text #fcfcfc x4",
+    "text #9d68f5 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "netcraze.io",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "withgoogle.com",
+   "engine": "styles",
+   "onPalette": 0.944547134935305,
+   "bright": 0.05545286506469501,
+   "text": 0.9333333333333333,
+   "off": [
+    "#f7f8fa 6%",
+    "text #0b57d0 x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "nist.gov",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.7857142857142857,
+   "off": [
+    "text #ffffff x3"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "stripe.com",
+   "engine": "remap",
+   "onPalette": 0.8532188841201717,
+   "bright": 0.13476394849785409,
+   "text": 0.8064516129032258,
+   "off": [
+    "#ffffff 13%",
+    "#533afd 1%",
+    "text #ffffff x2",
+    "text #81b81a x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "mit.edu",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9736842105263158,
+   "off": [
+    "text #000000 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "twitch.tv",
+   "engine": "styles",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "xiaomi.com",
+   "status": "blocked"
+  },
+  {
+   "site": "bbc.co.uk",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "googleblog.com",
+   "engine": "remap",
+   "onPalette": 0.9304952215464813,
+   "bright": 0.06255430060816682,
+   "text": 0.8947368421052632,
+   "off": [
+    "#ffffff 6%",
+    "#1a73e8 1%",
+    "text #1a73e8 x1",
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "t.co",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "dnsmadeeasy.com",
+   "engine": "reader",
+   "onPalette": 0.9957492029755579,
+   "bright": 0.004250797024442083,
+   "text": 1,
+   "off": [
+    "#ffffff 0%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "brave.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9047619047619048,
+   "off": [
+    "text #434fcf x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "who.int",
+   "engine": "remap",
+   "onPalette": 0.5137614678899083,
+   "bright": 0.25137614678899084,
+   "text": 0.3333333333333333,
+   "off": [
+    "#ffffff 22%",
+    "#0d2b64 15%",
+    "#052055 8%",
+    "#ebebeb 3%"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "onelink.me",
+   "engine": "reader",
+   "onPalette": 0.9945652173913043,
+   "bright": 0.005434782608695652,
+   "text": 0.976,
+   "off": [
+    "#ffffff 1%",
+    "text #ffffff x3"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "cpanel.net",
+   "engine": "remap",
+   "onPalette": 0.9819819819819819,
+   "bright": 0,
+   "text": 0.375,
+   "off": [
+    "#cf470c 2%",
+    "text #ffffff x3",
+    "text #cf470c x2"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "r2zb9by05ne1mdf3-a.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "pushy.io",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.25,
+   "off": [
+    "text #ffffff x9"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "imdb.com",
+   "status": "blocked"
+  },
+  {
+   "site": "hubspot.com",
+   "engine": "reader",
+   "onPalette": 0.9651972157772621,
+   "bright": 0.02088167053364269,
+   "text": 0.8181818181818182,
+   "off": [
+    "#ffffff 2%",
+    "#ff4800 1%",
+    "text #ffffff x2",
+    "text #ff4800 x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "linktr.ee",
+   "engine": "reader",
+   "onPalette": 0.9883333333333333,
+   "bright": 0,
+   "text": 1,
+   "off": [
+    "#254f1a 1%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "alidns.com",
+   "engine": "reader",
+   "onPalette": 0.9991659716430359,
+   "bright": 0.0008340283569641367,
+   "text": 0.9935897435897436,
+   "off": [
+    "text #1366ec x2",
+    "#f4f4f4 0%",
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "datadoghq.com",
+   "engine": "reader",
+   "onPalette": 0.9773462783171522,
+   "bright": 0,
+   "text": 0.9285714285714286,
+   "off": [
+    "#632ca6 2%",
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "zendesk.com",
+   "engine": "reader",
+   "onPalette": 0.9724444444444444,
+   "bright": 0.027555555555555555,
+   "text": 1,
+   "off": [
+    "#ffffff 2%",
+    "#d1f470 0%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "anthropic.com",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "salesforce.com",
+   "status": "blocked"
+  },
+  {
+   "site": "slack.com",
+   "engine": "reader",
+   "onPalette": 0.9675126903553299,
+   "bright": 0.014213197969543147,
+   "text": 0.7894736842105263,
+   "off": [
+    "#730394 2%",
+    "#ffffff 1%",
+    "text #730394 x2",
+    "text #ffffff x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "ibm.com",
+   "engine": "reader",
+   "onPalette": 0.981651376146789,
+   "bright": 0,
+   "text": 0.9375,
+   "off": [
+    "#0f62fe 2%",
+    "text #0f62fe x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "nature.com",
+   "engine": "reader",
+   "onPalette": 0.9875,
+   "bright": 0.0125,
+   "text": 0.5882352941176471,
+   "off": [
+    "#ffffff 1%",
+    "text #ffffff x11",
+    "text #025e8d x3"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "chatgpt.site",
+   "status": "blocked"
+  },
+  {
+   "site": "www.gov.uk",
+   "engine": "remap",
+   "onPalette": 0.7790794979079498,
+   "bright": 0.19748953974895397,
+   "text": 0.6,
+   "off": [
+    "#ffffff 20%",
+    "#0f7a52 2%",
+    "text #ffffff x5",
+    "text #1d70b8 x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "hp.com",
+   "engine": "reader",
+   "onPalette": 0.995243757431629,
+   "bright": 0,
+   "text": 1,
+   "off": [
+    "#024ad8 0%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "ip-api.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "steampowered.com",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.1568627450980392,
+   "off": [
+    "text #ffffff x33",
+    "text #66c0f4 x8",
+    "text #1a9fff x1",
+    "text #f7f8f8 x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "avast.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "telegram.me",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9512195121951219,
+   "off": [
+    "text #0744a6 x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "launchdarkly.com",
+   "engine": "remap",
+   "onPalette": 0.2878338278931751,
+   "bright": 0.6676557863501483,
+   "text": 0.8787878787878788,
+   "off": [
+    "#ffffff 67%",
+    "#405bff 4%",
+    "text #405bff x2",
+    "text #ffffff x2"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "booking.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "springer.com",
+   "engine": "reader",
+   "onPalette": 0.9875,
+   "bright": 0.0125,
+   "text": 0.5,
+   "off": [
+    "#ffffff 1%",
+    "text #ffffff x11",
+    "text #025e8d x3"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "grammarly.com",
+   "engine": "reader",
+   "onPalette": 0.997874601487779,
+   "bright": 0.0021253985122210413,
+   "text": 1,
+   "off": [
+    "#f5f5f5 0%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "tinyurl.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "miui.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.8518518518518519,
+   "off": [
+    "text #ffffff x4"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "wiley.com",
+   "status": "blocked"
+  },
+  {
+   "site": "launchpad.net",
+   "status": "blocked"
+  },
+  {
+   "site": "php.net",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.8372093023255814,
+   "off": [
+    "text #ffffff x7"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "debian.org",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "appsflyer.com",
+   "engine": "reader",
+   "onPalette": 0.9953358208955224,
+   "bright": 0.0046641791044776115,
+   "text": 0.9926470588235294,
+   "off": [
+    "#ffffff 0%",
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "weibo.com",
+   "engine": "none",
+   "onPalette": 0,
+   "bright": 1,
+   "text": 1,
+   "off": [
+    "#ffffff 100%"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "amazon.co.uk",
+   "engine": "remap",
+   "onPalette": 0.12528735632183907,
+   "bright": 0.8747126436781609,
+   "text": 0.5230769230769231,
+   "off": [
+    "#ffffff 87%",
+    "text #ffffff x31",
+    "#e6e6e6 0%"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "espn.com",
+   "engine": "reader",
+   "onPalette": 0.9947414548641542,
+   "bright": 0,
+   "text": 0.9583333333333334,
+   "off": [
+    "#3772df 1%",
+    "text #ffffff x1",
+    "text #0079bc x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "harvard.edu",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.3333333333333333,
+   "off": [
+    "text #ffffff x6"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "dynatrace.com",
+   "engine": "remap",
+   "onPalette": 0.9867469879518073,
+   "bright": 0.01325301204819277,
+   "text": 0.3125,
+   "off": [
+    "#ffffff 1%",
+    "text #ffffff x8",
+    "text #000000 x3"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "paloaltonetworks.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.7948717948717948,
+   "off": [
+    "text #ffffff x8"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "okta.com",
+   "engine": "reader",
+   "onPalette": 0.9933054393305439,
+   "bright": 0.0066945606694560665,
+   "text": 0.9285714285714286,
+   "off": [
+    "#fbfbfa 1%",
+    "text #fffefa x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "nvidia.com",
+   "engine": "reader",
+   "onPalette": 0.9933054393305439,
+   "bright": 0.0066945606694560665,
+   "text": 0.8974358974358975,
+   "off": [
+    "#76b900 1%",
+    "text #000000 x2",
+    "text #ffffff x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "tradingview.com",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "gnu.org",
+   "status": "blocked"
+  },
+  {
+   "site": "naver.com",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "ea.com",
+   "status": "blocked"
+  },
+  {
+   "site": "bilibili.com",
+   "engine": "remap",
+   "onPalette": 0.9292452830188679,
+   "bright": 0.06289308176100629,
+   "text": 0.8909090909090909,
+   "off": [
+    "#f2f3f4 5%",
+    "#00aeec 1%",
+    "text #ffffff x6",
+    "#ff6699 1%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "ok.ru",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "tp-link.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "dell.com",
+   "status": "blocked"
+  },
+  {
+   "site": "dotomi.com",
+   "engine": "reader",
+   "onPalette": 0.9947201689545935,
+   "bright": 0,
+   "text": 0.95,
+   "off": [
+    "#1871cd 1%",
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "afternic.com",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.8,
+   "off": [
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "un.org",
+   "status": "blocked"
+  },
+  {
+   "site": "checkpoint.com",
+   "status": "blocked"
+  },
+  {
+   "site": "bsky.app",
+   "engine": "styles",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9375,
+   "off": [
+    "text #4d97ff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "cookiedatabase.org",
+   "engine": "reader",
+   "onPalette": 0.7593537414965986,
+   "bright": 0.24064625850340135,
+   "text": 0.8421052631578947,
+   "off": [
+    "#ffffff 24%",
+    "text #000000 x3"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "live-video.net",
+   "engine": "none",
+   "onPalette": 0.835,
+   "bright": 0.165,
+   "text": 0.3333333333333333,
+   "off": [
+    "#ffffff 17%",
+    "text #ffffff x3",
+    "text #ff9900 x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "aliyun.com",
+   "engine": "reader",
+   "onPalette": 0.9791847354726799,
+   "bright": 0.007805724197745013,
+   "text": 0.9963898916967509,
+   "off": [
+    "#1354ee 1%",
+    "#dde8ff 1%",
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "nasa.gov",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9166666666666666,
+   "off": [
+    "text #000000 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "google.cn",
+   "engine": "styles",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "wps.com",
+   "engine": "reader",
+   "onPalette": 0.9817073170731707,
+   "bright": 0,
+   "text": 1,
+   "off": [
+    "#1f69e0 2%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "stanford.edu",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "amazon.de",
+   "engine": "remap",
+   "onPalette": 0.10436634717784878,
+   "bright": 0.8956336528221512,
+   "text": 0.5454545454545454,
+   "off": [
+    "#ffffff 89%",
+    "text #ffffff x28",
+    "#e6e6e6 0%",
+    "text #cc0c39 x2"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "globo.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "weebly.com",
+   "engine": "reader",
+   "onPalette": 0.9428152492668622,
+   "bright": 0.021994134897360705,
+   "text": 0.5625,
+   "off": [
+    "#3374ff 2%",
+    "#f4f4f4 2%",
+    "#006aff 1%",
+    "text #030305 x2"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "dns.google",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "userapi.com",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.8333333333333334,
+   "off": [
+    "text #529ef4 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "amazontrust.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "plesk.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.96,
+   "off": [
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "issuu.com",
+   "engine": "reader",
+   "onPalette": 0.9787709497206704,
+   "bright": 0.021229050279329607,
+   "text": 1,
+   "off": [
+    "#f5f5ff 2%",
+    "#f3f3f3 1%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "yandex.com",
+   "engine": "styles",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.125,
+   "off": [
+    "text #ffffff x7"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "max.com",
+   "status": "blocked"
+  },
+  {
+   "site": "teamviewer.com",
+   "engine": "reader",
+   "onPalette": 0.9773299748110831,
+   "bright": 0.011754827875734676,
+   "text": 0.8,
+   "off": [
+    "#ffffff 1%",
+    "#050a52 1%",
+    "text #050a52 x4",
+    "text #ffffff x3"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "go.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "taobao.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9945652173913043,
+   "off": [
+    "text #ff5000 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "gitlab.com",
+   "engine": "reader",
+   "onPalette": 0.9922928709055877,
+   "bright": 0.007707129094412331,
+   "text": 1,
+   "off": [
+    "#fcfbfc 1%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "openstreetmap.org",
+   "engine": "remap",
+   "onPalette": 0.9841137123745819,
+   "bright": 0.01588628762541806,
+   "text": 0.8275862068965517,
+   "off": [
+    "#7092ff 2%",
+    "text #ffffff x2",
+    "text #7ebc6f x1",
+    "text #7092ff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "calendly.com",
+   "engine": "remap",
+   "onPalette": 0.8576675849403123,
+   "bright": 0.02938475665748393,
+   "text": 0.8181818181818182,
+   "off": [
+    "#0e396a 11%",
+    "#fcfbf8 3%",
+    "text #fcfbf8 x5",
+    "text #0e396a x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "aliexpress.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "163.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "arxiv.org",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9953488372093023,
+   "off": [
+    "text #f0f0ee x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "cursor.sh",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "line.me",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "steamcommunity.com",
+   "engine": "remap",
+   "onPalette": 0.9984894259818731,
+   "bright": 0,
+   "text": 0.6521739130434783,
+   "off": [
+    "text #2f89bc x8",
+    "text #ebebeb x3",
+    "text #d2e885 x2",
+    "text #ffffff x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "substack.com",
+   "engine": "styles",
+   "onPalette": 0.9571917808219178,
+   "bright": 0.04280821917808219,
+   "text": 0.6923076923076923,
+   "off": [
+    "#ffffff 4%",
+    "text #ffffff x16"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "alibaba.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9821428571428571,
+   "off": [
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "expireddomains.com",
+   "status": "blocked"
+  },
+  {
+   "site": "temu.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "opendns.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.8571428571428571,
+   "off": [
+    "text #0a60ff x3"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "name.com",
+   "status": "blocked"
+  },
+  {
+   "site": "duolingo.com",
+   "engine": "reader",
+   "onPalette": 0.9727187206020697,
+   "bright": 0.027281279397930385,
+   "text": 0.8333333333333334,
+   "off": [
+    "#1cb0f6 3%",
+    "text #ffffff x2",
+    "text #1cb0f6 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "dailymotion.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "drom.ru",
+   "engine": "reader",
+   "onPalette": 0.9983277591973244,
+   "bright": 0,
+   "text": 0.9733333333333334,
+   "off": [
+    "#3385d1 0%",
+    "text #ffffff x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "eye4.cn",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "duckduckgo.com",
+   "engine": "styles",
+   "onPalette": 0.993960310612597,
+   "bright": 0.0060396893874029335,
+   "text": 0.6666666666666666,
+   "off": [
+    "#ffd885 1%",
+    "text #ffffff x3"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "sina.com.cn",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9782608695652174,
+   "off": [
+    "text #e66100 x3"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "g.page",
+   "engine": "styles",
+   "onPalette": 0,
+   "bright": 0.9972324723247232,
+   "text": 0.6666666666666666,
+   "off": [
+    "#ffffff 100%",
+    "#0b57d0 0%",
+    "text #0b57d0 x2",
+    "text #ffffff x1"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "trendmicro.com",
+   "engine": "reader",
+   "onPalette": 0.994142259414226,
+   "bright": 0,
+   "text": 0.8947368421052632,
+   "off": [
+    "#d71920 1%",
+    "text #ffffff x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "aol.com",
+   "engine": "reader",
+   "onPalette": 0.935771632471008,
+   "bright": 0.04103479036574487,
+   "text": 0.8888888888888888,
+   "off": [
+    "#ffffff 4%",
+    "#0047ff 2%",
+    "text #0047ff x3"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "charter.net",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "adsafeprotected.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "mi.com",
+   "status": "blocked"
+  },
+  {
+   "site": "cnbc.com",
+   "engine": "reader",
+   "onPalette": 0.9698744769874477,
+   "bright": 0,
+   "text": 0.9047619047619048,
+   "off": [
+    "#001e5a 3%",
+    "text #3860be x7",
+    "text #005594 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "speedtest.net",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "selectel.ru",
+   "engine": "remap",
+   "onPalette": 0.9911602209944751,
+   "bright": 0,
+   "text": 0.9803921568627451,
+   "off": [
+    "#eb4247 1%",
+    "text #ffffff x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "ietf.org",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9583333333333334,
+   "off": [
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "walmart.com",
+   "engine": "reader",
+   "status": "error",
+   "reason": "TypeError: el.childNodes is not iterable\n    at <anonymous>:65:17\n    at <anonymous>:84:3"
+  },
+  {
+   "site": "markmonitor.com",
+   "engine": "remap",
+   "onPalette": 0.6906077348066298,
+   "bright": 0.26519337016574585,
+   "text": 0.625,
+   "off": [
+    "#ffffff 27%",
+    "#1863dc 4%",
+    "text #ffffff x2",
+    "text #1863dc x1"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "tplinkcloud.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "goodreads.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "share.google",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "visualstudio.com",
+   "engine": "reader",
+   "onPalette": 0.9419551934826884,
+   "bright": 0.05804480651731161,
+   "text": 0.6,
+   "off": [
+    "#f2f2f2 4%",
+    "#ebebeb 2%",
+    "text #000000 x4",
+    "text #0067b8 x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "atlassian.net",
+   "engine": "reader",
+   "onPalette": 0.990748528174937,
+   "bright": 0.009251471825063078,
+   "text": 0.9846153846153847,
+   "off": [
+    "#ffffff 1%",
+    "#f8f8f8 0%",
+    "text #172b4d x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "scribd.com",
+   "engine": "remap",
+   "onPalette": 0.9014423076923077,
+   "bright": 0.0985576923076923,
+   "text": 1,
+   "off": [
+    "#ffffff 10%"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "amazon.co.jp",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "shein.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "businessinsider.com",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "dyndns.org",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.8,
+   "off": [
+    "text #ffffff x4"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "foxnews.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "eventbrite.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "shop.app",
+   "engine": "reader",
+   "onPalette": 0.9966638865721434,
+   "bright": 0.0016680567139282735,
+   "text": 1,
+   "off": [
+    "#fcfcfc 0%",
+    "#5433eb 0%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "indiatimes.com",
+   "engine": "reader",
+   "onPalette": 0.9283387622149837,
+   "bright": 0.07166123778501629,
+   "text": 1,
+   "off": [
+    "#ffffff 7%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "dropcatch.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "klaviyo.com",
+   "engine": "reader",
+   "onPalette": 0.8876404494382022,
+   "bright": 0.11235955056179775,
+   "text": 0.9333333333333333,
+   "off": [
+    "#ffffff 11%",
+    "text #ffffff x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "wp.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.8709677419354839,
+   "off": [
+    "text #ffffff x4"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "docker.com",
+   "engine": "remap",
+   "onPalette": 0.9329940627650551,
+   "bright": 0.05767599660729432,
+   "text": 0.35294117647058826,
+   "off": [
+    "#fffdfa 6%",
+    "#475bff 1%",
+    "text #fffdfa x9",
+    "text #ffffff x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "google.com.hk",
+   "engine": "styles",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9375,
+   "off": [
+    "text #0b57d0 x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "statista.com",
+   "engine": "reader",
+   "onPalette": 0.9889908256880734,
+   "bright": 0.008256880733944955,
+   "text": 0.6363636363636364,
+   "off": [
+    "text #ffffff x10",
+    "#ffffff 1%",
+    "#0666e5 0%",
+    "text #0666e5 x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "addtoany.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "google.de",
+   "engine": "styles",
+   "onPalette": 0.944547134935305,
+   "bright": 0.05545286506469501,
+   "text": 0.9333333333333333,
+   "off": [
+    "#f7f8fa 6%",
+    "text #0b57d0 x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "blogger.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "icloud-content.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9473684210526315,
+   "off": [
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "netangels.ru",
+   "engine": "reader",
+   "onPalette": 0.9568671963677639,
+   "bright": 0.00681044267877412,
+   "text": 0.8181818181818182,
+   "off": [
+    "#0066ff 4%",
+    "#ffffff 1%",
+    "text #ffffff x3",
+    "text #0066ff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "capcut.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "inmobi.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.7857142857142857,
+   "off": [
+    "text #0b4dcc x3"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "mzstatic.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "cornell.edu",
+   "engine": "reader",
+   "onPalette": 0.8863636363636364,
+   "bright": 0.11363636363636363,
+   "text": 0.9411764705882353,
+   "off": [
+    "#ffffff 11%",
+    "text #ffffff x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "crpt.ru",
+   "engine": "reader",
+   "onPalette": 0.8885163453478625,
+   "bright": 0,
+   "text": 0.8,
+   "off": [
+    "#004f9f 11%",
+    "text #ffffff x5"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "firefox.com",
+   "engine": "remap",
+   "onPalette": 0.9832935560859188,
+   "bright": 0,
+   "text": 0.8,
+   "off": [
+    "#7543e3 1%",
+    "#512c9a 1%",
+    "text #ffffff x1",
+    "text #c7a8ff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "mozilla.com",
+   "engine": "remap",
+   "onPalette": 0.9832935560859188,
+   "bright": 0,
+   "text": 0.8,
+   "off": [
+    "#7543e3 1%",
+    "#512c9a 1%",
+    "text #ffffff x1",
+    "text #c7a8ff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "amazon.co.za",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "threads.com",
+   "engine": "remap",
+   "onPalette": 0.9941666666666666,
+   "bright": 0.005833333333333334,
+   "text": 0.32142857142857145,
+   "off": [
+    "text #f3f5f7 x18",
+    "#ffffff 1%",
+    "text #000000 x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "fast.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "amzn.to",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "atlassian.com",
+   "engine": "reader",
+   "onPalette": 0.9868073878627969,
+   "bright": 0.013192612137203167,
+   "text": 0.9696969696969697,
+   "off": [
+    "#ffffff 1%",
+    "text #172b4d x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "eset.com",
+   "engine": "reader",
+   "onPalette": 0.9851398601398601,
+   "bright": 0.01486013986013986,
+   "text": 0.9444444444444444,
+   "off": [
+    "#ffffff 1%",
+    "text #008193 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "ca.gov",
+   "engine": "remap",
+   "onPalette": 0.9325463743676222,
+   "bright": 0.06745362563237774,
+   "text": 0.5454545454545454,
+   "off": [
+    "#f5f9fa 3%",
+    "#ffffff 3%",
+    "text #ffffff x10"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "sohu.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9785714285714285,
+   "off": [
+    "text #ffffff x3"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "oup.com",
+   "status": "blocked"
+  },
+  {
+   "site": "mega.co.nz",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "vercel.app",
+   "engine": "styles",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "timeweb.ru",
+   "engine": "reader",
+   "onPalette": 0.9855564995751912,
+   "bright": 0.0016992353440951572,
+   "text": 0.9714285714285714,
+   "off": [
+    "#dc6655 1%",
+    "#ffffff 0%",
+    "text #dc6655 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "playstation.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "wired.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "mediatek.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "dailymail.com",
+   "status": "blocked"
+  },
+  {
+   "site": "noaa.gov",
+   "engine": "reader",
+   "onPalette": 0.9752650176678446,
+   "bright": 0,
+   "text": 0.22727272727272727,
+   "off": [
+    "#056fb7 2%",
+    "text #ffffff x13",
+    "text #003087 x3",
+    "text #00559b x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "jquery.com",
+   "engine": "reader",
+   "onPalette": 0.9924170616113744,
+   "bright": 0.007582938388625593,
+   "text": 1,
+   "off": [
+    "#d18f4f 1%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "supercell.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.84,
+   "off": [
+    "text #2d85f3 x3",
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "rakuten.co.jp",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "aboutads.info",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "deviantart.com",
+   "engine": "remap",
+   "onPalette": 0.9900826446280991,
+   "bright": 0.009917355371900827,
+   "text": 0.9032258064516129,
+   "off": [
+    "#ffffff 1%",
+    "text #cd4bfb x1",
+    "text #5d3af3 x1",
+    "text #226ca6 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "uol.com.br",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "shopee.com.br",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "cloudns.net",
+   "engine": "reader",
+   "onPalette": 0.9968017057569296,
+   "bright": 0,
+   "text": 0.6666666666666666,
+   "off": [
+    "text #ffffff x7",
+    "text #ff6921 x6",
+    "#ff6921 0%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "slideshare.net",
+   "status": "blocked"
+  },
+  {
+   "site": "ieee.org",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "mdpi.com",
+   "status": "blocked"
+  },
+  {
+   "site": "time.com",
+   "engine": "reader",
+   "onPalette": 0.9209621993127147,
+   "bright": 0.07130584192439862,
+   "text": 0.8461538461538461,
+   "off": [
+    "#ffffff 7%",
+    "#e90606 1%",
+    "#e7131a 0%",
+    "text #ffffff x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "techcrunch.com",
+   "engine": "reader",
+   "onPalette": 0.9256756756756757,
+   "bright": 0,
+   "text": 0.3484848484848485,
+   "off": [
+    "#0a8935 7%",
+    "text #ffffff x43"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "wix.com",
+   "engine": "reader",
+   "onPalette": 0.9880952380952381,
+   "bright": 0,
+   "text": 0.9444444444444444,
+   "off": [
+    "#000000 1%",
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "dreamhost.com",
+   "engine": "reader",
+   "onPalette": 0.914501257334451,
+   "bright": 0.005029337803855826,
+   "text": 0.825,
+   "off": [
+    "#000000 7%",
+    "#0073ec 1%",
+    "#ffffff 1%",
+    "text #ffffff x3"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "intercom.io",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "icanhazip.com",
+   "engine": "none",
+   "onPalette": 0,
+   "bright": 1,
+   "text": 0,
+   "off": [
+    "#ffffff 100%",
+    "text #ffffff x1"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "ring.com",
+   "engine": "reader",
+   "onPalette": 0.9866412213740458,
+   "bright": 0.013358778625954198,
+   "text": 1,
+   "off": [
+    "#ffffff 1%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "target.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "onetrust.com",
+   "engine": "reader",
+   "onPalette": 0.9991610738255033,
+   "bright": 0,
+   "text": 1,
+   "off": [
+    "#000000 0%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "gmail.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "bitrix24.ru",
+   "engine": "remap",
+   "onPalette": 0.1767485822306238,
+   "bright": 0.8232514177693762,
+   "text": 0.95,
+   "off": [
+    "#ffffff 81%",
+    "#19aef9 1%",
+    "text #ffffff x1"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "amazon.fr",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "digitalocean.com",
+   "engine": "remap",
+   "onPalette": 0.9936305732484076,
+   "bright": 0.006369426751592357,
+   "text": 0.883495145631068,
+   "off": [
+    "#6fe0ed 1%",
+    "text #e5eceb x5",
+    "text #f4f5f5 x5",
+    "text #000000 x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "box.com",
+   "engine": "reader",
+   "onPalette": 0.9924406047516199,
+   "bright": 0,
+   "text": 0.9448818897637795,
+   "off": [
+    "#0061d5 1%",
+    "text #0061d5 x4",
+    "text #ffffff x2",
+    "text #000000 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "squarespace.com",
+   "engine": "reader",
+   "onPalette": 0.9850327408793265,
+   "bright": 0.014967259120673527,
+   "text": 1,
+   "off": [
+    "#ffffff 1%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "ups.com",
+   "engine": "reader",
+   "onPalette": 0.9866108786610879,
+   "bright": 0.013389121338912133,
+   "text": 1,
+   "off": [
+    "#ffffff 1%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "optimizely.com",
+   "engine": "remap",
+   "onPalette": 0.9791666666666666,
+   "bright": 0.020833333333333332,
+   "text": 1,
+   "off": [
+    "#eff6e9 1%",
+    "#abff44 1%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "supabase.co",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.64,
+   "off": [
+    "text #edefee x9"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "ikea.com",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "doubleverify.com",
+   "engine": "reader",
+   "onPalette": 0.9897810218978103,
+   "bright": 0.00583941605839416,
+   "text": 1,
+   "off": [
+    "#f5f0fa 1%",
+    "#c70099 0%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "service.gov.uk",
+   "engine": "remap",
+   "onPalette": 0.7790794979079498,
+   "bright": 0.19748953974895397,
+   "text": 0.6,
+   "off": [
+    "#ffffff 20%",
+    "#0f7a52 2%",
+    "text #ffffff x5",
+    "text #1d70b8 x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "amazon.ca",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "merriam-webster.com",
+   "status": "blocked"
+  },
+  {
+   "site": "rfc-editor.org",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "cbsnews.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "nike.com",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "verisign.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "berkeley.edu",
+   "engine": "reader",
+   "onPalette": 0.992619926199262,
+   "bright": 0,
+   "text": 0.125,
+   "off": [
+    "text #ffffff x9",
+    "text #002676 x5",
+    "#010133 1%"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "fontawesome.com",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "binance.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "jotform.com",
+   "engine": "reader",
+   "onPalette": 0.9307116104868914,
+   "bright": 0.020599250936329586,
+   "text": 0.9,
+   "off": [
+    "#ff6100 3%",
+    "#0070f3 2%",
+    "#ffffff 2%",
+    "text #ffffff x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "elpais.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "primevideo.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "life360.com",
+   "status": "blocked"
+  },
+  {
+   "site": "gosuslugi.ru",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "xhamster.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "amazon.in",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "britannica.com",
+   "status": "blocked"
+  },
+  {
+   "site": "kick.com",
+   "engine": "remap",
+   "onPalette": 0.9869989165763814,
+   "bright": 0.013001083423618635,
+   "text": 0.9278350515463918,
+   "off": [
+    "#53fc18 1%",
+    "text #ffffff x7"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "redhat.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.7857142857142857,
+   "off": [
+    "text #ffffff x3"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "spiegel.de",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "itch.io",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9775280898876404,
+   "off": [
+    "text #ffffff x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "free.fr",
+   "engine": "remap",
+   "onPalette": 0.7771428571428571,
+   "bright": 0.22285714285714286,
+   "text": 0.9545454545454546,
+   "off": [
+    "#ffffff 22%",
+    "text #ffffff x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "deepseek.com",
+   "engine": "remap",
+   "onPalette": 0.9025,
+   "bright": 0.07833333333333334,
+   "text": 0.9166666666666666,
+   "off": [
+    "#ffffff 8%",
+    "#3964fe 2%",
+    "#4176e6 0%",
+    "text #4176e6 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "palmplaystore.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "lemonde.fr",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "surveymonkey.com",
+   "engine": "remap",
+   "onPalette": 0.7757961783439491,
+   "bright": 0.22420382165605096,
+   "text": 0.9072164948453608,
+   "off": [
+    "#f7fafc 20%",
+    "#00bf6f 1%",
+    "#e2bf36 1%",
+    "text #ffffff x4"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "deepl.com",
+   "engine": "styles",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "bandcamp.com",
+   "status": "blocked"
+  },
+  {
+   "site": "python.org",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9333333333333333,
+   "off": [
+    "text #e6e8ea x5",
+    "text #ffd343 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "asus.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "amazon.es",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "gumgum.com",
+   "engine": "reader",
+   "onPalette": 0.9977827050997783,
+   "bright": 0.0022172949002217295,
+   "text": 1,
+   "off": [
+    "#e4e6e8 0%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "zoho.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "wpguardian.com",
+   "engine": "reader",
+   "onPalette": 0.9939024390243902,
+   "bright": 0,
+   "text": 0.8,
+   "off": [
+    "#00a17e 1%",
+    "text #00a17e x1",
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "pinimg.com",
+   "engine": "styles",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "wpguardian.io",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "auth0.com",
+   "engine": "reader",
+   "onPalette": 0.9737954353338969,
+   "bright": 0.026204564666103127,
+   "text": 0.6818181818181818,
+   "off": [
+    "#ffffff 3%",
+    "text #000000 x3",
+    "text #ffffff x2",
+    "text #fffefa x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "amazon.it",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "ivi.ru",
+   "engine": "remap",
+   "onPalette": 0.9859154929577465,
+   "bright": 0,
+   "text": 0.4117647058823529,
+   "off": [
+    "text #ffffff x10",
+    "#f30745 1%",
+    "#a869f0 0%"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "cookielaw.org",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "ya.ru",
+   "engine": "styles",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.8,
+   "off": [
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "airbnb.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "cloudinary.com",
+   "engine": "reader",
+   "onPalette": 0.9792099792099792,
+   "bright": 0.006237006237006237,
+   "text": 0.5454545454545454,
+   "off": [
+    "#0095ff 1%",
+    "text #ffffff x10",
+    "#d5fda1 1%"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "viber.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "shopee.co.id",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "360.cn",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "agora.io",
+   "engine": "reader",
+   "onPalette": 0.9891213389121339,
+   "bright": 0.010878661087866108,
+   "text": 0.9354838709677419,
+   "off": [
+    "#00c2ff 1%",
+    "text #00c2ff x1",
+    "text #f3f6f7 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "bild.de",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "mediafire.com",
+   "engine": "reader",
+   "onPalette": 0.9925650557620818,
+   "bright": 0,
+   "text": 1,
+   "off": [
+    "#0070f0 1%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "hugedomains.com",
+   "status": "blocked"
+  },
+  {
+   "site": "netlify.app",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "chess.com",
+   "status": "blocked"
+  },
+  {
+   "site": "lenovo.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "beget.ru",
+   "status": "blocked"
+  },
+  {
+   "site": "wattpad.com",
+   "engine": "remap",
+   "onPalette": 0.43427620632279534,
+   "bright": 0.5507487520798668,
+   "text": 0.7741935483870968,
+   "off": [
+    "#ffffff 55%",
+    "#ff6122 1%",
+    "text #000000 x4",
+    "text #ffffff x2"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "hihonorcloud.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "independent.co.uk",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "nikkei.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "prnewswire.com",
+   "engine": "reader",
+   "onPalette": 0.9178082191780822,
+   "bright": 0.0821917808219178,
+   "text": 0.9615384615384616,
+   "off": [
+    "#ebeced 8%",
+    "text #ffffff x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "globalsign.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.8275862068965517,
+   "off": [
+    "text #1c89ca x5"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "2gis.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "ovh.net",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.3333333333333333,
+   "off": [
+    "text #ffffff x29",
+    "text #eff0f2 x12",
+    "text #f2f2f4 x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "welt.de",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "dailymail.co.uk",
+   "status": "blocked"
+  },
+  {
+   "site": "cnet.com",
+   "engine": "remap",
+   "onPalette": 0.62117903930131,
+   "bright": 0.37882096069869,
+   "text": 0.6944444444444444,
+   "off": [
+    "#ffffff 38%",
+    "text #ffffff x10",
+    "text #b4fd8c x1"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "zillow.com",
+   "engine": "reader",
+   "status": "error",
+   "reason": "TypeError: el.childNodes is not iterable\n    at <anonymous>:65:17\n    at <anonymous>:84:3"
+  },
+  {
+   "site": "wp.pl",
+   "engine": "reader",
+   "onPalette": 0.9915966386554622,
+   "bright": 0.008403361344537815,
+   "text": 0.7142857142857143,
+   "off": [
+    "#ffffff 1%",
+    "text #ffffff x10",
+    "text #000000 x3",
+    "text #4b5bef x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "mailchimp.com",
+   "engine": "reader",
+   "onPalette": 0.9846938775510204,
+   "bright": 0.015306122448979591,
+   "text": 0.9545454545454546,
+   "off": [
+    "#ffe01b 2%",
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "erome.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "instructure.com",
+   "engine": "styles",
+   "onPalette": 0.8380952380952381,
+   "bright": 0.1619047619047619,
+   "text": 0.7666666666666667,
+   "off": [
+    "#ffffff 16%",
+    "text #0e35b3 x6",
+    "text #ffffff x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "google.co.uk",
+   "engine": "styles",
+   "onPalette": 0.944547134935305,
+   "bright": 0.05545286506469501,
+   "text": 0.9333333333333333,
+   "off": [
+    "#f7f8fa 6%",
+    "text #0b57d0 x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "arcgis.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "rakuten.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "frontiersin.org",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.96875,
+   "off": [
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "discordapp.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "kleinanzeigen.de",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "onlyfans.com",
+   "status": "blocked"
+  },
+  {
+   "site": "www.gov.br",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.925,
+   "off": [
+    "text #ffffff x3"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "vivo.com.cn",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "ngenix.net",
+   "engine": "reader",
+   "onPalette": 0.98043254376931,
+   "bright": 0,
+   "text": 0.7272727272727273,
+   "off": [
+    "#dc3c3f 2%",
+    "text #113a60 x6"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "nbcnews.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "disneyplus.com",
+   "engine": "remap",
+   "onPalette": 0.959349593495935,
+   "bright": 0.008130081300813009,
+   "text": 0.1111111111111111,
+   "off": [
+    "#016ef5 3%",
+    "text #ffffff x9",
+    "#02d6e8 1%",
+    "text #f9f9f9 x4"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "imgur.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "readthedocs.io",
+   "engine": "reader",
+   "onPalette": 0.994280266920877,
+   "bright": 0.005719733079122974,
+   "text": 0.9090909090909091,
+   "off": [
+    "#e8e8e8 1%",
+    "text #f9fafb x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "ameblo.jp",
+   "engine": "remap",
+   "onPalette": 0.9979736575481256,
+   "bright": 0,
+   "text": 0.8181818181818182,
+   "off": [
+    "#298737 0%",
+    "text #000000 x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "g.co",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "usps.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9943820224719101,
+   "off": [
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "fiverr.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "statuspage.io",
+   "engine": "reader",
+   "onPalette": 0.9916036943744753,
+   "bright": 0.008396305625524769,
+   "text": 0.9375,
+   "off": [
+    "#ffffff 1%",
+    "text #172b4d x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "digitaloceanspaces.com",
+   "engine": "remap",
+   "onPalette": 0.9936305732484076,
+   "bright": 0.006369426751592357,
+   "text": 0.883495145631068,
+   "off": [
+    "#6fe0ed 1%",
+    "text #e5eceb x5",
+    "text #f4f5f5 x5",
+    "text #000000 x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "livejournal.com",
+   "engine": "reader",
+   "onPalette": 0.9582089552238806,
+   "bright": 0,
+   "text": 0.926829268292683,
+   "off": [
+    "#004359 4%",
+    "text #ffffff x3"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "worldbank.org",
+   "engine": "remap",
+   "onPalette": 0.803921568627451,
+   "bright": 0.19607843137254902,
+   "text": 0.8125,
+   "off": [
+    "#ffffff 20%",
+    "text #e2ecfe x1",
+    "text #1371c3 x1",
+    "text #ffffff x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "xvideos.com",
+   "engine": "reader",
+   "onPalette": 0.9397489539748954,
+   "bright": 0,
+   "text": 0.9915966386554622,
+   "off": [
+    "#de2600 6%",
+    "text #de2600 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "focus.de",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "theverge.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "imgsmail.ru",
+   "engine": "remap",
+   "onPalette": 0.8134328358208955,
+   "bright": 0.17412935323383086,
+   "text": 0.9230769230769231,
+   "off": [
+    "#ffffff 15%",
+    "#f0f0d0 2%",
+    "#0077ff 1%",
+    "#ebebeb 1%"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "discogs.com",
+   "status": "blocked"
+  },
+  {
+   "site": "google.com.br",
+   "engine": "styles",
+   "onPalette": 0.944547134935305,
+   "bright": 0.05545286506469501,
+   "text": 0.9333333333333333,
+   "off": [
+    "#f7f8fa 6%",
+    "text #0b57d0 x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "seznam.cz",
+   "engine": "remap",
+   "onPalette": 0.9874213836477987,
+   "bright": 0.004492362982929021,
+   "text": 0.9791666666666666,
+   "off": [
+    "#cc0000 1%",
+    "#b39013 0%",
+    "#ffffff 0%",
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "appspot.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "mercadolivre.com.br",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "figma.com",
+   "engine": "reader",
+   "onPalette": 0.9991638795986622,
+   "bright": 0,
+   "text": 1,
+   "off": [
+    "#000000 0%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "unpkg.com",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "deloitte.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.75,
+   "off": [
+    "text #e7e9e8 x2",
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "me.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "flipkart.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "epa.gov",
+   "engine": "reader",
+   "onPalette": 0.021538461538461538,
+   "bright": 0.41846153846153844,
+   "text": 0.15789473684210525,
+   "off": [
+    "#ffffff 32%",
+    "#162e51 25%",
+    "#005ea2 18%",
+    "#1a4480 12%"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "pendo.io",
+   "engine": "reader",
+   "onPalette": 0.9780960404380792,
+   "bright": 0.02190395956192081,
+   "text": 1,
+   "off": [
+    "#ffffff 2%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "poki.com",
+   "engine": "remap",
+   "onPalette": 0.04727793696275072,
+   "bright": 0.9527220630372493,
+   "text": 0.9259259259259259,
+   "off": [
+    "#ffffff 95%",
+    "text #206dc5 x1",
+    "text #ffffff x1"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "bankofamerica.com",
+   "status": "blocked"
+  },
+  {
+   "site": "agoda.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "ted.com",
+   "engine": "remap",
+   "onPalette": 0.9879518072289156,
+   "bright": 0.004819277108433735,
+   "text": 0.9782608695652174,
+   "off": [
+    "#eb0028 1%",
+    "#ffffff 0%",
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "ahacdn.me",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "wyzecam.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "amazon.com.br",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "appcenter.ms",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "biblegateway.com",
+   "engine": "remap",
+   "onPalette": 0.9873417721518988,
+   "bright": 0.005063291139240506,
+   "text": 0.7586206896551724,
+   "off": [
+    "#952004 1%",
+    "#ffffff 1%",
+    "text #ffffff x4",
+    "text #fafbfe x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "spamhaus.org",
+   "engine": "reader",
+   "onPalette": 0.9963570127504554,
+   "bright": 0,
+   "text": 0.5909090909090909,
+   "off": [
+    "text #ffffff x7",
+    "#142741 0%",
+    "text #142741 x2"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "amazonalexa.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "no-ip.com",
+   "engine": "reader",
+   "onPalette": 0.8541468064823642,
+   "bright": 0.14585319351763584,
+   "text": 0.6842105263157895,
+   "off": [
+    "#ffffff 8%",
+    "#eefcfd 5%",
+    "#8fbe00 2%",
+    "text #ffffff x3"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "pornhub.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "jetbrains.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9411764705882353,
+   "off": [
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "corriere.it",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.8846153846153846,
+   "off": [
+    "text #0a5278 x3",
+    "text #000000 x2",
+    "text #094e7f x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "paramountplus.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.8666666666666667,
+   "off": [
+    "text #ffffff x2"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "docker.io",
+   "engine": "remap",
+   "onPalette": 0.9329940627650551,
+   "bright": 0.05767599660729432,
+   "text": 0.35294117647058826,
+   "off": [
+    "#fffdfa 6%",
+    "#475bff 1%",
+    "text #fffdfa x9",
+    "text #ffffff x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "qualtrics.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.8936170212765957,
+   "off": [
+    "text #f0f4f9 x2",
+    "text #0768dd x1",
+    "text #edf2f4 x1",
+    "text #000000 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "classlink.com",
+   "engine": "remap",
+   "onPalette": 0.9966499162479062,
+   "bright": 0,
+   "text": 0.47368421052631576,
+   "off": [
+    "text #0a4d7f x5",
+    "#4e95cc 0%",
+    "text #ebecef x2",
+    "text #ffffff x2"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "vivoglobal.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "uk.com",
+   "engine": "reader",
+   "onPalette": 0.968365553602812,
+   "bright": 0.02460456942003515,
+   "text": 0.2222222222222222,
+   "off": [
+    "#f7f7f7 2%",
+    "#012169 1%",
+    "text #012169 x6",
+    "text #ffffff x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "note.com",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "bund.de",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "rustore.ru",
+   "engine": "reader",
+   "onPalette": 0.9931170108161259,
+   "bright": 0.00688298918387414,
+   "text": 0.9761904761904762,
+   "off": [
+    "#ebedf0 1%",
+    "text #0077ff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "latimes.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "blizzard.com",
+   "engine": "remap",
+   "onPalette": 0.9170305676855895,
+   "bright": 0,
+   "text": 0.4666666666666667,
+   "off": [
+    "#001845 7%",
+    "#1888ef 1%",
+    "text #ffffff x5",
+    "text #eeeeee x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "disqus.com",
+   "engine": "reader",
+   "onPalette": 0.9872611464968153,
+   "bright": 0,
+   "text": 0.896551724137931,
+   "off": [
+    "#0091ff 1%",
+    "text #042552 x1",
+    "text #0091ff x1",
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "hilton.com",
+   "engine": "none",
+   "onPalette": 0,
+   "bright": 1,
+   "text": 1,
+   "off": [
+    "#ffffff 100%"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "otto.de",
+   "engine": "remap",
+   "onPalette": 0.915,
+   "bright": 0.085,
+   "text": 0.9838709677419355,
+   "off": [
+    "#ffffff 9%",
+    "text #dc001d x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "state.gov",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "hbr.org",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.96875,
+   "off": [
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "zoom.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "repubblica.it",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.9722222222222222,
+   "off": [
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "odoo.com",
+   "status": "blocked"
+  },
+  {
+   "site": "patreon.com",
+   "engine": "remap",
+   "onPalette": 0.002512562814070352,
+   "bright": 0.9974874371859297,
+   "text": 1,
+   "off": [
+    "#ffffff 100%"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "pikabu.ru",
+   "engine": "none",
+   "onPalette": 0,
+   "bright": 1,
+   "text": 1,
+   "off": [
+    "#ffffff 100%"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "genius.com",
+   "status": "blocked"
+  },
+  {
+   "site": "huggingface.co",
+   "engine": "remap",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "mercadolibre.com.ar",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "pbs.org",
+   "engine": "reader",
+   "onPalette": 0.9811965811965812,
+   "bright": 0,
+   "text": 0.3333333333333333,
+   "off": [
+    "#000525 2%",
+    "text #eef0f5 x10",
+    "text #ffffff x4"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "chaturbate.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "onet.pl",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "posthog.com",
+   "engine": "reader",
+   "onPalette": 0.9923793395427604,
+   "bright": 0,
+   "text": 0.9859154929577465,
+   "off": [
+    "#b62ad9 1%",
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "amazon.com.au",
+   "engine": "remap",
+   "onPalette": 0.5421994884910486,
+   "bright": 0.4578005115089514,
+   "text": 0.45714285714285713,
+   "off": [
+    "#ffffff 43%",
+    "text #ffffff x18",
+    "#ffd814 2%",
+    "#e6e6e6 1%"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "yandex.com.tr",
+   "engine": "styles",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.34285714285714286,
+   "off": [
+    "text #ffffff x20",
+    "text #f8604a x2",
+    "text #000000 x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "huffpost.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "lowes.com",
+   "status": "blocked"
+  },
+  {
+   "site": "thenai.org",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 0.7142857142857143,
+   "off": [
+    "text #ffffff x5",
+    "text #160866 x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "xhamster46.desi",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "youku.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "lg.com",
+   "engine": "reader",
+   "onPalette": 0.9892086330935251,
+   "bright": 0,
+   "text": 0.9523809523809523,
+   "off": [
+    "#a50034 1%",
+    "text #ffffff x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "revenuecat.com",
+   "engine": "reader",
+   "onPalette": 0.887858347386172,
+   "bright": 0.09359190556492411,
+   "text": 0.84,
+   "off": [
+    "#ffffff 8%",
+    "#f3f4fd 1%",
+    "#576cdb 1%",
+    "#576ddb 1%"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "flightradar24.com",
+   "status": "blocked"
+  },
+  {
+   "site": "xnxx.com",
+   "engine": "reader",
+   "onPalette": 0.981418918918919,
+   "bright": 0,
+   "text": 0.5816326530612245,
+   "off": [
+    "text #ffffff x40",
+    "#014ae7 2%",
+    "text #ffff00 x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "att.net",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "clever.com",
+   "engine": "reader",
+   "onPalette": 0.9966471081307627,
+   "bright": 0,
+   "text": 1,
+   "off": [
+    "#1464ff 0%"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "washington.edu",
+   "engine": "reader",
+   "onPalette": 0.9609544468546638,
+   "bright": 0.010845986984815618,
+   "text": 0.5,
+   "off": [
+    "#85754d 3%",
+    "text #32006e x7",
+    "#ffffff 1%",
+    "text #ffffff x2"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "jd.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "change.org",
+   "engine": "remap",
+   "onPalette": 0.9933277731442869,
+   "bright": 0.006672226855713094,
+   "text": 0.2222222222222222,
+   "off": [
+    "text #ffffff x13",
+    "#ffdb00 1%",
+    "text #f34e49 x1"
+   ],
+   "status": "partial"
+  },
+  {
+   "site": "auvik.com",
+   "engine": "reader",
+   "onPalette": 0.6360917248255235,
+   "bright": 0.34097706879361916,
+   "text": 0.52,
+   "off": [
+    "#ffffff 34%",
+    "#7a5cf2 2%",
+    "text #000000 x5",
+    "text #ffffff x4"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "elmundo.es",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "costco.com",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "hostgator.com.br",
+   "engine": "reader",
+   "onPalette": 0.9863013698630136,
+   "bright": 0,
+   "text": 0.9230769230769231,
+   "off": [
+    "#0070d1 1%",
+    "text #fcfcfc x1"
+   ],
+   "status": "themed"
+  },
+  {
+   "site": "n-tv.de",
+   "engine": "reader",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "heytapmobi.com",
+   "engine": "none",
+   "onPalette": 0,
+   "bright": 1,
+   "text": 0.05263157894736842,
+   "off": [
+    "#fafafa 58%",
+    "#ffffff 42%",
+    "text #000000 x17",
+    "text #e10000 x1"
+   ],
+   "status": "broken"
+  },
+  {
+   "site": "trendyol.com",
+   "status": "blocked"
+  },
+  {
+   "site": "porkbun.com",
+   "engine": "styles",
+   "onPalette": 1,
+   "bright": 0,
+   "text": 1,
+   "off": [],
+   "status": "themed"
+  },
+  {
+   "site": "max.ru",
+   "engine": "remap",
+   "onPalette": 0.9923245614035088,
+   "bright": 0,
+   "text": 0.38461538461538464,
+   "off": [
+    "#aa4cff 1%",
+    "text #ffffff x7",
+    "text #9e9eff x1"
+   ],
+   "status": "partial"
+  }
+ ]
+}

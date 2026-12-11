@@ -70,9 +70,19 @@ function pageFor(style) {
 // ------------------------------------------------------------------ chromium + CDP
 
 const profile = join(tmpdir(), `omaweb-audit-${process.pid}`);
+// AUDIT_WEB runs the real OmaWeb extension and host, as installed on this
+// machine, so a page gets whichever engine OmaWeb would pick for it.
+const WEB = !!process.env.AUDIT_WEB;
+const EXT = join(homedir(), ".local/share/omaweb/webext/OmaWeb");
+if (WEB) {
+  mkdirSync(join(profile, "NativeMessagingHosts"), { recursive: true });
+  const hostJson = join(homedir(), ".config/chromium/NativeMessagingHosts/io.github.alxwolfenstein97.omaweb.json");
+  writeFileSync(join(profile, "NativeMessagingHosts", "io.github.alxwolfenstein97.omaweb.json"), readFileSync(hostJson));
+}
 const chrome = spawn(BROWSER, [
   "--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
-  "--no-first-run", "--no-default-browser-check", "--disable-extensions",
+  "--no-first-run", "--no-default-browser-check",
+  ...(WEB ? [`--load-extension=${EXT}`, "--disable-features=DisableLoadExtensionCommandLineSwitch"] : ["--disable-extensions"]),
   "--window-size=1280,900", "--hide-scrollbars", "--mute-audio", "about:blank",
 ], { stdio: ["ignore", "ignore", "pipe"] });
 const wsUrl = await new Promise((resolve, reject) => {
@@ -437,6 +447,51 @@ const VARS_REMAP = (pageMode) => {
   }
   return { n: out.length, css: `:root { ${out.join("; ")} }` };
 };
+
+// Which engine painted the page, from what each leaves behind.
+const ENGINE = () => document.documentElement.hasAttribute("data-omaweb-page") ? "remap"
+  : document.querySelector("style.darkreader, meta[name=darkreader]") ? "reader"
+  : document.adoptedStyleSheets.length ? "styles" : "none";
+
+if (WEB) {
+  const sites = want;
+  const out = [];
+  await sleep(3000);  // the extension's worker and host start up
+  for (const [i, site] of sites.entries()) {
+    const r = { site };
+    try {
+      await send("Page.navigate", { url: `https://${site}/` });
+      await waitFor("Page.loadEventFired", 25000);
+      await sleep(3500);
+      const head = await evaluate(`({ title: document.title, text: (document.body?.innerText || "").slice(0, 600), url: location.href })`);
+      if (BLOCKED.test(head.title) || BLOCKED.test(head.text) || head.url.startsWith("chrome-error:")) r.status = "blocked";
+      else {
+        await sleep(2000);  // a style's own check runs after load
+        r.engine = await evaluate(`(${ENGINE.toString()})()`);
+        const m = await evaluate(`(${MEASURE.toString()})(${JSON.stringify(JSON.stringify(roles))}, ${index.theme.mode !== "light"})`);
+        Object.assign(r, { onPalette: m.onPalette, bright: m.bright, text: m.text, off: (m.off || []).slice(0, 4) });
+        r.status = m.onPalette >= 0.85 && m.bright < 0.08 && m.text >= 0.6 ? "themed"
+          : m.onPalette >= 0.6 && m.bright < 0.25 ? "partial" : "broken";
+        if (process.env.AUDIT_SHOTS) {
+          mkdirSync(join(outDir, "web"), { recursive: true });
+          const shot = await send("Page.captureScreenshot", { format: "png" });
+          writeFileSync(join(outDir, "web", `${site}.png`), Buffer.from(shot.data, "base64"));
+        }
+      }
+    } catch (e) { r.status = "error"; r.reason = String(e.message || e).slice(0, 120); }
+    out.push(r);
+    const pct = (v) => (v == null ? "  -" : String(Math.round(v * 100)).padStart(3) + "%");
+    console.log(`${String(i + 1).padStart(3)}/${sites.length} ${r.status.padEnd(8)} ${(r.engine || "").padEnd(7)} ${site.padEnd(26)} palette ${pct(r.onPalette)} bright ${pct(r.bright)} text ${pct(r.text)} ${(r.off || []).slice(0, 2).join(", ")}`);
+    if (i < sites.length - 1) await sleep(DELAY);
+  }
+  writeFileSync(join(outDir, "web.json"), JSON.stringify({ date, theme: index.theme.name, omaweb: index.omaweb, results: out }, null, 1) + "\n");
+  const counts = {};
+  for (const r of out) counts[`${r.engine || "-"}:${r.status}`] = (counts[`${r.engine || "-"}:${r.status}`] || 0) + 1;
+  console.log(JSON.stringify(counts));
+  ws.close(); chrome.kill(); await sleep(500);
+  rmSync(profile, { recursive: true, force: true });
+  process.exit(0);
+}
 
 if (process.env.AUDIT_FAMILY) {
   const name = process.env.AUDIT_FAMILY;
