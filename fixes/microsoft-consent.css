@@ -1,0 +1,29 @@
+/* ==OmaWebFix==
+@name Microsoft cookie banner
+@match domain microsoft.com
+@match domain office.com
+@match domain skype.com
+@match domain xbox.com
+@match domain visualstudio.com
+@match domain live.com
+@match domain cloud.microsoft
+@engine any
+==/OmaWebFix== */
+/* Microsoft's own consent banner (WCP) keeps a light gray panel and black
+   text under every engine, black on dark once the page is themed. */
+#wcpConsentBannerCtrl {
+  background-color: var(--omaweb-mantle) !important;
+  color: var(--omaweb-text) !important;
+}
+#wcpConsentBannerCtrl div, #wcpConsentBannerCtrl p, #wcpConsentBannerCtrl span {
+  background-color: transparent !important;
+  color: var(--omaweb-text) !important;
+}
+#wcpConsentBannerCtrl a { color: var(--omaweb-accent) !important; }
+#wcpConsentBannerCtrl svg { color: var(--omaweb-text) !important; fill: currentColor !important; }
+#wcpConsentBannerCtrl button {
+  background-color: var(--omaweb-surface0) !important;
+  color: var(--omaweb-text) !important;
+  border-color: var(--omaweb-surface2) !important;
+}
+#wcpConsentBannerCtrl button:hover { background-color: var(--omaweb-surface1) !important; }
