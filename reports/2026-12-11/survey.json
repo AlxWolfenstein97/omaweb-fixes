@@ -1,0 +1,6992 @@
+{
+ "list": "tranco-1000.csv",
+ "top": 1000,
+ "counts": {
+  "mixed": 72,
+  "variables": 161,
+  "unreachable": 509,
+  "fixed": 193,
+  "blocked": 18,
+  "no-css": 47
+ },
+ "families": {
+  "material": 9,
+  "tailwind": 106,
+  "hashed": 2,
+  "stylex": 3,
+  "primer": 1,
+  "bootstrap": 8,
+  "radix": 14,
+  "shadcn": 4
+ },
+ "results": [
+  {
+   "site": "google.com",
+   "kind": "mixed",
+   "colorVars": 72,
+   "viaVar": 0.45,
+   "families": [
+    "material"
+   ],
+   "sheets": 2,
+   "bytes": 97077
+  },
+  {
+   "site": "cloudflare.com",
+   "kind": "variables",
+   "colorVars": 209,
+   "viaVar": 0.66,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 4,
+   "bytes": 695570
+  },
+  {
+   "site": "ezviz7.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "amazonaws.com",
+   "kind": "variables",
+   "colorVars": 348,
+   "viaVar": 0.5,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 1758565
+  },
+  {
+   "site": "facebook.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "fbcdn.net",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "gstatic.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "googleapis.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "microsoft.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 2,
+   "bytes": 167401
+  },
+  {
+   "site": "youtube.com",
+   "kind": "variables",
+   "colorVars": 574,
+   "viaVar": 0.88,
+   "families": [
+    "hashed"
+   ],
+   "sheets": 5,
+   "bytes": 3249546
+  },
+  {
+   "site": "akamai.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "apple.com",
+   "kind": "variables",
+   "colorVars": 137,
+   "viaVar": 0.65,
+   "families": [],
+   "sheets": 5,
+   "bytes": 474743
+  },
+  {
+   "site": "instagram.com",
+   "kind": "variables",
+   "colorVars": 1543,
+   "viaVar": 0.56,
+   "families": [
+    "stylex"
+   ],
+   "sheets": 1,
+   "bytes": 1320159
+  },
+  {
+   "site": "hicloudcam.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "akamaiedge.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "linkedin.com",
+   "kind": "blocked"
+  },
+  {
+   "site": "azure.com",
+   "kind": "mixed",
+   "colorVars": 613,
+   "viaVar": 0.47,
+   "families": [],
+   "sheets": 6,
+   "bytes": 184732
+  },
+  {
+   "site": "centinel-analytica.com",
+   "kind": "variables",
+   "colorVars": 69,
+   "viaVar": 0.93,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 0,
+   "bytes": 141555
+  },
+  {
+   "site": "twitter.com",
+   "kind": "variables",
+   "colorVars": 228,
+   "viaVar": 0.93,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 1,
+   "bytes": 452185
+  },
+  {
+   "site": "appsflyersdk.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "akadns.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "mail.ru",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "googletagmanager.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "googlevideo.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "gwfb.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "cloudfront.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "domaincontrol.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "amazon.com",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "office.com",
+   "kind": "fixed",
+   "colorVars": 1,
+   "viaVar": 0.06,
+   "families": [],
+   "sheets": 5,
+   "bytes": 847778
+  },
+  {
+   "site": "triplinkintl.com",
+   "kind": "variables",
+   "colorVars": 18,
+   "viaVar": 0.99,
+   "families": [],
+   "sheets": 2,
+   "bytes": 189546
+  },
+  {
+   "site": "sharepoint.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 2,
+   "bytes": 167401
+  },
+  {
+   "site": "aaplimg.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "github.com",
+   "kind": "fixed",
+   "colorVars": 701,
+   "viaVar": 0.0,
+   "families": [
+    "primer"
+   ],
+   "sheets": 6,
+   "bytes": 525692
+  },
+  {
+   "site": "dzen.ru",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "live.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "trafficmanager.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "gtld-servers.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "cloud.microsoft",
+   "kind": "fixed",
+   "colorVars": 1,
+   "viaVar": 0.06,
+   "families": [],
+   "sheets": 5,
+   "bytes": 847778
+  },
+  {
+   "site": "wikipedia.org",
+   "kind": "mixed",
+   "colorVars": 153,
+   "viaVar": 0.41,
+   "families": [],
+   "sheets": 0,
+   "bytes": 59552
+  },
+  {
+   "site": "netflix.com",
+   "kind": "unreachable",
+   "why": "IncompleteRead"
+  },
+  {
+   "site": "office.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "fastly.net",
+   "kind": "variables",
+   "colorVars": 26,
+   "viaVar": 0.94,
+   "families": [],
+   "sheets": 6,
+   "bytes": 158918
+  },
+  {
+   "site": "apple-dns.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "whatsapp.net",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "x.com",
+   "kind": "variables",
+   "colorVars": 228,
+   "viaVar": 0.93,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 1,
+   "bytes": 452185
+  },
+  {
+   "site": "bing.com",
+   "kind": "fixed",
+   "colorVars": 385,
+   "viaVar": 0.13,
+   "families": [],
+   "sheets": 0,
+   "bytes": 87841
+  },
+  {
+   "site": "pv-cdn.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "doubleclick.net",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 2,
+   "bytes": 61740
+  },
+  {
+   "site": "googleusercontent.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "youtu.be",
+   "kind": "variables",
+   "colorVars": 570,
+   "viaVar": 0.88,
+   "families": [
+    "hashed"
+   ],
+   "sheets": 5,
+   "bytes": 3249551
+  },
+  {
+   "site": "h264.io",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "windows.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "googlesyndication.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "pinterest.com",
+   "kind": "variables",
+   "colorVars": 381,
+   "viaVar": 0.99,
+   "families": [],
+   "sheets": 3,
+   "bytes": 649692
+  },
+  {
+   "site": "cloudflare.net",
+   "kind": "blocked"
+  },
+  {
+   "site": "zoom.us",
+   "kind": "fixed",
+   "colorVars": 41,
+   "viaVar": 0.13,
+   "families": [],
+   "sheets": 2,
+   "bytes": 1157103
+  },
+  {
+   "site": "goo.gl",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "icloud.com",
+   "kind": "variables",
+   "colorVars": 51,
+   "viaVar": 0.8,
+   "families": [],
+   "sheets": 1,
+   "bytes": 767670
+  },
+  {
+   "site": "wa.me",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "adobe.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "whatsapp.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "wordpress.org",
+   "kind": "variables",
+   "colorVars": 48,
+   "viaVar": 0.66,
+   "families": [],
+   "sheets": 6,
+   "bytes": 294389
+  },
+  {
+   "site": "tiktok.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 0,
+   "bytes": 2509
+  },
+  {
+   "site": "microsoftonline.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "gvt1.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "gandi.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "googledomains.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 2,
+   "bytes": 243252
+  },
+  {
+   "site": "windowsupdate.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "skype.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 0,
+   "bytes": 36591
+  },
+  {
+   "site": "yahoo.com",
+   "kind": "mixed",
+   "colorVars": 79,
+   "viaVar": 0.48,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 577199
+  },
+  {
+   "site": "myfritz.net",
+   "kind": "fixed",
+   "colorVars": 18,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 3,
+   "bytes": 279590
+  },
+  {
+   "site": "digicert.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 6,
+   "bytes": 16288
+  },
+  {
+   "site": "a2z.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "tiktokcdn.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "edgekey.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "lsrelayaccess.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "spotify.com",
+   "kind": "blocked"
+  },
+  {
+   "site": "opera.com",
+   "kind": "mixed",
+   "colorVars": 93,
+   "viaVar": 0.36,
+   "families": [],
+   "sheets": 6,
+   "bytes": 402283
+  },
+  {
+   "site": "amazonvideo.com",
+   "kind": "mixed",
+   "colorVars": 173,
+   "viaVar": 0.4,
+   "families": [],
+   "sheets": 5,
+   "bytes": 602832
+  },
+  {
+   "site": "b-cdn.net",
+   "kind": "fixed",
+   "colorVars": 81,
+   "viaVar": 0.08,
+   "families": [
+    "tailwind",
+    "bootstrap"
+   ],
+   "sheets": 2,
+   "bytes": 499692
+  },
+  {
+   "site": "roblox.com",
+   "kind": "variables",
+   "colorVars": 252,
+   "viaVar": 0.97,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 1898273
+  },
+  {
+   "site": "vimeo.com",
+   "kind": "variables",
+   "colorVars": 318,
+   "viaVar": 0.69,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 4,
+   "bytes": 519068
+  },
+  {
+   "site": "aws.dev",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "dotaplabs.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "baidu.com",
+   "kind": "fixed",
+   "colorVars": 10,
+   "viaVar": 0.04,
+   "families": [],
+   "sheets": 2,
+   "bytes": 345235
+  },
+  {
+   "site": "epicgames.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "qq.com",
+   "kind": "mixed",
+   "colorVars": 43,
+   "viaVar": 0.25,
+   "families": [],
+   "sheets": 1,
+   "bytes": 571131
+  },
+  {
+   "site": "ntp.org",
+   "kind": "fixed",
+   "colorVars": 39,
+   "viaVar": 0.01,
+   "families": [
+    "bootstrap"
+   ],
+   "sheets": 2,
+   "bytes": 98173
+  },
+  {
+   "site": "3gppnetwork.org",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "tiktokv.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "cdninstagram.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "nginx.org",
+   "kind": "fixed",
+   "colorVars": 4,
+   "viaVar": 0.1,
+   "families": [],
+   "sheets": 1,
+   "bytes": 8157
+  },
+  {
+   "site": "intuit.com",
+   "kind": "mixed",
+   "colorVars": 248,
+   "viaVar": 0.28,
+   "families": [
+    "tailwind",
+    "radix"
+   ],
+   "sheets": 6,
+   "bytes": 2466065
+  },
+  {
+   "site": "mozilla.org",
+   "kind": "mixed",
+   "colorVars": 38,
+   "viaVar": 0.34,
+   "families": [],
+   "sheets": 6,
+   "bytes": 175420
+  },
+  {
+   "site": "workers.dev",
+   "kind": "variables",
+   "colorVars": 234,
+   "viaVar": 0.66,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 714076
+  },
+  {
+   "site": "cdn77.org",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "f5.com",
+   "kind": "variables",
+   "colorVars": 80,
+   "viaVar": 0.77,
+   "families": [
+    "tailwind",
+    "shadcn"
+   ],
+   "sheets": 4,
+   "bytes": 191817
+  },
+  {
+   "site": "blogspot.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 2,
+   "bytes": 87615
+  },
+  {
+   "site": "t.me",
+   "kind": "mixed",
+   "colorVars": 23,
+   "viaVar": 0.22,
+   "families": [],
+   "sheets": 3,
+   "bytes": 198844
+  },
+  {
+   "site": "edgesuite.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "wordpress.com",
+   "kind": "mixed",
+   "colorVars": 213,
+   "viaVar": 0.28,
+   "families": [],
+   "sheets": 2,
+   "bytes": 773876
+  },
+  {
+   "site": "nginx.com",
+   "kind": "variables",
+   "colorVars": 80,
+   "viaVar": 0.77,
+   "families": [
+    "tailwind",
+    "shadcn"
+   ],
+   "sheets": 4,
+   "bytes": 191817
+  },
+  {
+   "site": "yandex.ru",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "supertms.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "sentry.io",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "msn.com",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "astrumu.io",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "chatgpt.com",
+   "kind": "variables",
+   "colorVars": 331,
+   "viaVar": 0.87,
+   "families": [
+    "tailwind",
+    "radix"
+   ],
+   "sheets": 3,
+   "bytes": 2141551
+  },
+  {
+   "site": "europa.eu",
+   "kind": "variables",
+   "colorVars": 61,
+   "viaVar": 0.88,
+   "families": [],
+   "sheets": 6,
+   "bytes": 920246
+  },
+  {
+   "site": "2mdn.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "virginm.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "ui.com",
+   "kind": "mixed",
+   "colorVars": 802,
+   "viaVar": 0.44,
+   "families": [],
+   "sheets": 2,
+   "bytes": 323788
+  },
+  {
+   "site": "root-servers.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "w2rt6byl5nf1opmc-a.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "azurefd.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "reddit.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 0,
+   "bytes": 1180
+  },
+  {
+   "site": "gvt2.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "bit.ly",
+   "kind": "variables",
+   "colorVars": 124,
+   "viaVar": 0.66,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 731766
+  },
+  {
+   "site": "aliyuncs.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "amazon.dev",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "fastly-edge.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "t-online.de",
+   "kind": "variables",
+   "colorVars": 108,
+   "viaVar": 0.91,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 4,
+   "bytes": 234132
+  },
+  {
+   "site": "webex.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "akam.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "openai.com",
+   "kind": "variables",
+   "colorVars": 607,
+   "viaVar": 0.69,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 916603
+  },
+  {
+   "site": "samsung.com",
+   "kind": "fixed",
+   "colorVars": 4,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 6,
+   "bytes": 618297
+  },
+  {
+   "site": "yandex.net",
+   "kind": "variables",
+   "colorVars": 238,
+   "viaVar": 0.76,
+   "families": [],
+   "sheets": 0,
+   "bytes": 238316
+  },
+  {
+   "site": "github.io",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 1,
+   "bytes": 12227
+  },
+  {
+   "site": "nih.gov",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "spo-msedge.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "adobe.io",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 1,
+   "bytes": 4951
+  },
+  {
+   "site": "dropbox.com",
+   "kind": "fixed",
+   "colorVars": 136,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 6,
+   "bytes": 60717
+  },
+  {
+   "site": "android.com",
+   "kind": "mixed",
+   "colorVars": 339,
+   "viaVar": 0.23,
+   "families": [
+    "material"
+   ],
+   "sheets": 3,
+   "bytes": 1155261
+  },
+  {
+   "site": "registrar-servers.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 1,
+   "bytes": 10158
+  },
+  {
+   "site": "lencr.org",
+   "kind": "variables",
+   "colorVars": 31,
+   "viaVar": 0.62,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 2,
+   "bytes": 166542
+  },
+  {
+   "site": "office365.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "nflxso.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "ytimg.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "outlook.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "dns-parking.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "apache.org",
+   "kind": "fixed",
+   "colorVars": 12,
+   "viaVar": 0.09,
+   "families": [],
+   "sheets": 6,
+   "bytes": 162793
+  },
+  {
+   "site": "duckdns.org",
+   "kind": "blocked"
+  },
+  {
+   "site": "windows.com",
+   "kind": "mixed",
+   "colorVars": 101,
+   "viaVar": 0.45,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 2,
+   "bytes": 894828
+  },
+  {
+   "site": "static.microsoft",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "cloudflare-dns.com",
+   "kind": "mixed",
+   "colorVars": 38,
+   "viaVar": 0.41,
+   "families": [],
+   "sheets": 2,
+   "bytes": 70404
+  },
+  {
+   "site": "nic.ru",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "archive.org",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.33,
+   "families": [],
+   "sheets": 1,
+   "bytes": 1608
+  },
+  {
+   "site": "tm-azurefd.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "shopify.com",
+   "kind": "variables",
+   "colorVars": 230,
+   "viaVar": 0.6,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 0,
+   "bytes": 291685
+  },
+  {
+   "site": "akamaized.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "azurewebsites.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "forms.gle",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "trbcdn.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "okcdn.ru",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "mybluehost.me",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "cnn.com",
+   "kind": "fixed",
+   "colorVars": 197,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 0,
+   "bytes": 196619
+  },
+  {
+   "site": "crashlytics.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "jomodns.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "tumblr.com",
+   "kind": "variables",
+   "colorVars": 432,
+   "viaVar": 0.9,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 2,
+   "bytes": 744587
+  },
+  {
+   "site": "nytimes.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "tbcache.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "ubuntu.com",
+   "kind": "variables",
+   "colorVars": 53,
+   "viaVar": 0.53,
+   "families": [],
+   "sheets": 3,
+   "bytes": 1312895
+  },
+  {
+   "site": "vk.com",
+   "kind": "variables",
+   "colorVars": 809,
+   "viaVar": 0.95,
+   "families": [],
+   "sheets": 6,
+   "bytes": 2314310
+  },
+  {
+   "site": "discord.gg",
+   "kind": "mixed",
+   "colorVars": 1993,
+   "viaVar": 0.21,
+   "families": [],
+   "sheets": 2,
+   "bytes": 3456640
+  },
+  {
+   "site": "meraki.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "telegram.org",
+   "kind": "mixed",
+   "colorVars": 23,
+   "viaVar": 0.22,
+   "families": [],
+   "sheets": 3,
+   "bytes": 198844
+  },
+  {
+   "site": "creativecommons.org",
+   "kind": "variables",
+   "colorVars": 20,
+   "viaVar": 0.69,
+   "families": [],
+   "sheets": 2,
+   "bytes": 34541
+  },
+  {
+   "site": "forter.com",
+   "kind": "fixed",
+   "colorVars": 12,
+   "viaVar": 0.19,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 214208
+  },
+  {
+   "site": "ipify.org",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 5,
+   "bytes": 134725
+  },
+  {
+   "site": "gravatar.com",
+   "kind": "fixed",
+   "colorVars": 11,
+   "viaVar": 0.17,
+   "families": [],
+   "sheets": 1,
+   "bytes": 210301
+  },
+  {
+   "site": "pages.dev",
+   "kind": "variables",
+   "colorVars": 234,
+   "viaVar": 0.66,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 710730
+  },
+  {
+   "site": "archive.ph",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "samsungcloud.com",
+   "kind": "variables",
+   "colorVars": 110,
+   "viaVar": 0.93,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 2,
+   "bytes": 181102
+  },
+  {
+   "site": "w3.org",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "paypal.com",
+   "kind": "blocked"
+  },
+  {
+   "site": "reg.ru",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "amazon-adsystem.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "firefox-portal-detection.com",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "discord.com",
+   "kind": "mixed",
+   "colorVars": 1993,
+   "viaVar": 0.21,
+   "families": [],
+   "sheets": 2,
+   "bytes": 3456640
+  },
+  {
+   "site": "dnsowl.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "flickr.com",
+   "kind": "mixed",
+   "colorVars": 16,
+   "viaVar": 0.37,
+   "families": [],
+   "sheets": 1,
+   "bytes": 311117
+  },
+  {
+   "site": "snapchat.com",
+   "kind": "variables",
+   "colorVars": 90,
+   "viaVar": 0.84,
+   "families": [],
+   "sheets": 3,
+   "bytes": 159160
+  },
+  {
+   "site": "hcaptcha.com",
+   "kind": "blocked"
+  },
+  {
+   "site": "macromedia.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "ksyuncdn.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "pki.goog",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.09,
+   "families": [],
+   "sheets": 2,
+   "bytes": 487947
+  },
+  {
+   "site": "mts.ru",
+   "kind": "variables",
+   "colorVars": 346,
+   "viaVar": 0.9,
+   "families": [],
+   "sheets": 2,
+   "bytes": 408153
+  },
+  {
+   "site": "doi.org",
+   "kind": "fixed",
+   "colorVars": 28,
+   "viaVar": 0.01,
+   "families": [
+    "bootstrap"
+   ],
+   "sheets": 5,
+   "bytes": 266678
+  },
+  {
+   "site": "example.com",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "google-analytics.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "telekom.net",
+   "kind": "variables",
+   "colorVars": 25,
+   "viaVar": 0.95,
+   "families": [],
+   "sheets": 2,
+   "bytes": 441668
+  },
+  {
+   "site": "quickconnect.to",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 1,
+   "bytes": 13835
+  },
+  {
+   "site": "skyhigh.cloud",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "ax-msedge.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "manulife-sinochem.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "youtube-nocookie.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "archive.is",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "theguardian.com",
+   "kind": "blocked"
+  },
+  {
+   "site": "omtrdc.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "soundcloud.com",
+   "kind": "mixed",
+   "colorVars": 132,
+   "viaVar": 0.45,
+   "families": [],
+   "sheets": 2,
+   "bytes": 426917
+  },
+  {
+   "site": "nflximg.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "playstation.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "awswaf.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "kaspersky.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 3,
+   "bytes": 3629030
+  },
+  {
+   "site": "ebay.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "medium.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "scorecardresearch.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "wikimedia.org",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "unity3d.com",
+   "kind": "variables",
+   "colorVars": 101,
+   "viaVar": 0.83,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 2,
+   "bytes": 335255
+  },
+  {
+   "site": "msedge.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "app-measurement.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "roku.com",
+   "kind": "fixed",
+   "colorVars": 11,
+   "viaVar": 0.13,
+   "families": [],
+   "sheets": 1,
+   "bytes": 168110
+  },
+  {
+   "site": "ttdns2.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "vk.ru",
+   "kind": "variables",
+   "colorVars": 809,
+   "viaVar": 0.95,
+   "families": [],
+   "sheets": 6,
+   "bytes": 2314310
+  },
+  {
+   "site": "iiko.it",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "azureedge.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "bbc.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 0,
+   "bytes": 86380
+  },
+  {
+   "site": "crcdn.pro",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "publicnode.com",
+   "kind": "variables",
+   "colorVars": 75,
+   "viaVar": 0.88,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 2,
+   "bytes": 161639
+  },
+  {
+   "site": "comcast.net",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "godaddy.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "avcdn.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "app-analytics-services.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "sciencedirect.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "netcraze.io",
+   "kind": "fixed",
+   "colorVars": 13,
+   "viaVar": 1.0,
+   "families": [],
+   "sheets": 2,
+   "bytes": 16237
+  },
+  {
+   "site": "googletagservices.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "withgoogle.com",
+   "kind": "mixed",
+   "colorVars": 72,
+   "viaVar": 0.47,
+   "families": [
+    "material"
+   ],
+   "sheets": 2,
+   "bytes": 106927
+  },
+  {
+   "site": "oracle.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "criteo.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "forbes.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "nist.gov",
+   "kind": "fixed",
+   "colorVars": 35,
+   "viaVar": 0.04,
+   "families": [],
+   "sheets": 4,
+   "bytes": 731260
+  },
+  {
+   "site": "stripe.com",
+   "kind": "variables",
+   "colorVars": 161,
+   "viaVar": 0.8,
+   "families": [],
+   "sheets": 5,
+   "bytes": 594088
+  },
+  {
+   "site": "weather.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "mit.edu",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.7,
+   "families": [],
+   "sheets": 2,
+   "bytes": 514815
+  },
+  {
+   "site": "wsdvs.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "namecheap.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "hichina.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "cisco.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "twitch.tv",
+   "kind": "fixed",
+   "colorVars": 1,
+   "viaVar": 0.21,
+   "families": [],
+   "sheets": 1,
+   "bytes": 103985
+  },
+  {
+   "site": "xiaomi.com",
+   "kind": "variables",
+   "colorVars": 177,
+   "viaVar": 0.61,
+   "families": [],
+   "sheets": 5,
+   "bytes": 608048
+  },
+  {
+   "site": "spov-msedge.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "adtrafficquality.google",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "cdngslb.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "amplitude.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "mtgglobals.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "shopifysvc.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "xcal.tv",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "bbc.co.uk",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 0,
+   "bytes": 170831
+  },
+  {
+   "site": "akamaihd.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "researchgate.net",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "applovin.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "googleblog.com",
+   "kind": "variables",
+   "colorVars": 159,
+   "viaVar": 0.64,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 3,
+   "bytes": 396322
+  },
+  {
+   "site": "demdex.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "sourceforge.net",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "shifen.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "ttvnw.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "bytefcdn-oversea.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "canva.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "t.co",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 0,
+   "bytes": 1648
+  },
+  {
+   "site": "aliyuncsslbintl.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "msftconnecttest.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "dnsmadeeasy.com",
+   "kind": "fixed",
+   "colorVars": 11,
+   "viaVar": 0.11,
+   "families": [],
+   "sheets": 5,
+   "bytes": 940870
+  },
+  {
+   "site": "rbxcdn.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "yandexcloud.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "brave.com",
+   "kind": "mixed",
+   "colorVars": 352,
+   "viaVar": 0.42,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 3,
+   "bytes": 449613
+  },
+  {
+   "site": "sfx.ms",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "who.int",
+   "kind": "fixed",
+   "colorVars": 220,
+   "viaVar": 0.14,
+   "families": [],
+   "sheets": 6,
+   "bytes": 2513620
+  },
+  {
+   "site": "onelink.me",
+   "kind": "fixed",
+   "colorVars": 96,
+   "viaVar": 0.16,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 1274418
+  },
+  {
+   "site": "cpanel.net",
+   "kind": "variables",
+   "colorVars": 77,
+   "viaVar": 0.52,
+   "families": [],
+   "sheets": 6,
+   "bytes": 280860
+  },
+  {
+   "site": "alibabadns.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "r2zb9by05ne1mdf3-a.com",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "pushy.io",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 6,
+   "bytes": 264128
+  },
+  {
+   "site": "imdb.com",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "hubspot.com",
+   "kind": "variables",
+   "colorVars": 434,
+   "viaVar": 0.88,
+   "families": [],
+   "sheets": 6,
+   "bytes": 207156
+  },
+  {
+   "site": "telecid.ru",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "linktr.ee",
+   "kind": "mixed",
+   "colorVars": 120,
+   "viaVar": 0.26,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 3,
+   "bytes": 325208
+  },
+  {
+   "site": "cdn-apple.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "alidns.com",
+   "kind": "fixed",
+   "colorVars": 6,
+   "viaVar": 0.24,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 1,
+   "bytes": 46266
+  },
+  {
+   "site": "wixsite.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "ailawandorder.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "mobile.de",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "datadoghq.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 2,
+   "bytes": 70804
+  },
+  {
+   "site": "zendesk.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 0,
+   "bytes": 320659
+  },
+  {
+   "site": "anthropic.com",
+   "kind": "variables",
+   "colorVars": 120,
+   "viaVar": 0.77,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 421815
+  },
+  {
+   "site": "salesforce.com",
+   "kind": "variables",
+   "colorVars": 346,
+   "viaVar": 0.71,
+   "families": [],
+   "sheets": 6,
+   "bytes": 898158
+  },
+  {
+   "site": "online-metrix.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "slack.com",
+   "kind": "fixed",
+   "colorVars": 8,
+   "viaVar": 0.05,
+   "families": [],
+   "sheets": 6,
+   "bytes": 1074993
+  },
+  {
+   "site": "ibm.com",
+   "kind": "mixed",
+   "colorVars": 214,
+   "viaVar": 0.46,
+   "families": [],
+   "sheets": 6,
+   "bytes": 2924503
+  },
+  {
+   "site": "nflxvideo.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "googleadservices.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "nature.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 2,
+   "bytes": 100750
+  },
+  {
+   "site": "chatgpt.site",
+   "kind": "variables",
+   "colorVars": 385,
+   "viaVar": 0.68,
+   "families": [
+    "tailwind",
+    "radix"
+   ],
+   "sheets": 4,
+   "bytes": 2136425
+  },
+  {
+   "site": "reuters.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "www.gov.uk",
+   "kind": "mixed",
+   "colorVars": 46,
+   "viaVar": 0.38,
+   "families": [],
+   "sheets": 2,
+   "bytes": 409071
+  },
+  {
+   "site": "ozon.ru",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "hp.com",
+   "kind": "mixed",
+   "colorVars": 32,
+   "viaVar": 0.27,
+   "families": [],
+   "sheets": 6,
+   "bytes": 472025
+  },
+  {
+   "site": "myshopify.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "yccdn.ru",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "ip-api.com",
+   "kind": "fixed",
+   "colorVars": 21,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 1,
+   "bytes": 22192
+  },
+  {
+   "site": "wac-msedge.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "steampowered.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 6,
+   "bytes": 70739
+  },
+  {
+   "site": "avast.com",
+   "kind": "mixed",
+   "colorVars": 23,
+   "viaVar": 0.45,
+   "families": [],
+   "sheets": 6,
+   "bytes": 550025
+  },
+  {
+   "site": "tiktokcdn-us.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "vercel-dns-016.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "telegram.me",
+   "kind": "mixed",
+   "colorVars": 23,
+   "viaVar": 0.22,
+   "families": [],
+   "sheets": 3,
+   "bytes": 198844
+  },
+  {
+   "site": "ggpht.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "launchdarkly.com",
+   "kind": "variables",
+   "colorVars": 150,
+   "viaVar": 0.84,
+   "families": [
+    "radix"
+   ],
+   "sheets": 6,
+   "bytes": 314770
+  },
+  {
+   "site": "booking.com",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "jsdelivr.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "springer.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.01,
+   "families": [],
+   "sheets": 3,
+   "bytes": 154329
+  },
+  {
+   "site": "media-amazon.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "wsj.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "grammarly.com",
+   "kind": "mixed",
+   "colorVars": 629,
+   "viaVar": 0.39,
+   "families": [],
+   "sheets": 6,
+   "bytes": 694464
+  },
+  {
+   "site": "tinyurl.com",
+   "kind": "fixed",
+   "colorVars": 40,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 3,
+   "bytes": 669825
+  },
+  {
+   "site": "casalemedia.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "miui.com",
+   "kind": "fixed",
+   "colorVars": 7,
+   "viaVar": 0.35,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 2,
+   "bytes": 97929
+  },
+  {
+   "site": "wiley.com",
+   "kind": "variables",
+   "colorVars": 102,
+   "viaVar": 0.77,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 2,
+   "bytes": 2421212
+  },
+  {
+   "site": "launchpad.net",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 2,
+   "bytes": 567142
+  },
+  {
+   "site": "vungle.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "heytapmobile.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "gamepass.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "cloudflareinsights.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "php.net",
+   "kind": "fixed",
+   "colorVars": 14,
+   "viaVar": 0.35,
+   "families": [],
+   "sheets": 6,
+   "bytes": 62374
+  },
+  {
+   "site": "douyincdn.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "msftncsi.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "debian.org",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 4,
+   "bytes": 20077
+  },
+  {
+   "site": "appsflyer.com",
+   "kind": "fixed",
+   "colorVars": 96,
+   "viaVar": 0.16,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 1273176
+  },
+  {
+   "site": "imcmdb.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "byteoversea.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "myhuaweicloud.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "vkuserphoto.ru",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "name-services.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "alicdn.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "trustpilot.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "weibo.com",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "amazon.co.uk",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "espn.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 3,
+   "bytes": 2242013
+  },
+  {
+   "site": "rubiconproject.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "harvard.edu",
+   "kind": "variables",
+   "colorVars": 63,
+   "viaVar": 0.91,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 4,
+   "bytes": 968548
+  },
+  {
+   "site": "dynatrace.com",
+   "kind": "variables",
+   "colorVars": 99,
+   "viaVar": 0.79,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 3,
+   "bytes": 667986
+  },
+  {
+   "site": "autodesk.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "on.aws",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "paloaltonetworks.com",
+   "kind": "fixed",
+   "colorVars": 25,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 1,
+   "bytes": 325561
+  },
+  {
+   "site": "okta.com",
+   "kind": "fixed",
+   "colorVars": 108,
+   "viaVar": 0.07,
+   "families": [],
+   "sheets": 4,
+   "bytes": 1706261
+  },
+  {
+   "site": "clarity.ms",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "volcfcdndvs.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "vedcdnlb.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "nvidia.com",
+   "kind": "variables",
+   "colorVars": 134,
+   "viaVar": 0.73,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 5,
+   "bytes": 2102292
+  },
+  {
+   "site": "etsy.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "cdc.gov",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "smartadserver.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "grammarly.io",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "xboxlive.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "tradingview.com",
+   "kind": "fixed",
+   "colorVars": 6,
+   "viaVar": 0.94,
+   "families": [],
+   "sheets": 6,
+   "bytes": 106272
+  },
+  {
+   "site": "plex.direct",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "steamserver.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "gnu.org",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 3,
+   "bytes": 27704
+  },
+  {
+   "site": "naver.com",
+   "kind": "variables",
+   "colorVars": 767,
+   "viaVar": 0.6,
+   "families": [],
+   "sheets": 2,
+   "bytes": 751629
+  },
+  {
+   "site": "branch.io",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "ea.com",
+   "kind": "variables",
+   "colorVars": 146,
+   "viaVar": 0.94,
+   "families": [],
+   "sheets": 6,
+   "bytes": 311060
+  },
+  {
+   "site": "bilibili.com",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "ok.ru",
+   "kind": "mixed",
+   "colorVars": 189,
+   "viaVar": 0.43,
+   "families": [],
+   "sheets": 6,
+   "bytes": 1885871
+  },
+  {
+   "site": "elasticbeanstalk.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "tp-link.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 2,
+   "bytes": 70866
+  },
+  {
+   "site": "dell.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 2,
+   "bytes": 79728
+  },
+  {
+   "site": "netease.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "dotomi.com",
+   "kind": "mixed",
+   "colorVars": 53,
+   "viaVar": 0.48,
+   "families": [
+    "stylex"
+   ],
+   "sheets": 6,
+   "bytes": 245715
+  },
+  {
+   "site": "afternic.com",
+   "kind": "variables",
+   "colorVars": 337,
+   "viaVar": 0.54,
+   "families": [],
+   "sheets": 4,
+   "bytes": 1338612
+  },
+  {
+   "site": "dashnxdomain.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "un.org",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 6,
+   "bytes": 319220
+  },
+  {
+   "site": "checkpoint.com",
+   "kind": "fixed",
+   "colorVars": 58,
+   "viaVar": 0.09,
+   "families": [],
+   "sheets": 6,
+   "bytes": 221798
+  },
+  {
+   "site": "bsky.app",
+   "kind": "fixed",
+   "colorVars": 5,
+   "viaVar": 0.58,
+   "families": [],
+   "sheets": 2,
+   "bytes": 13604
+  },
+  {
+   "site": "awsglobalaccelerator.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "cookiedatabase.org",
+   "kind": "fixed",
+   "colorVars": 23,
+   "viaVar": 0.18,
+   "families": [],
+   "sheets": 6,
+   "bytes": 107371
+  },
+  {
+   "site": "twimg.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "live-video.net",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 0,
+   "bytes": 1264
+  },
+  {
+   "site": "aliyun.com",
+   "kind": "fixed",
+   "colorVars": 4,
+   "viaVar": 0.07,
+   "families": [],
+   "sheets": 5,
+   "bytes": 446466
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "cdnbuild.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "nasa.gov",
+   "kind": "fixed",
+   "colorVars": 5,
+   "viaVar": 0.01,
+   "families": [],
+   "sheets": 3,
+   "bytes": 264049
+  },
+  {
+   "site": "google.cn",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 0,
+   "bytes": 788
+  },
+  {
+   "site": "allawnos.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "wps.com",
+   "kind": "fixed",
+   "colorVars": 4,
+   "viaVar": 0.01,
+   "families": [],
+   "sheets": 3,
+   "bytes": 148329
+  },
+  {
+   "site": "stanford.edu",
+   "kind": "variables",
+   "colorVars": 83,
+   "viaVar": 0.74,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 4,
+   "bytes": 370121
+  },
+  {
+   "site": "amazon.de",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "globo.com",
+   "kind": "fixed",
+   "colorVars": 118,
+   "viaVar": 0.14,
+   "families": [],
+   "sheets": 1,
+   "bytes": 636003
+  },
+  {
+   "site": "weebly.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 1,
+   "bytes": 58445
+  },
+  {
+   "site": "dns.google",
+   "kind": "fixed",
+   "colorVars": 4,
+   "viaVar": 0.53,
+   "families": [],
+   "sheets": 3,
+   "bytes": 38725
+  },
+  {
+   "site": "userapi.com",
+   "kind": "variables",
+   "colorVars": 809,
+   "viaVar": 0.95,
+   "families": [],
+   "sheets": 6,
+   "bytes": 2314310
+  },
+  {
+   "site": "worldnic.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "claude.ai",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "freilassing.ru",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "amazontrust.com",
+   "kind": "variables",
+   "colorVars": 187,
+   "viaVar": 0.55,
+   "families": [],
+   "sheets": 6,
+   "bytes": 658331
+  },
+  {
+   "site": "adobe.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "plesk.com",
+   "kind": "mixed",
+   "colorVars": 51,
+   "viaVar": 0.47,
+   "families": [],
+   "sheets": 6,
+   "bytes": 1125384
+  },
+  {
+   "site": "spotifycdn.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "arubanetworks.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "issuu.com",
+   "kind": "fixed",
+   "colorVars": 17,
+   "viaVar": 0.09,
+   "families": [],
+   "sheets": 4,
+   "bytes": 228473
+  },
+  {
+   "site": "impervadns.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "bloomberg.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "tiktokv.us",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "miit.gov.cn",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "yandex.com",
+   "kind": "variables",
+   "colorVars": 236,
+   "viaVar": 0.79,
+   "families": [],
+   "sheets": 0,
+   "bytes": 175065
+  },
+  {
+   "site": "max.com",
+   "kind": "fixed",
+   "colorVars": 364,
+   "viaVar": 0.17,
+   "families": [],
+   "sheets": 3,
+   "bytes": 455402
+  },
+  {
+   "site": "teamviewer.com",
+   "kind": "variables",
+   "colorVars": 321,
+   "viaVar": 0.69,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 0,
+   "bytes": 422377
+  },
+  {
+   "site": "ibyteimg.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "go.com",
+   "kind": "variables",
+   "colorVars": 166,
+   "viaVar": 0.76,
+   "families": [],
+   "sheets": 2,
+   "bytes": 574206
+  },
+  {
+   "site": "taboola.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "adnxs.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "tencent-cloud.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "washingtonpost.com",
+   "kind": "unreachable",
+   "why": "TimeoutError"
+  },
+  {
+   "site": "adobedc.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "scdn.co",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "taobao.com",
+   "kind": "fixed",
+   "colorVars": 29,
+   "viaVar": 0.2,
+   "families": [],
+   "sheets": 5,
+   "bytes": 394784
+  },
+  {
+   "site": "gitlab.com",
+   "kind": "fixed",
+   "colorVars": 2,
+   "viaVar": 0.01,
+   "families": [],
+   "sheets": 3,
+   "bytes": 268786
+  },
+  {
+   "site": "capcutapi.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "openstreetmap.org",
+   "kind": "variables",
+   "colorVars": 136,
+   "viaVar": 0.59,
+   "families": [
+    "bootstrap"
+   ],
+   "sheets": 4,
+   "bytes": 430230
+  },
+  {
+   "site": "bunnyinfra.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "calendly.com",
+   "kind": "variables",
+   "colorVars": 97,
+   "viaVar": 0.78,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 4,
+   "bytes": 303495
+  },
+  {
+   "site": "myqcloud.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "vercel-dns-017.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "unsplash.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "bluehost.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "aliexpress.com",
+   "kind": "fixed",
+   "colorVars": 43,
+   "viaVar": 0.11,
+   "families": [],
+   "sheets": 2,
+   "bytes": 389943
+  },
+  {
+   "site": "163.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 2,
+   "bytes": 88055
+  },
+  {
+   "site": "chinamobile.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "arxiv.org",
+   "kind": "variables",
+   "colorVars": 88,
+   "viaVar": 0.55,
+   "families": [],
+   "sheets": 5,
+   "bytes": 251633
+  },
+  {
+   "site": "cursor.sh",
+   "kind": "variables",
+   "colorVars": 157,
+   "viaVar": 0.71,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 2,
+   "bytes": 356343
+  },
+  {
+   "site": "spaceweb.pro",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "line.me",
+   "kind": "fixed",
+   "colorVars": 2,
+   "viaVar": 0.09,
+   "families": [],
+   "sheets": 2,
+   "bytes": 81820
+  },
+  {
+   "site": "namebrightdns.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "steamcommunity.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 6,
+   "bytes": 40614
+  },
+  {
+   "site": "substack.com",
+   "kind": "variables",
+   "colorVars": 198,
+   "viaVar": 0.9,
+   "families": [],
+   "sheets": 6,
+   "bytes": 292511
+  },
+  {
+   "site": "tiktokcdn-eu.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "samsungcloudsolution.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "alibaba.com",
+   "kind": "mixed",
+   "colorVars": 64,
+   "viaVar": 0.27,
+   "families": [],
+   "sheets": 1,
+   "bytes": 165347
+  },
+  {
+   "site": "expireddomains.com",
+   "kind": "variables",
+   "colorVars": 116,
+   "viaVar": 0.88,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 0,
+   "bytes": 826265
+  },
+  {
+   "site": "temu.com",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "beian.gov.cn",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "gcdn.co",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "kwai-pro.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "tiktokv.eu",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "heytapdl.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "opendns.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 6,
+   "bytes": 378324
+  },
+  {
+   "site": "name.com",
+   "kind": "variables",
+   "colorVars": 118,
+   "viaVar": 0.88,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 3,
+   "bytes": 684981
+  },
+  {
+   "site": "run.app",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "duolingo.com",
+   "kind": "blocked"
+  },
+  {
+   "site": "mcafee.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "nmrodam.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "nexthink.cloud",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "firetvcaptiveportal.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "indeed.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "tiktokpangle.us",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "mangosip.ru",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "shiabank.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "dailymotion.com",
+   "kind": "mixed",
+   "colorVars": 138,
+   "viaVar": 0.48,
+   "families": [],
+   "sheets": 1,
+   "bytes": 542283
+  },
+  {
+   "site": "ripn.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "drom.ru",
+   "kind": "variables",
+   "colorVars": 162,
+   "viaVar": 0.73,
+   "families": [],
+   "sheets": 5,
+   "bytes": 75143
+  },
+  {
+   "site": "statsigapi.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "intel.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "braze.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "eye4.cn",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 3,
+   "bytes": 232737
+  },
+  {
+   "site": "duckduckgo.com",
+   "kind": "variables",
+   "colorVars": 218,
+   "viaVar": 0.93,
+   "families": [],
+   "sheets": 0,
+   "bytes": 207221
+  },
+  {
+   "site": "sina.com.cn",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 1,
+   "bytes": 101731
+  },
+  {
+   "site": "yahoo.co.jp",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "hostgator.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "g.page",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.24,
+   "families": [],
+   "sheets": 6,
+   "bytes": 450758
+  },
+  {
+   "site": "featureassets.org",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "prodregistryv2.org",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "githubusercontent.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "trendmicro.com",
+   "kind": "fixed",
+   "colorVars": 6,
+   "viaVar": 0.02,
+   "families": [],
+   "sheets": 4,
+   "bytes": 866368
+  },
+  {
+   "site": "aol.com",
+   "kind": "fixed",
+   "colorVars": 11,
+   "viaVar": 0.31,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 313322
+  },
+  {
+   "site": "charter.net",
+   "kind": "variables",
+   "colorVars": 366,
+   "viaVar": 0.94,
+   "families": [],
+   "sheets": 2,
+   "bytes": 3084965
+  },
+  {
+   "site": "adsafeprotected.com",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "mi.com",
+   "kind": "variables",
+   "colorVars": 177,
+   "viaVar": 0.61,
+   "families": [],
+   "sheets": 5,
+   "bytes": 608048
+  },
+  {
+   "site": "cnbc.com",
+   "kind": "blocked"
+  },
+  {
+   "site": "speedtest.net",
+   "kind": "variables",
+   "colorVars": 113,
+   "viaVar": 0.68,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 1,
+   "bytes": 144772
+  },
+  {
+   "site": "pixabay.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "facebook.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "selectel.ru",
+   "kind": "variables",
+   "colorVars": 129,
+   "viaVar": 0.94,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 315880
+  },
+  {
+   "site": "usercontent.goog",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "huawei.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "ietf.org",
+   "kind": "variables",
+   "colorVars": 138,
+   "viaVar": 0.8,
+   "families": [
+    "bootstrap"
+   ],
+   "sheets": 2,
+   "bytes": 351049
+  },
+  {
+   "site": "dual-s-msedge.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "walmart.com",
+   "kind": "variables",
+   "colorVars": 467,
+   "viaVar": 0.59,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 1,
+   "bytes": 670838
+  },
+  {
+   "site": "kwai.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "markmonitor.com",
+   "kind": "variables",
+   "colorVars": 38,
+   "viaVar": 0.73,
+   "families": [],
+   "sheets": 6,
+   "bytes": 201902
+  },
+  {
+   "site": "tplinkcloud.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 6,
+   "bytes": 75031
+  },
+  {
+   "site": "bx-msedge.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "goodreads.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 3,
+   "bytes": 623439
+  },
+  {
+   "site": "share.google",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 2,
+   "bytes": 68078
+  },
+  {
+   "site": "visualstudio.com",
+   "kind": "mixed",
+   "colorVars": 37,
+   "viaVar": 0.27,
+   "families": [],
+   "sheets": 4,
+   "bytes": 522740
+  },
+  {
+   "site": "footprintdns.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "oraclecloud.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "atlassian.net",
+   "kind": "variables",
+   "colorVars": 474,
+   "viaVar": 0.59,
+   "families": [],
+   "sheets": 4,
+   "bytes": 825060
+  },
+  {
+   "site": "scribd.com",
+   "kind": "variables",
+   "colorVars": 376,
+   "viaVar": 0.93,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 4,
+   "bytes": 131756
+  },
+  {
+   "site": "wbx2.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "amazon.co.jp",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "force.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "shein.com",
+   "kind": "fixed",
+   "colorVars": 79,
+   "viaVar": 0.18,
+   "families": [],
+   "sheets": 0,
+   "bytes": 742596
+  },
+  {
+   "site": "azure-dns.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "businessinsider.com",
+   "kind": "fixed",
+   "colorVars": 37,
+   "viaVar": 0.14,
+   "families": [
+    "bootstrap"
+   ],
+   "sheets": 2,
+   "bytes": 391679
+  },
+  {
+   "site": "dyndns.org",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 1,
+   "bytes": 89891
+  },
+  {
+   "site": "gandi-ns.fr",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "usgovcloudapi.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "foxnews.com",
+   "kind": "mixed",
+   "colorVars": 68,
+   "viaVar": 0.21,
+   "families": [],
+   "sheets": 2,
+   "bytes": 361506
+  },
+  {
+   "site": "amagi.tv",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "quora.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "npr.org",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "eventbrite.com",
+   "kind": "mixed",
+   "colorVars": 424,
+   "viaVar": 0.28,
+   "families": [],
+   "sheets": 6,
+   "bytes": 609708
+  },
+  {
+   "site": "visa.cn",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "shop.app",
+   "kind": "variables",
+   "colorVars": 25,
+   "viaVar": 0.81,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 414104
+  },
+  {
+   "site": "indiatimes.com",
+   "kind": "mixed",
+   "colorVars": 35,
+   "viaVar": 0.22,
+   "families": [],
+   "sheets": 3,
+   "bytes": 647901
+  },
+  {
+   "site": "dropcatch.com",
+   "kind": "variables",
+   "colorVars": 346,
+   "viaVar": 0.73,
+   "families": [],
+   "sheets": 2,
+   "bytes": 804230
+  },
+  {
+   "site": "klaviyo.com",
+   "kind": "variables",
+   "colorVars": 622,
+   "viaVar": 0.86,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 2,
+   "bytes": 1368503
+  },
+  {
+   "site": "conviva.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "wp.com",
+   "kind": "mixed",
+   "colorVars": 213,
+   "viaVar": 0.28,
+   "families": [],
+   "sheets": 2,
+   "bytes": 773876
+  },
+  {
+   "site": "ddnss.de",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "docker.com",
+   "kind": "fixed",
+   "colorVars": 2,
+   "viaVar": 0.9,
+   "families": [],
+   "sheets": 3,
+   "bytes": 136637
+  },
+  {
+   "site": "pangle.io",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "openx.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "google.com.hk",
+   "kind": "mixed",
+   "colorVars": 72,
+   "viaVar": 0.47,
+   "families": [
+    "material"
+   ],
+   "sheets": 2,
+   "bytes": 106511
+  },
+  {
+   "site": "statista.com",
+   "kind": "fixed",
+   "colorVars": 10,
+   "viaVar": 0.01,
+   "families": [],
+   "sheets": 4,
+   "bytes": 839542
+  },
+  {
+   "site": "addtoany.com",
+   "kind": "fixed",
+   "colorVars": 14,
+   "viaVar": 0.02,
+   "families": [],
+   "sheets": 2,
+   "bytes": 28494
+  },
+  {
+   "site": "pixiepuff.ru",
+   "kind": "unreachable",
+   "why": "ConnectionResetError"
+  },
+  {
+   "site": "list-manage.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "google.de",
+   "kind": "mixed",
+   "colorVars": 72,
+   "viaVar": 0.47,
+   "families": [
+    "material"
+   ],
+   "sheets": 2,
+   "bytes": 106885
+  },
+  {
+   "site": "blogger.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 2,
+   "bytes": 87615
+  },
+  {
+   "site": "icloud-content.com",
+   "kind": "mixed",
+   "colorVars": 206,
+   "viaVar": 0.32,
+   "families": [],
+   "sheets": 4,
+   "bytes": 1007231
+  },
+  {
+   "site": "trueconf.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "netangels.ru",
+   "kind": "fixed",
+   "colorVars": 21,
+   "viaVar": 0.01,
+   "families": [],
+   "sheets": 1,
+   "bytes": 1251127
+  },
+  {
+   "site": "immedia-semi.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "capcut.com",
+   "kind": "variables",
+   "colorVars": 17,
+   "viaVar": 0.68,
+   "families": [],
+   "sheets": 0,
+   "bytes": 111726
+  },
+  {
+   "site": "xiaomi.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "inmobi.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.01,
+   "families": [],
+   "sheets": 3,
+   "bytes": 137910
+  },
+  {
+   "site": "mzstatic.com",
+   "kind": "variables",
+   "colorVars": 137,
+   "viaVar": 0.65,
+   "families": [],
+   "sheets": 5,
+   "bytes": 474743
+  },
+  {
+   "site": "cornell.edu",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 5,
+   "bytes": 460976
+  },
+  {
+   "site": "kaspersky-labs.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "nease.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "crpt.ru",
+   "kind": "fixed",
+   "colorVars": 4,
+   "viaVar": 0.03,
+   "families": [],
+   "sheets": 2,
+   "bytes": 67339
+  },
+  {
+   "site": "firefox.com",
+   "kind": "variables",
+   "colorVars": 64,
+   "viaVar": 0.73,
+   "families": [],
+   "sheets": 4,
+   "bytes": 366429
+  },
+  {
+   "site": "mysql.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "sophos.com",
+   "kind": "unreachable",
+   "why": "TimeoutError"
+  },
+  {
+   "site": "mozilla.com",
+   "kind": "variables",
+   "colorVars": 64,
+   "viaVar": 0.73,
+   "families": [],
+   "sheets": 4,
+   "bytes": 366429
+  },
+  {
+   "site": "amazon.co.za",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "nr-data.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "adobedtm.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "ezvizlife.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "threads.com",
+   "kind": "variables",
+   "colorVars": 2014,
+   "viaVar": 0.75,
+   "families": [
+    "stylex"
+   ],
+   "sheets": 1,
+   "bytes": 2770936
+  },
+  {
+   "site": "rocket-cdn.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "qlivecdn.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "3lift.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "fast.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 2,
+   "bytes": 14979
+  },
+  {
+   "site": "amzn.to",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "sc-gw.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "atlassian.com",
+   "kind": "variables",
+   "colorVars": 474,
+   "viaVar": 0.59,
+   "families": [],
+   "sheets": 4,
+   "bytes": 825060
+  },
+  {
+   "site": "eset.com",
+   "kind": "fixed",
+   "colorVars": 4,
+   "viaVar": 0.01,
+   "families": [],
+   "sheets": 1,
+   "bytes": 762742
+  },
+  {
+   "site": "ca.gov",
+   "kind": "variables",
+   "colorVars": 202,
+   "viaVar": 0.54,
+   "families": [
+    "bootstrap",
+    "radix"
+   ],
+   "sheets": 1,
+   "bytes": 146404
+  },
+  {
+   "site": "dnspod.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "sohu.com",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "bdydns.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "whecloud.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "oup.com",
+   "kind": "mixed",
+   "colorVars": 17,
+   "viaVar": 0.37,
+   "families": [],
+   "sheets": 6,
+   "bytes": 289211
+  },
+  {
+   "site": "mega.co.nz",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "tandfonline.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "vercel.app",
+   "kind": "variables",
+   "colorVars": 207,
+   "viaVar": 0.88,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 3,
+   "bytes": 1137737
+  },
+  {
+   "site": "timeweb.ru",
+   "kind": "fixed",
+   "colorVars": 3,
+   "viaVar": 0.46,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 144069
+  },
+  {
+   "site": "edgecdn.ru",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "exp-tas.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "goskope.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "pubmatic.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "maricopa.gov",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "svc.ms",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "playstation.com",
+   "kind": "mixed",
+   "colorVars": 116,
+   "viaVar": 0.49,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 5,
+   "bytes": 385738
+  },
+  {
+   "site": "stackoverflow.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "e2ro.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "wired.com",
+   "kind": "variables",
+   "colorVars": 136,
+   "viaVar": 0.76,
+   "families": [],
+   "sheets": 0,
+   "bytes": 441751
+  },
+  {
+   "site": "mediatek.com",
+   "kind": "fixed",
+   "colorVars": 10,
+   "viaVar": 0.04,
+   "families": [],
+   "sheets": 6,
+   "bytes": 443204
+  },
+  {
+   "site": "dailymail.com",
+   "kind": "variables",
+   "colorVars": 286,
+   "viaVar": 0.64,
+   "families": [],
+   "sheets": 6,
+   "bytes": 1527652
+  },
+  {
+   "site": "noaa.gov",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 4,
+   "bytes": 691578
+  },
+  {
+   "site": "discord.media",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "fandom.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "samsungqbe.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "jquery.com",
+   "kind": "mixed",
+   "colorVars": 23,
+   "viaVar": 0.29,
+   "families": [],
+   "sheets": 3,
+   "bytes": 87436
+  },
+  {
+   "site": "supercell.com",
+   "kind": "fixed",
+   "colorVars": 16,
+   "viaVar": 0.1,
+   "families": [],
+   "sheets": 2,
+   "bytes": 44385
+  },
+  {
+   "site": "media.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "byteglb.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "adsrvr.org",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "rakuten.co.jp",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "wcdnga.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "behance.net",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "aboutads.info",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 2,
+   "bytes": 6651
+  },
+  {
+   "site": "ipv4only.arpa",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "ft.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "deviantart.com",
+   "kind": "variables",
+   "colorVars": 99,
+   "viaVar": 0.86,
+   "families": [],
+   "sheets": 1,
+   "bytes": 452458
+  },
+  {
+   "site": "squarespacedns.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "360yield.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "uol.com.br",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.11,
+   "families": [],
+   "sheets": 1,
+   "bytes": 117766
+  },
+  {
+   "site": "shopee.com.br",
+   "kind": "fixed",
+   "colorVars": 3,
+   "viaVar": 0.04,
+   "families": [],
+   "sheets": 1,
+   "bytes": 87955
+  },
+  {
+   "site": "cloudns.net",
+   "kind": "fixed",
+   "colorVars": 1,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 6,
+   "bytes": 143578
+  },
+  {
+   "site": "mynetname.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "slideshare.net",
+   "kind": "variables",
+   "colorVars": 67,
+   "viaVar": 0.92,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 0,
+   "bytes": 198495
+  },
+  {
+   "site": "tripadvisor.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "samsungapps.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "ks-cdn.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "ieee.org",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "mdpi.com",
+   "kind": "variables",
+   "colorVars": 134,
+   "viaVar": 0.92,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 4,
+   "bytes": 249422
+  },
+  {
+   "site": "unesco.org",
+   "kind": "unreachable",
+   "why": "ConnectionResetError"
+  },
+  {
+   "site": "sl-reverse.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "time.com",
+   "kind": "fixed",
+   "colorVars": 5,
+   "viaVar": 0.43,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 2,
+   "bytes": 120599
+  },
+  {
+   "site": "herokudns.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "techcrunch.com",
+   "kind": "variables",
+   "colorVars": 60,
+   "viaVar": 0.87,
+   "families": [],
+   "sheets": 6,
+   "bytes": 145507
+  },
+  {
+   "site": "meta.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "wix.com",
+   "kind": "mixed",
+   "colorVars": 78,
+   "viaVar": 0.4,
+   "families": [],
+   "sheets": 2,
+   "bytes": 1616607
+  },
+  {
+   "site": "live.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "vkuser.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "licdn.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "dreamhost.com",
+   "kind": "mixed",
+   "colorVars": 41,
+   "viaVar": 0.41,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 2,
+   "bytes": 483329
+  },
+  {
+   "site": "iso.org",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "intercom.io",
+   "kind": "variables",
+   "colorVars": 110,
+   "viaVar": 0.67,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 0,
+   "bytes": 370068
+  },
+  {
+   "site": "comcast.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "hotjar.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "rlcdn.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "icanhazip.com",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "ring.com",
+   "kind": "mixed",
+   "colorVars": 81,
+   "viaVar": 0.34,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 517597
+  },
+  {
+   "site": "bamgrid.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "sagepub.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "target.com",
+   "kind": "variables",
+   "colorVars": 166,
+   "viaVar": 0.88,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 512735
+  },
+  {
+   "site": "onetrust.com",
+   "kind": "fixed",
+   "colorVars": 9,
+   "viaVar": 0.01,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 4,
+   "bytes": 1337724
+  },
+  {
+   "site": "gmail.com",
+   "kind": "mixed",
+   "colorVars": 40,
+   "viaVar": 0.27,
+   "families": [
+    "material"
+   ],
+   "sheets": 0,
+   "bytes": 910651
+  },
+  {
+   "site": "t-s1-msedge.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "bitrix24.ru",
+   "kind": "mixed",
+   "colorVars": 69,
+   "viaVar": 0.42,
+   "families": [],
+   "sheets": 6,
+   "bytes": 269906
+  },
+  {
+   "site": "resolver.arpa",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "amazon.fr",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "ddns.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "digitalocean.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 1.0,
+   "families": [],
+   "sheets": 6,
+   "bytes": 26487
+  },
+  {
+   "site": "box.com",
+   "kind": "fixed",
+   "colorVars": 3,
+   "viaVar": 0.02,
+   "families": [],
+   "sheets": 0,
+   "bytes": 251105
+  },
+  {
+   "site": "t-msedge.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "avito.ru",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "attn.tv",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "stackadapt.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "vercel-dns-3.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "squarespace.com",
+   "kind": "variables",
+   "colorVars": 16,
+   "viaVar": 0.63,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 5,
+   "bytes": 171167
+  },
+  {
+   "site": "ups.com",
+   "kind": "blocked"
+  },
+  {
+   "site": "accuweather.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "optimizely.com",
+   "kind": "variables",
+   "colorVars": 207,
+   "viaVar": 0.81,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 4,
+   "bytes": 290384
+  },
+  {
+   "site": "supabase.co",
+   "kind": "variables",
+   "colorVars": 380,
+   "viaVar": 0.76,
+   "families": [
+    "tailwind",
+    "shadcn"
+   ],
+   "sheets": 3,
+   "bytes": 539992
+  },
+  {
+   "site": "ikea.com",
+   "kind": "variables",
+   "colorVars": 30,
+   "viaVar": 0.71,
+   "families": [],
+   "sheets": 6,
+   "bytes": 108988
+  },
+  {
+   "site": "smaato.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "vidaahub.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "telegraph.co.uk",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "doubleverify.com",
+   "kind": "variables",
+   "colorVars": 53,
+   "viaVar": 0.92,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 4,
+   "bytes": 362152
+  },
+  {
+   "site": "service.gov.uk",
+   "kind": "mixed",
+   "colorVars": 46,
+   "viaVar": 0.38,
+   "families": [],
+   "sheets": 2,
+   "bytes": 409071
+  },
+  {
+   "site": "amazon.ca",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "loc.gov",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "msidentity.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "manutouch.com.cn",
+   "kind": "unreachable",
+   "why": "RemoteDisconnected"
+  },
+  {
+   "site": "merriam-webster.com",
+   "kind": "blocked"
+  },
+  {
+   "site": "rfc-editor.org",
+   "kind": "variables",
+   "colorVars": 258,
+   "viaVar": 0.86,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 2,
+   "bytes": 767093
+  },
+  {
+   "site": "gtm-a2b2.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "cdn20.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "cbsnews.com",
+   "kind": "fixed",
+   "colorVars": 2,
+   "viaVar": 0.03,
+   "families": [],
+   "sheets": 1,
+   "bytes": 442871
+  },
+  {
+   "site": "dyingbirds.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "nike.com",
+   "kind": "variables",
+   "colorVars": 98,
+   "viaVar": 0.94,
+   "families": [],
+   "sheets": 3,
+   "bytes": 370086
+  },
+  {
+   "site": "verisign.com",
+   "kind": "variables",
+   "colorVars": 37,
+   "viaVar": 0.61,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 1,
+   "bytes": 163716
+  },
+  {
+   "site": "telephony.goog",
+   "kind": "unreachable",
+   "why": "RemoteDisconnected"
+  },
+  {
+   "site": "inner-active.mobi",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "usatoday.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "fda.gov",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "berkeley.edu",
+   "kind": "fixed",
+   "colorVars": 19,
+   "viaVar": 0.12,
+   "families": [],
+   "sheets": 3,
+   "bytes": 191133
+  },
+  {
+   "site": "oneme.ru",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "hicloud.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "zpath.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "imrworldwide.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "bytedns1.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "tencent.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "enacdn.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "ui-dns.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "spectrum.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "easebar.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "fontawesome.com",
+   "kind": "variables",
+   "colorVars": 303,
+   "viaVar": 0.84,
+   "families": [
+    "radix"
+   ],
+   "sheets": 1,
+   "bytes": 617951
+  },
+  {
+   "site": "binance.com",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "sberbank.ru",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "jotform.com",
+   "kind": "fixed",
+   "colorVars": 65,
+   "viaVar": 0.12,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 5,
+   "bytes": 684884
+  },
+  {
+   "site": "elpais.com",
+   "kind": "fixed",
+   "colorVars": 2,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 1,
+   "bytes": 395925
+  },
+  {
+   "site": "tubi.io",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "bidswitch.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "primevideo.com",
+   "kind": "mixed",
+   "colorVars": 173,
+   "viaVar": 0.4,
+   "families": [],
+   "sheets": 5,
+   "bytes": 602832
+  },
+  {
+   "site": "cambridge.org",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "life360.com",
+   "kind": "variables",
+   "colorVars": 158,
+   "viaVar": 0.7,
+   "families": [
+    "tailwind",
+    "radix"
+   ],
+   "sheets": 6,
+   "bytes": 376008
+  },
+  {
+   "site": "hstgr.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "gosuslugi.ru",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 0,
+   "bytes": 2105
+  },
+  {
+   "site": "xhamster.com",
+   "kind": "variables",
+   "colorVars": 142,
+   "viaVar": 0.51,
+   "families": [],
+   "sheets": 6,
+   "bytes": 461556
+  },
+  {
+   "site": "nintendo.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "amazon.in",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "britannica.com",
+   "kind": "variables",
+   "colorVars": 175,
+   "viaVar": 0.85,
+   "families": [
+    "tailwind",
+    "radix"
+   ],
+   "sheets": 5,
+   "bytes": 588427
+  },
+  {
+   "site": "kick.com",
+   "kind": "variables",
+   "colorVars": 616,
+   "viaVar": 0.77,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 697738
+  },
+  {
+   "site": "redhat.com",
+   "kind": "variables",
+   "colorVars": 51,
+   "viaVar": 0.66,
+   "families": [],
+   "sheets": 6,
+   "bytes": 971224
+  },
+  {
+   "site": "spiegel.de",
+   "kind": "mixed",
+   "colorVars": 49,
+   "viaVar": 0.4,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 1,
+   "bytes": 212064
+  },
+  {
+   "site": "itch.io",
+   "kind": "variables",
+   "colorVars": 36,
+   "viaVar": 0.56,
+   "families": [],
+   "sheets": 1,
+   "bytes": 660975
+  },
+  {
+   "site": "alipaydns.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "free.fr",
+   "kind": "variables",
+   "colorVars": 47,
+   "viaVar": 0.56,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 3,
+   "bytes": 357272
+  },
+  {
+   "site": "deepseek.com",
+   "kind": "variables",
+   "colorVars": 153,
+   "viaVar": 0.83,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 3,
+   "bytes": 110896
+  },
+  {
+   "site": "palmplaystore.com",
+   "kind": "variables",
+   "colorVars": 89,
+   "viaVar": 0.55,
+   "families": [],
+   "sheets": 5,
+   "bytes": 412179
+  },
+  {
+   "site": "stripchat.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "fb.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "lemonde.fr",
+   "kind": "mixed",
+   "colorVars": 300,
+   "viaVar": 0.44,
+   "families": [],
+   "sheets": 3,
+   "bytes": 579109
+  },
+  {
+   "site": "surveymonkey.com",
+   "kind": "variables",
+   "colorVars": 442,
+   "viaVar": 0.66,
+   "families": [],
+   "sheets": 6,
+   "bytes": 411534
+  },
+  {
+   "site": "uber.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "dnse0.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "deepl.com",
+   "kind": "mixed",
+   "colorVars": 769,
+   "viaVar": 0.46,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 734661
+  },
+  {
+   "site": "bandcamp.com",
+   "kind": "variables",
+   "colorVars": 110,
+   "viaVar": 0.96,
+   "families": [],
+   "sheets": 3,
+   "bytes": 355955
+  },
+  {
+   "site": "python.org",
+   "kind": "fixed",
+   "colorVars": 14,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 4,
+   "bytes": 513867
+  },
+  {
+   "site": "outbrain.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "asus.com",
+   "kind": "fixed",
+   "colorVars": 2,
+   "viaVar": 0.05,
+   "families": [],
+   "sheets": 6,
+   "bytes": 1655633
+  },
+  {
+   "site": "amazon.es",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "typekit.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "bugsnag.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "gumgum.com",
+   "kind": "variables",
+   "colorVars": 73,
+   "viaVar": 0.73,
+   "families": [
+    "radix"
+   ],
+   "sheets": 2,
+   "bytes": 277016
+  },
+  {
+   "site": "apnews.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "wildberries.ru",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "netflix.net",
+   "kind": "unreachable",
+   "why": "IncompleteRead"
+  },
+  {
+   "site": "dv.tech",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "shopeemobile.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "rings.solutions",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "zoho.com",
+   "kind": "fixed",
+   "colorVars": 22,
+   "viaVar": 0.17,
+   "families": [],
+   "sheets": 3,
+   "bytes": 204591
+  },
+  {
+   "site": "wpguardian.com",
+   "kind": "blocked"
+  },
+  {
+   "site": "quantserve.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "pinimg.com",
+   "kind": "variables",
+   "colorVars": 381,
+   "viaVar": 0.99,
+   "families": [],
+   "sheets": 3,
+   "bytes": 654713
+  },
+  {
+   "site": "wpguardian.io",
+   "kind": "blocked"
+  },
+  {
+   "site": "auth0.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 3,
+   "bytes": 250405
+  },
+  {
+   "site": "amazon.it",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "bidr.io",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "ivi.ru",
+   "kind": "fixed",
+   "colorVars": 275,
+   "viaVar": 0.06,
+   "families": [],
+   "sheets": 3,
+   "bytes": 2289261
+  },
+  {
+   "site": "cookielaw.org",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 4,
+   "bytes": 1319224
+  },
+  {
+   "site": "mhverifier.ru",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "anydesk.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "craigslist.org",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "newrelic.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "adriver.ru",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "ya.ru",
+   "kind": "variables",
+   "colorVars": 238,
+   "viaVar": 0.76,
+   "families": [],
+   "sheets": 0,
+   "bytes": 238316
+  },
+  {
+   "site": "airbnb.com",
+   "kind": "variables",
+   "colorVars": 686,
+   "viaVar": 0.9,
+   "families": [],
+   "sheets": 1,
+   "bytes": 1973256
+  },
+  {
+   "site": "vecdnlb.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "cloudinary.com",
+   "kind": "fixed",
+   "colorVars": 12,
+   "viaVar": 0.09,
+   "families": [],
+   "sheets": 6,
+   "bytes": 423072
+  },
+  {
+   "site": "nel.goog",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "viber.com",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "agkn.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "creativecdn.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "shopee.co.id",
+   "kind": "fixed",
+   "colorVars": 3,
+   "viaVar": 0.04,
+   "families": [],
+   "sheets": 1,
+   "bytes": 87955
+  },
+  {
+   "site": "360.cn",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 4,
+   "bytes": 48751
+  },
+  {
+   "site": "lijit.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "cmediahub.ru",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "agora.io",
+   "kind": "variables",
+   "colorVars": 269,
+   "viaVar": 0.9,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 252971
+  },
+  {
+   "site": "bild.de",
+   "kind": "variables",
+   "colorVars": 485,
+   "viaVar": 0.99,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 5,
+   "bytes": 516861
+  },
+  {
+   "site": "yelp.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "mediafire.com",
+   "kind": "blocked"
+  },
+  {
+   "site": "hugedomains.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 6,
+   "bytes": 371602
+  },
+  {
+   "site": "homedepot.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "sedo.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "netlify.app",
+   "kind": "variables",
+   "colorVars": 286,
+   "viaVar": 0.92,
+   "families": [],
+   "sheets": 6,
+   "bytes": 248608
+  },
+  {
+   "site": "incapdns.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "dbankcloud.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "chess.com",
+   "kind": "variables",
+   "colorVars": 187,
+   "viaVar": 0.99,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 368998
+  },
+  {
+   "site": "linode.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "lenovo.com",
+   "kind": "fixed",
+   "colorVars": 32,
+   "viaVar": 0.09,
+   "families": [],
+   "sheets": 6,
+   "bytes": 166262
+  },
+  {
+   "site": "1rx.io",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "yahoodns.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "beget.ru",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.5,
+   "families": [],
+   "sheets": 6,
+   "bytes": 146564
+  },
+  {
+   "site": "googlezip.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "ovscdns.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "wattpad.com",
+   "kind": "variables",
+   "colorVars": 110,
+   "viaVar": 0.81,
+   "families": [],
+   "sheets": 6,
+   "bytes": 307079
+  },
+  {
+   "site": "hihonorcloud.com",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "independent.co.uk",
+   "kind": "fixed",
+   "colorVars": 28,
+   "viaVar": 0.08,
+   "families": [],
+   "sheets": 0,
+   "bytes": 114461
+  },
+  {
+   "site": "marriott.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "nikkei.com",
+   "kind": "fixed",
+   "colorVars": 159,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 1,
+   "bytes": 175423
+  },
+  {
+   "site": "safebrowsing.apple",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "gpcloudservice.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "shalltry.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "service-now.com",
+   "kind": "unreachable",
+   "why": "TimeoutError"
+  },
+  {
+   "site": "ssa.gov",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "cdnhwc1.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "bodis.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "prnewswire.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 6,
+   "bytes": 633995
+  },
+  {
+   "site": "samsungosp.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "globalsign.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 6,
+   "bytes": 98161
+  },
+  {
+   "site": "2gis.com",
+   "kind": "blocked"
+  },
+  {
+   "site": "ovh.net",
+   "kind": "variables",
+   "colorVars": 35,
+   "viaVar": 0.72,
+   "families": [],
+   "sheets": 1,
+   "bytes": 49595
+  },
+  {
+   "site": "welt.de",
+   "kind": "variables",
+   "colorVars": 656,
+   "viaVar": 0.68,
+   "families": [],
+   "sheets": 1,
+   "bytes": 843078
+  },
+  {
+   "site": "moloco.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "dailymail.co.uk",
+   "kind": "variables",
+   "colorVars": 286,
+   "viaVar": 0.64,
+   "families": [],
+   "sheets": 6,
+   "bytes": 1527652
+  },
+  {
+   "site": "cnet.com",
+   "kind": "variables",
+   "colorVars": 91,
+   "viaVar": 0.87,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 341083
+  },
+  {
+   "site": "jamfcloud.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "zillow.com",
+   "kind": "variables",
+   "colorVars": 111,
+   "viaVar": 0.87,
+   "families": [],
+   "sheets": 4,
+   "bytes": 282148
+  },
+  {
+   "site": "wp.pl",
+   "kind": "variables",
+   "colorVars": 149,
+   "viaVar": 0.72,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 2,
+   "bytes": 240769
+  },
+  {
+   "site": "mailchimp.com",
+   "kind": "fixed",
+   "colorVars": 13,
+   "viaVar": 0.08,
+   "families": [],
+   "sheets": 6,
+   "bytes": 485982
+  },
+  {
+   "site": "criteo.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "steamstatic.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "mckinsey.com",
+   "kind": "unreachable",
+   "why": "TimeoutError"
+  },
+  {
+   "site": "fbsbx.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "bestbuy.com",
+   "kind": "unreachable",
+   "why": "TimeoutError"
+  },
+  {
+   "site": "erome.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 3,
+   "bytes": 171227
+  },
+  {
+   "site": "instructure.com",
+   "kind": "fixed",
+   "colorVars": 244,
+   "viaVar": 0.0,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 3322271
+  },
+  {
+   "site": "crwdcntrl.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "google.co.uk",
+   "kind": "mixed",
+   "colorVars": 72,
+   "viaVar": 0.47,
+   "families": [
+    "material"
+   ],
+   "sheets": 2,
+   "bytes": 106823
+  },
+  {
+   "site": "arcgis.com",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "herokuapp.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "rakuten.com",
+   "kind": "variables",
+   "colorVars": 142,
+   "viaVar": 0.84,
+   "families": [],
+   "sheets": 0,
+   "bytes": 38534
+  },
+  {
+   "site": "frontiersin.org",
+   "kind": "variables",
+   "colorVars": 133,
+   "viaVar": 0.6,
+   "families": [],
+   "sheets": 4,
+   "bytes": 341744
+  },
+  {
+   "site": "px-cloud.net",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "discordapp.com",
+   "kind": "mixed",
+   "colorVars": 1993,
+   "viaVar": 0.21,
+   "families": [],
+   "sheets": 2,
+   "bytes": 3456640
+  },
+  {
+   "site": "kleinanzeigen.de",
+   "kind": "fixed",
+   "colorVars": 4,
+   "viaVar": 0.43,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 4,
+   "bytes": 272341
+  },
+  {
+   "site": "kargo.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "azure-devices.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "onlyfans.com",
+   "kind": "fixed",
+   "colorVars": 2,
+   "viaVar": 0.5,
+   "families": [],
+   "sheets": 0,
+   "bytes": 881
+  },
+  {
+   "site": "recaptcha.net",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "liadm.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "www.gov.br",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 6,
+   "bytes": 129447
+  },
+  {
+   "site": "vivo.com.cn",
+   "kind": "fixed",
+   "colorVars": 4,
+   "viaVar": 0.03,
+   "families": [],
+   "sheets": 5,
+   "bytes": 387550
+  },
+  {
+   "site": "ngenix.net",
+   "kind": "fixed",
+   "colorVars": 15,
+   "viaVar": 0.16,
+   "families": [],
+   "sheets": 3,
+   "bytes": 185468
+  },
+  {
+   "site": "nbcnews.com",
+   "kind": "mixed",
+   "colorVars": 53,
+   "viaVar": 0.38,
+   "families": [],
+   "sheets": 6,
+   "bytes": 197775
+  },
+  {
+   "site": "disneyplus.com",
+   "kind": "variables",
+   "colorVars": 128,
+   "viaVar": 0.74,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 352633
+  },
+  {
+   "site": "contentsquare.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "teads.tv",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "sc-cdn.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "cdnhwc2.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "imgur.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 1,
+   "bytes": 2495
+  },
+  {
+   "site": "33across.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "sussybaka.store",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "cpmstar.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "adjust.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "readthedocs.io",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 1,
+   "bytes": 829652
+  },
+  {
+   "site": "allegro.pl",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "ameblo.jp",
+   "kind": "variables",
+   "colorVars": 116,
+   "viaVar": 0.98,
+   "families": [
+    "radix"
+   ],
+   "sheets": 5,
+   "bytes": 120088
+  },
+  {
+   "site": "people.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "nstld.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "g.co",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 2,
+   "bytes": 68078
+  },
+  {
+   "site": "mixpanel.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "a-mo.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "usps.com",
+   "kind": "fixed",
+   "colorVars": 21,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 6,
+   "bytes": 275003
+  },
+  {
+   "site": "my.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "fiverr.com",
+   "kind": "fixed",
+   "colorVars": 456,
+   "viaVar": 0.09,
+   "families": [],
+   "sheets": 6,
+   "bytes": 384948
+  },
+  {
+   "site": "usda.gov",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "cloudsink.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "statuspage.io",
+   "kind": "variables",
+   "colorVars": 474,
+   "viaVar": 0.59,
+   "families": [],
+   "sheets": 4,
+   "bytes": 825060
+  },
+  {
+   "site": "sentinelone.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "digitaloceanspaces.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 1.0,
+   "families": [],
+   "sheets": 6,
+   "bytes": 26487
+  },
+  {
+   "site": "houseofshipping.pk",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "adform.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "livejournal.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 4,
+   "bytes": 421948
+  },
+  {
+   "site": "worldbank.org",
+   "kind": "variables",
+   "colorVars": 162,
+   "viaVar": 0.93,
+   "families": [],
+   "sheets": 3,
+   "bytes": 101808
+  },
+  {
+   "site": "xvideos.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 1,
+   "bytes": 1848321
+  },
+  {
+   "site": "focus.de",
+   "kind": "variables",
+   "colorVars": 76,
+   "viaVar": 0.93,
+   "families": [
+    "radix"
+   ],
+   "sheets": 6,
+   "bytes": 271433
+  },
+  {
+   "site": "theverge.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.82,
+   "families": [],
+   "sheets": 6,
+   "bytes": 13404
+  },
+  {
+   "site": "pexels.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "dnse2.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "imgsmail.ru",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "discogs.com",
+   "kind": "fixed",
+   "colorVars": 46,
+   "viaVar": 0.09,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 3,
+   "bytes": 359380
+  },
+  {
+   "site": "google.com.br",
+   "kind": "mixed",
+   "colorVars": 72,
+   "viaVar": 0.47,
+   "families": [
+    "material"
+   ],
+   "sheets": 2,
+   "bytes": 106936
+  },
+  {
+   "site": "seznam.cz",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "appspot.com",
+   "kind": "mixed",
+   "colorVars": 40,
+   "viaVar": 0.27,
+   "families": [
+    "material"
+   ],
+   "sheets": 0,
+   "bytes": 910651
+  },
+  {
+   "site": "adgrx.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "mercadolivre.com.br",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.48,
+   "families": [],
+   "sheets": 2,
+   "bytes": 115627
+  },
+  {
+   "site": "ssl-images-amazon.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "figma.com",
+   "kind": "mixed",
+   "colorVars": 16,
+   "viaVar": 0.48,
+   "families": [],
+   "sheets": 1,
+   "bytes": 163239
+  },
+  {
+   "site": "unpkg.com",
+   "kind": "variables",
+   "colorVars": 30,
+   "viaVar": 0.6,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 3,
+   "bytes": 28063
+  },
+  {
+   "site": "turn.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "deloitte.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 5,
+   "bytes": 815641
+  },
+  {
+   "site": "me.com",
+   "kind": "variables",
+   "colorVars": 51,
+   "viaVar": 0.8,
+   "families": [],
+   "sheets": 1,
+   "bytes": 767670
+  },
+  {
+   "site": "flipkart.com",
+   "kind": "fixed",
+   "colorVars": 55,
+   "viaVar": 0.03,
+   "families": [],
+   "sheets": 0,
+   "bytes": 346417
+  },
+  {
+   "site": "epa.gov",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 6,
+   "bytes": 3204
+  },
+  {
+   "site": "vtwenty.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "flurry.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "pendo.io",
+   "kind": "variables",
+   "colorVars": 220,
+   "viaVar": 0.52,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 502973
+  },
+  {
+   "site": "sfdc.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "ebay.de",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "poki.com",
+   "kind": "variables",
+   "colorVars": 279,
+   "viaVar": 0.82,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 136548
+  },
+  {
+   "site": "bankofamerica.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 2,
+   "bytes": 1521852
+  },
+  {
+   "site": "agoda.com",
+   "kind": "variables",
+   "colorVars": 1827,
+   "viaVar": 0.94,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 3,
+   "bytes": 4393019
+  },
+  {
+   "site": "ted.com",
+   "kind": "variables",
+   "colorVars": 73,
+   "viaVar": 0.62,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 3,
+   "bytes": 324946
+  },
+  {
+   "site": "ahacdn.me",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "wyzecam.com",
+   "kind": "variables",
+   "colorVars": 78,
+   "viaVar": 0.67,
+   "families": [
+    "radix"
+   ],
+   "sheets": 6,
+   "bytes": 168589
+  },
+  {
+   "site": "ebay.co.uk",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "unrulymedia.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "amazon.com.br",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "onetag-sys.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "appcenter.ms",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 1,
+   "bytes": 630653
+  },
+  {
+   "site": "academia.edu",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "smilewanted.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "pimpbunny.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "biblegateway.com",
+   "kind": "blocked"
+  },
+  {
+   "site": "spamhaus.org",
+   "kind": "mixed",
+   "colorVars": 27,
+   "viaVar": 0.35,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 4,
+   "bytes": 3530295
+  },
+  {
+   "site": "company-target.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "amazonalexa.com",
+   "kind": "mixed",
+   "colorVars": 214,
+   "viaVar": 0.35,
+   "families": [],
+   "sheets": 6,
+   "bytes": 1145135
+  },
+  {
+   "site": "no-ip.com",
+   "kind": "mixed",
+   "colorVars": 209,
+   "viaVar": 0.48,
+   "families": [
+    "bootstrap"
+   ],
+   "sheets": 3,
+   "bytes": 862926
+  },
+  {
+   "site": "networkadvertising.org",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "ndtv.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "fwmrm.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "pornhub.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 5,
+   "bytes": 836413
+  },
+  {
+   "site": "jetbrains.com",
+   "kind": "variables",
+   "colorVars": 108,
+   "viaVar": 0.51,
+   "families": [],
+   "sheets": 6,
+   "bytes": 420561
+  },
+  {
+   "site": "corriere.it",
+   "kind": "fixed",
+   "colorVars": 1,
+   "viaVar": 0.02,
+   "families": [],
+   "sheets": 2,
+   "bytes": 269587
+  },
+  {
+   "site": "paramountplus.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 2,
+   "bytes": 474327
+  },
+  {
+   "site": "hostedemail.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "docker.io",
+   "kind": "fixed",
+   "colorVars": 2,
+   "viaVar": 0.9,
+   "families": [],
+   "sheets": 3,
+   "bytes": 136637
+  },
+  {
+   "site": "qualtrics.com",
+   "kind": "mixed",
+   "colorVars": 104,
+   "viaVar": 0.49,
+   "families": [
+    "tailwind",
+    "radix"
+   ],
+   "sheets": 4,
+   "bytes": 836951
+  },
+  {
+   "site": "classlink.com",
+   "kind": "fixed",
+   "colorVars": 13,
+   "viaVar": 0.34,
+   "families": [],
+   "sheets": 1,
+   "bytes": 2046703
+  },
+  {
+   "site": "tiktokw.us",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "vivoglobal.com",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "allaboutcookies.org",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "seedtag.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "uk.com",
+   "kind": "fixed",
+   "colorVars": 12,
+   "viaVar": 0.69,
+   "families": [],
+   "sheets": 2,
+   "bytes": 117999
+  },
+  {
+   "site": "note.com",
+   "kind": "variables",
+   "colorVars": 369,
+   "viaVar": 0.54,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 4,
+   "bytes": 246374
+  },
+  {
+   "site": "nexusmods.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "bund.de",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "rustore.ru",
+   "kind": "variables",
+   "colorVars": 110,
+   "viaVar": 0.77,
+   "families": [],
+   "sheets": 6,
+   "bytes": 312148
+  },
+  {
+   "site": "princeton.edu",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "flashtalking.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "latimes.com",
+   "kind": "variables",
+   "colorVars": 82,
+   "viaVar": 0.72,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 2,
+   "bytes": 393255
+  },
+  {
+   "site": "blizzard.com",
+   "kind": "variables",
+   "colorVars": 98,
+   "viaVar": 0.52,
+   "families": [],
+   "sheets": 4,
+   "bytes": 138060
+  },
+  {
+   "site": "cloudflarestorage.com",
+   "kind": "unreachable",
+   "why": "TimeoutError"
+  },
+  {
+   "site": "myspace.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "disqus.com",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "character.ai",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "hilton.com",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "akamaitech.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "otto.de",
+   "kind": "variables",
+   "colorVars": 267,
+   "viaVar": 0.62,
+   "families": [],
+   "sheets": 6,
+   "bytes": 874055
+  },
+  {
+   "site": "coupang.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "state.gov",
+   "kind": "fixed",
+   "colorVars": 33,
+   "viaVar": 0.02,
+   "families": [],
+   "sheets": 5,
+   "bytes": 1657890
+  },
+  {
+   "site": "hbr.org",
+   "kind": "fixed",
+   "colorVars": 2,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 5,
+   "bytes": 255473
+  },
+  {
+   "site": "volcgslb.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "zoom.com",
+   "kind": "fixed",
+   "colorVars": 41,
+   "viaVar": 0.13,
+   "families": [],
+   "sheets": 2,
+   "bytes": 1157103
+  },
+  {
+   "site": "repubblica.it",
+   "kind": "fixed",
+   "colorVars": 15,
+   "viaVar": 0.14,
+   "families": [],
+   "sheets": 2,
+   "bytes": 149516
+  },
+  {
+   "site": "alphonso.tv",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "go-mpulse.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "odoo.com",
+   "kind": "mixed",
+   "colorVars": 349,
+   "viaVar": 0.3,
+   "families": [],
+   "sheets": 4,
+   "bytes": 1778785
+  },
+  {
+   "site": "patreon.com",
+   "kind": "fixed",
+   "colorVars": 10,
+   "viaVar": 0.85,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 2,
+   "bytes": 100336
+  },
+  {
+   "site": "pikabu.ru",
+   "kind": "variables",
+   "colorVars": 572,
+   "viaVar": 0.92,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 1,
+   "bytes": 706064
+  },
+  {
+   "site": "privacy-mgmt.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "msftauth.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "ctecdn.cn",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "cootlogix.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "genius.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 0,
+   "bytes": 81735
+  },
+  {
+   "site": "themoviedb.org",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "huggingface.co",
+   "kind": "blocked"
+  },
+  {
+   "site": "mercadolibre.com.ar",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.48,
+   "families": [],
+   "sheets": 2,
+   "bytes": 115627
+  },
+  {
+   "site": "pbs.org",
+   "kind": "mixed",
+   "colorVars": 31,
+   "viaVar": 0.38,
+   "families": [],
+   "sheets": 5,
+   "bytes": 360796
+  },
+  {
+   "site": "a-msedge.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "chaturbate.com",
+   "kind": "fixed",
+   "colorVars": 146,
+   "viaVar": 0.2,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 686288
+  },
+  {
+   "site": "perplexity.ai",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "curseforge.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "onet.pl",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.03,
+   "families": [],
+   "sheets": 6,
+   "bytes": 273647
+  },
+  {
+   "site": "mayoclinic.org",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "posthog.com",
+   "kind": "mixed",
+   "colorVars": 133,
+   "viaVar": 0.49,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 0,
+   "bytes": 1015373
+  },
+  {
+   "site": "leiniao.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "amazon.com.au",
+   "kind": "no-css",
+   "sheets": 0
+  },
+  {
+   "site": "app-ads-services.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "eu-1-id5-sync.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "eeroup.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "hm.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "yandex.com.tr",
+   "kind": "variables",
+   "colorVars": 242,
+   "viaVar": 0.76,
+   "families": [],
+   "sheets": 0,
+   "bytes": 198558
+  },
+  {
+   "site": "huffpost.com",
+   "kind": "fixed",
+   "colorVars": 9,
+   "viaVar": 0.02,
+   "families": [],
+   "sheets": 6,
+   "bytes": 328536
+  },
+  {
+   "site": "lowes.com",
+   "kind": "blocked"
+  },
+  {
+   "site": "thenai.org",
+   "kind": "mixed",
+   "colorVars": 34,
+   "viaVar": 0.35,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 4,
+   "bytes": 259841
+  },
+  {
+   "site": "xhamster46.desi",
+   "kind": "variables",
+   "colorVars": 142,
+   "viaVar": 0.51,
+   "families": [],
+   "sheets": 6,
+   "bytes": 461556
+  },
+  {
+   "site": "youku.com",
+   "kind": "fixed",
+   "colorVars": 3,
+   "viaVar": 0.04,
+   "families": [],
+   "sheets": 1,
+   "bytes": 641949
+  },
+  {
+   "site": "lg.com",
+   "kind": "fixed",
+   "colorVars": 21,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 6,
+   "bytes": 1176872
+  },
+  {
+   "site": "revenuecat.com",
+   "kind": "mixed",
+   "colorVars": 64,
+   "viaVar": 0.37,
+   "families": [
+    "tailwind",
+    "radix"
+   ],
+   "sheets": 3,
+   "bytes": 464821
+  },
+  {
+   "site": "flightradar24.com",
+   "kind": "variables",
+   "colorVars": 367,
+   "viaVar": 0.62,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 5,
+   "bytes": 320029
+  },
+  {
+   "site": "xnxx.com",
+   "kind": "fixed",
+   "colorVars": 4,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 1,
+   "bytes": 1100015
+  },
+  {
+   "site": "caixa.gov.br",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "kwcdn.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "att.net",
+   "kind": "mixed",
+   "colorVars": 79,
+   "viaVar": 0.48,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 6,
+   "bytes": 577015
+  },
+  {
+   "site": "clever.com",
+   "kind": "fixed",
+   "colorVars": 19,
+   "viaVar": 0.08,
+   "families": [],
+   "sheets": 6,
+   "bytes": 352648
+  },
+  {
+   "site": "washington.edu",
+   "kind": "fixed",
+   "colorVars": 41,
+   "viaVar": 0.03,
+   "families": [],
+   "sheets": 5,
+   "bytes": 2769868
+  },
+  {
+   "site": "jd.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 4,
+   "bytes": 191849
+  },
+  {
+   "site": "opera-api.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "change.org",
+   "kind": "variables",
+   "colorVars": 146,
+   "viaVar": 0.8,
+   "families": [
+    "tailwind"
+   ],
+   "sheets": 1,
+   "bytes": 714610
+  },
+  {
+   "site": "auvik.com",
+   "kind": "variables",
+   "colorVars": 53,
+   "viaVar": 0.67,
+   "families": [],
+   "sheets": 5,
+   "bytes": 376326
+  },
+  {
+   "site": "inkuai.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "elmundo.es",
+   "kind": "variables",
+   "colorVars": 266,
+   "viaVar": 0.86,
+   "families": [],
+   "sheets": 1,
+   "bytes": 250130
+  },
+  {
+   "site": "translate.goog",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "sofascore.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "t-mobile.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "costco.com",
+   "kind": "fixed",
+   "colorVars": 137,
+   "viaVar": 0.15,
+   "families": [],
+   "sheets": 3,
+   "bytes": 236721
+  },
+  {
+   "site": "usgovtrafficmanager.net",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "office365.us",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "docomo.ne.jp",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "oecd.org",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "btloader.com",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "ozone.ru",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "hostgator.com.br",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 0,
+   "bytes": 40257
+  },
+  {
+   "site": "presage.io",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "n-tv.de",
+   "kind": "fixed",
+   "colorVars": 12,
+   "viaVar": 0.79,
+   "families": [],
+   "sheets": 6,
+   "bytes": 146666
+  },
+  {
+   "site": "heytapmobi.com",
+   "kind": "fixed",
+   "colorVars": 0,
+   "viaVar": 0.0,
+   "families": [],
+   "sheets": 0,
+   "bytes": 962
+  },
+  {
+   "site": "mps.gov.cn",
+   "kind": "unreachable",
+   "why": "URLError"
+  },
+  {
+   "site": "amemv.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "trendyol.com",
+   "kind": "mixed",
+   "colorVars": 147,
+   "viaVar": 0.38,
+   "families": [
+    "shadcn"
+   ],
+   "sheets": 5,
+   "bytes": 524438
+  },
+  {
+   "site": "ancestry.com",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  },
+  {
+   "site": "porkbun.com",
+   "kind": "fixed",
+   "colorVars": 18,
+   "viaVar": 0.17,
+   "families": [],
+   "sheets": 6,
+   "bytes": 328202
+  },
+  {
+   "site": "max.ru",
+   "kind": "variables",
+   "colorVars": 59,
+   "viaVar": 0.96,
+   "families": [],
+   "sheets": 6,
+   "bytes": 17234
+  },
+  {
+   "site": "sendgrid.net",
+   "kind": "unreachable",
+   "why": "HTTPError"
+  }
+ ]
+}
