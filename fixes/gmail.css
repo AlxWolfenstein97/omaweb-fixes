@@ -1,0 +1,21 @@
+/* ==OmaWebFix==
+@name Gmail
+@match domain mail.google.com
+@engine styles
+==/OmaWebFix== */
+/* Gmail's 2026 layout put new white panels over the ones the Catppuccin
+   style colors. Checked logged in, by color only (no mail read). */
+
+/* The page behind everything (Catppuccin puts the page on mantle). */
+.wl { background-color: var(--omaweb-mantle) !important; }
+
+/* The message list's own panel: let the style's colored container show. */
+.Tm.aeJ { background-color: transparent !important; }
+
+/* Search box. */
+form#aso_search_form_anchor { background-color: var(--omaweb-surface0) !important; }
+form#aso_search_form_anchor:focus-within { background-color: var(--omaweb-surface1) !important; }
+form#aso_search_form_anchor input { color: var(--omaweb-text) !important; }
+
+/* The new pill button beside Compose. */
+.bzc-Uw-LV-Zr > button { background-color: var(--omaweb-surface0) !important; color: var(--omaweb-text) !important; }
