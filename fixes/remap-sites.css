@@ -2,6 +2,7 @@
 @name Sites the remap paints better than Dark Reader
 @match domain auvik.com
 @match domain wordpress.org
+@match domain wattpad.com
 @engine remap
 @remap on
 ==/OmaWebFix== */
