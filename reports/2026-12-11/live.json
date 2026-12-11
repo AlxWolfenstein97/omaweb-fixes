@@ -2,22 +2,93 @@
   "note": "Checked by hand in a real Chrome with OmaWeb, for sites the headless check can't reach (bot checks, logins). Colors only; nothing read from logged-in pages.",
   "theme": "catppuccin",
   "results": {
-    "gmail": {"status": "themed", "palette": 0.998, "note": "logged in; after fixes/gmail.css (was 0.38: new white panels)"},
-    "arch-wiki": {"status": "themed", "palette": 1.0},
-    "npm": {"status": "themed", "palette": 0.93, "note": "one cream panel"},
-    "lemmy": {"status": "themed", "palette": 1.0, "text": 0.77},
-    "lichess": {"status": "themed", "palette": 1.0},
-    "namemc": {"status": "themed", "palette": 1.0},
-    "amplenote": {"status": "themed", "palette": 0.98},
-    "planet-minecraft": {"status": "partial", "palette": 1.0, "text": 0.05, "note": "backgrounds themed, text colors not"},
-    "chess.com": {"status": "themed", "palette": 0.65, "note": "the gray is the cookie consent panel, not the site"},
-    "alternativeto": {"status": "themed", "note": "looks right by eye; the measurement tripped on the header"},
-    "ecosia": {"status": "themed", "note": "the green is Ecosia's hero photo and its consent buttons"},
-    "quizlet": {"status": "partial", "palette": 0.07, "note": "logged-out landing page"},
-    "pcpartpicker": {"status": "blocked", "note": "bot check even in a real browser; left alone"},
-    "startpage": {"status": "unchecked", "note": "the browser asks for approval on every action there"},
-    "wikiwand": {"status": "unchecked", "note": "needs a site permission click"},
-    "chatgpt": {"status": "unchecked"}, "claude": {"status": "unchecked"},
-    "deepseek": {"status": "unchecked"}, "poe": {"status": "unchecked"}
+    "gmail": {
+      "status": "themed",
+      "palette": 0.998,
+      "note": "logged in; after fixes/gmail.css (was 0.38: new white panels)"
+    },
+    "arch-wiki": {
+      "status": "themed",
+      "palette": 1.0
+    },
+    "npm": {
+      "status": "themed",
+      "palette": 0.93,
+      "note": "one cream panel"
+    },
+    "lemmy": {
+      "status": "themed",
+      "palette": 1.0,
+      "text": 0.77
+    },
+    "lichess": {
+      "status": "themed",
+      "palette": 1.0
+    },
+    "namemc": {
+      "status": "themed",
+      "palette": 1.0
+    },
+    "amplenote": {
+      "status": "themed",
+      "palette": 0.98
+    },
+    "planet-minecraft": {
+      "status": "partial",
+      "palette": 1.0,
+      "text": 0.05,
+      "note": "backgrounds themed, text colors not"
+    },
+    "chess.com": {
+      "status": "themed",
+      "palette": 0.65,
+      "note": "the gray is the cookie consent panel, not the site"
+    },
+    "alternativeto": {
+      "status": "themed",
+      "note": "looks right by eye; the measurement tripped on the header"
+    },
+    "ecosia": {
+      "status": "themed",
+      "note": "the green is Ecosia's hero photo and its consent buttons"
+    },
+    "quizlet": {
+      "status": "partial",
+      "palette": 0.07,
+      "note": "logged-out landing page"
+    },
+    "pcpartpicker": {
+      "status": "blocked",
+      "note": "bot check even in a real browser; left alone"
+    },
+    "startpage": {
+      "status": "unchecked",
+      "note": "the browser asks for approval on every action there"
+    },
+    "wikiwand": {
+      "status": "blocked",
+      "palette": 0.0,
+      "note": "front page entirely white; articles now sit behind a Cloudflare human check and a sign-in for reading, left alone"
+    },
+    "chatgpt": {
+      "status": "themed",
+      "palette": 0.97,
+      "note": "logged out (unauth-mweb build); after fixes/chatgpt.css (was 0.15: StyleX rebuild)"
+    },
+    "claude": {
+      "status": "themed",
+      "palette": 1.0,
+      "text": 0.98
+    },
+    "deepseek": {
+      "status": "themed",
+      "palette": 1.0,
+      "note": "sign-in page"
+    },
+    "poe": {
+      "status": "themed",
+      "palette": 0.97,
+      "note": "login page"
+    }
   }
 }

@@ -55,7 +55,11 @@ are generated instead of hand-written:
   `mantle`), so the parts that matter look designed while the rest follows
   the site;
 - a daily job reruns it and commits only when the site changed, so a
-  reshuffle on the site's side is followed within a day.
+  reshuffle on the site's side is followed within a day;
+- a recipe marked `"manual"` names its stylesheets as read in a real
+  browser, for sites that serve scripts a different build (ChatGPT). The
+  daily job skips it; `python3 tools/regenerate.py chatgpt` rebuilds it, and
+  the audit notices when it drifts.
 
 ## Checking the whole set
 
