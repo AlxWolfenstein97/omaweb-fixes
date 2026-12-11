@@ -45,8 +45,13 @@ def header(recipe_id: str, recipe: dict, counts: dict[str, int]) -> str:
 
 def regenerate(recipe_id: str) -> bool:
     recipe = json.loads((ROOT / "sites" / f"{recipe_id}.json").read_text())
-    page = get(recipe["source"]["page"])
-    links = re.findall(recipe["source"]["stylesheet"], page)
+    if recipe["source"].get("stylesheets"):
+        # Sites that serve a different build to scripts than to browsers
+        # (ChatGPT) name their stylesheets here, as read in a real browser.
+        links = recipe["source"]["stylesheets"]
+    else:
+        page = get(recipe["source"]["page"])
+        links = re.findall(recipe["source"]["stylesheet"], page)
     if not links:
         raise RuntimeError(f"{recipe_id}: no stylesheet matched on {recipe['source']['page']}")
     # Read every stylesheet the page links (YouTube splits its palette across
@@ -73,7 +78,10 @@ def regenerate(recipe_id: str) -> bool:
 
 
 def main(argv: list[str]) -> int:
-    ids = argv or sorted(p.stem for p in (ROOT / "sites").glob("*.json"))
+    # Recipes marked "manual" are rebuilt only when named: their stylesheet
+    # addresses come from a real browser and change with each release.
+    ids = argv or sorted(p.stem for p in (ROOT / "sites").glob("*.json")
+                         if not json.loads(p.read_text()).get("manual"))
     failed = 0
     for recipe_id in ids:
         try:

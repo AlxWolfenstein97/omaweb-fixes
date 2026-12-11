@@ -171,6 +171,9 @@ def rules(css: str) -> Iterator[tuple[str, str]]:
             selector = selector[semi + 1:].strip()
         if not selector.startswith("@"):
             yield selector, body
+        elif selector.startswith("@layer"):
+            # Cascade layers hold ordinary rules (StyleX puts everything in one).
+            yield from rules(body)
         i = j
 
 
@@ -196,6 +199,25 @@ def collect(css: str, pattern: str, modes: dict[str, list[str]]) -> dict[str, di
     return out
 
 
+_LIGHTDARK = re.compile(
+    r"^var\(--lightningcss-light,\s*([^()]+(?:\([^()]*\))?)\)\s*var\(--lightningcss-dark,\s*([^()]+(?:\([^()]*\))?)\)$")
+
+
+def remap_lightdark(value: str, recipe: dict, role: str | None = None) -> str | None:
+    """Lightning CSS's light-dark() fallback, ``var(--lightningcss-light, A)
+    var(--lightningcss-dark, B)``: map each half with its own mode's
+    background and text, and keep the switch."""
+    m = _LIGHTDARK.match(value.strip())
+    if not m:
+        return None
+    light, dark = recipe["lightdark"]["light"], recipe["lightdark"]["dark"]
+    a = remap_value(m.group(1), light["background"], light["text"], role)
+    b = remap_value(m.group(2), dark["background"], dark["text"], role)
+    if not a or not b:
+        return None
+    return f"var(--lightningcss-light, {a}) var(--lightningcss-dark, {b})"
+
+
 def build(css: str, recipe: dict) -> tuple[str, dict[str, int]]:
     """The fix's CSS body for one recipe, and how many variables each mode got."""
     modes = {name: spec["from"] for name, spec in recipe["modes"].items()}
@@ -211,7 +233,10 @@ def build(css: str, recipe: dict) -> tuple[str, dict[str, int]]:
                 continue
             # Hand-picked roles from the recipe win over the rules.
             pinned = next((r for pat, r in (recipe.get("pins") or {}).items() if re.search(pat, var)), None)
-            mapped = remap_value(value, spec["background"], spec["text"], pinned)
+            if recipe.get("lightdark") and value.lstrip().startswith("var(--lightningcss-light"):
+                mapped = remap_lightdark(value, recipe, pinned)
+            else:
+                mapped = remap_value(value, spec["background"], spec["text"], pinned)
             if mapped:
                 lines.append(f"  {var}: {mapped} !important;")
         counts[name] = len(lines)

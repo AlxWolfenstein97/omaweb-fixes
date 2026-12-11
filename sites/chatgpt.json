@@ -1,0 +1,27 @@
+{
+  "name": "ChatGPT",
+  "description": "ChatGPT's 2026 rebuild keeps its palette in scrambled StyleX variables, each holding a light and a dark color; the Catppuccin style themes the old names. Mapped onto the theme's roles, both halves.",
+  "match": [{"type": "domain", "value": "chatgpt.com"}],
+  "engine": "styles",
+  "manual": true,
+  "source": {
+    "page": "https://chatgpt.com/",
+    "stylesheets": [
+      "https://chatgpt.com/unauth-mweb/assets/stylex-initial-modern-c9Drr-sN.css",
+      "https://chatgpt.com/unauth-mweb/assets/stylex-remaining-modern-VHpVElEV.css"
+    ]
+  },
+  "variables": "^--x[a-z0-9]+$",
+  "lightdark": {
+    "light": {"background": "#ffffff", "text": "#0d0d0d"},
+    "dark": {"background": "#212121", "text": "#ffffff"}
+  },
+  "modes": {
+    "all": {
+      "from": [":root"],
+      "selector": ":root",
+      "background": "#212121",
+      "text": "#ffffff"
+    }
+  }
+}
