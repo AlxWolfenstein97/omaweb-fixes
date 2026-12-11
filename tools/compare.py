@@ -211,6 +211,7 @@ def main() -> int:
     p.add_argument("--host", default=str(HOME / "Work" / "omaweb" / "bin" / "omaweb-host")
                    if (HOME / "Work" / "omaweb" / "bin" / "omaweb-host").exists() else None)
     p.add_argument("--delay", type=int, default=4000)
+    p.add_argument("--jobs", type=int, default=4, help="browsers at once (default 4)")
     args = p.parse_args()
     sites = args.sites + (fixed_sites() if args.fixed else [])
     if args.styles:
@@ -224,10 +225,18 @@ def main() -> int:
     out = Path(args.out) if args.out else ROOT / "reports" / "compare" / datetime.date.today().isoformat()
     out.mkdir(parents=True, exist_ok=True)
     keep = set(sites) if args.all else styled(sites)
-    found = {}
-    for name in names:
+    # Views run side by side (--jobs browsers at once; most of a page's time is
+    # waiting for it to settle). Each starts at a different point of the list,
+    # so one site isn't loaded by every browser at the same moment.
+    from concurrent.futures import ThreadPoolExecutor
+    def one(i_name):
+        i, name = i_name
         todo = sites if name not in STYLE_ONLY or args.all else [s for s in sites if s in keep]
-        found[name] = run(out, name, todo, args) if todo else {}
+        shift = (i * len(todo)) // max(1, len(names))
+        todo = todo[shift:] + todo[:shift]
+        return name, (run(out, name, todo, args) if todo else {})
+    with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
+        found = dict(pool.map(one, enumerate(names)))
     summary = {}
     for site in sites:
         path = sheet(out, site, names, found)
