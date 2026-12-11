@@ -1,0 +1,17 @@
+/* ==OmaWebFix==
+@name Picrew
+@match domain picrew.me
+@engine styles
+==/OmaWebFix== */
+/* Picrew's redesign (Svelte and Tailwind) paints a yellow page with white
+   panels the Catppuccin style no longer reaches. The yellow stays as an
+   accent on the header bar; the page goes to the theme. */
+body.bg-picrew-yellow { background-color: var(--omaweb-mantle) !important; }
+header.bg-picrew-yellow { background-color: var(--omaweb-yellow) !important; }
+main.px-0, div.hero-carousel { background-color: var(--omaweb-base) !important; }
+section.discovery-section, main.px-0 > a, a.block.h-full > div.img-wrapper,
+div.st-Terms { background-color: var(--omaweb-surface0) !important; }
+main.px-0, main.px-0 :is(h1, h2, h3, p, span, a, li, div), div.st-Terms :is(p, span, a, div, h2) {
+  color: var(--omaweb-text) !important;
+}
+a.show-more-button { background-color: var(--omaweb-pink) !important; color: var(--omaweb-base) !important; }

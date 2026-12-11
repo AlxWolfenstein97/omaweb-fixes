@@ -4,7 +4,7 @@
 @engine styles
 ==/OmaWebFix== */
 /* The common consent tools (OneTrust, CookieYes, Cookiebot, Didomi,
-   Quantcast, Osano) paint their own white panels over pages a Catppuccin
+   Quantcast, Osano, Google's Funding Choices) paint their own white panels over pages a Catppuccin
    style already themes. Same look everywhere: a raised panel, theme text,
    the accent for the main button. Only ever used where a style paints. */
 
@@ -14,7 +14,8 @@
 #CybotCookiebotDialog, #CybotCookiebotDialog .CybotCookiebotDialogContentWrapper,
 #didomi-host .didomi-popup-container, #didomi-host #didomi-notice,
 .qc-cmp2-container .qc-cmp2-summary-section, #qc-cmp2-ui,
-.osano-cm-window .osano-cm-dialog {
+.osano-cm-window .osano-cm-dialog,
+.fc-consent-root .fc-dialog, .fc-consent-root .fc-dialog-container {
   background-color: var(--omaweb-surface0) !important;
   color: var(--omaweb-text) !important;
   border-color: var(--omaweb-surface1) !important;
@@ -25,19 +26,21 @@
 .cky-consent-bar :is(p, div, span), .cky-modal :is(p, div, span, h2, h3),
 #CybotCookiebotDialog :is(p, h2, div, span, label),
 #didomi-host :is(p, span, div, h1, h2),
-#qc-cmp2-ui :is(p, h2, div, span), .osano-cm-dialog :is(p, span, div) {
+#qc-cmp2-ui :is(p, h2, div, span), .osano-cm-dialog :is(p, span, div),
+.fc-consent-root .fc-dialog :is(p, h1, h2, div, span, label, .fc-stack-name, .fc-dialog-headline) {
   color: var(--omaweb-text) !important;
   background-color: transparent !important;
 }
 
 #onetrust-banner-sdk a, #onetrust-pc-sdk a, .cky-consent-bar a, #CybotCookiebotDialog a,
-#didomi-host a, #qc-cmp2-ui a, .osano-cm-dialog a {
+#didomi-host a, #qc-cmp2-ui a, .osano-cm-dialog a, .fc-consent-root a {
   color: var(--omaweb-accent) !important;
 }
 
 #onetrust-accept-btn-handler, #accept-recommended-btn-handler,
 .cky-btn-accept, #CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll,
-#didomi-notice-agree-button, #qc-cmp2-ui button[mode="primary"], .osano-cm-accept-all {
+#didomi-notice-agree-button, #qc-cmp2-ui button[mode="primary"], .osano-cm-accept-all,
+.fc-consent-root .fc-cta-consent .fc-button-background {
   background-color: var(--omaweb-accent) !important;
   border-color: var(--omaweb-accent) !important;
   color: var(--omaweb-base) !important;
@@ -51,3 +54,13 @@
   border-color: var(--omaweb-surface2) !important;
   color: var(--omaweb-text) !important;
 }
+
+.fc-consent-root .fc-cta-manage-options .fc-button-background,
+.fc-consent-root .fc-cta-do-not-consent .fc-button-background {
+  background-color: var(--omaweb-surface1) !important;
+}
+.fc-consent-root .fc-cta-manage-options .fc-button-label,
+.fc-consent-root .fc-cta-do-not-consent .fc-button-label { color: var(--omaweb-text) !important; }
+.fc-consent-root .fc-cta-consent .fc-button-label { color: var(--omaweb-base) !important; }
+.fc-consent-root .fc-dialog * { opacity: 1 !important; }
+

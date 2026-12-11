@@ -18,8 +18,8 @@
       "text": 1,
       "textCount": 42,
       "off": [],
-      "hits": 0.06382978723404255,
-      "rules": 188,
+      "hits": 0.06701030927835051,
+      "rules": 194,
       "gates": []
     },
     {
@@ -35,8 +35,8 @@
       "text": 1,
       "textCount": 12,
       "off": [],
-      "hits": 0.5882352941176471,
-      "rules": 17,
+      "hits": 0.4782608695652174,
+      "rules": 23,
       "gates": []
     },
     {
@@ -99,8 +99,8 @@
       "text": 1,
       "textCount": 15,
       "off": [],
-      "hits": 0.11666666666666667,
-      "rules": 60,
+      "hits": 0.12121212121212122,
+      "rules": 66,
       "gates": [
         ":root.light",
         ":root.dark"
@@ -114,15 +114,13 @@
       "title": "Discover — Bluesky",
       "host": "bsky.app",
       "onPalette": 1,
-      "bright": 0.027417027417027416,
-      "sampled": 693,
-      "text": 0.8235294117647058,
-      "textCount": 17,
-      "off": [
-        "text #4d97ff x3"
-      ],
-      "hits": 0.06363636363636363,
-      "rules": 330,
+      "bright": 0,
+      "sampled": 654,
+      "text": 1,
+      "textCount": 13,
+      "off": [],
+      "hits": 0.06547619047619048,
+      "rules": 336,
       "gates": []
     },
     {
@@ -135,41 +133,39 @@
       "onPalette": 0.9849749582637729,
       "bright": 0.0008347245409015025,
       "sampled": 1198,
-      "text": 0.8333333333333334,
-      "textCount": 12,
+      "text": 0.6785714285714286,
+      "textCount": 28,
       "off": [
         "#059669 1%",
+        "text #f1f5f9 x7",
         "#10b981 0%",
         "text #ffffff x1",
         "text #059669 x1"
       ],
-      "hits": 0.03571428571428571,
-      "rules": 140,
+      "hits": 0.0410958904109589,
+      "rules": 146,
       "gates": []
     },
     {
       "id": "canvas-lms",
       "url": "https://instructure.com/",
       "landed": "https://www.instructure.com/",
-      "status": "broken",
+      "status": "partial",
       "title": "Instructure: Leading EdTech for K–12, Higher Ed & Business",
       "host": "www.instructure.com",
-      "onPalette": 0.6804232804232804,
-      "bright": 0.31957671957671957,
+      "onPalette": 0.8380952380952381,
+      "bright": 0.1619047619047619,
       "sampled": 945,
-      "text": 0.6333333333333333,
+      "text": 0.7666666666666667,
       "textCount": 30,
       "off": [
-        "#ffffff 17%",
-        "#f0f2f3 15%",
+        "#ffffff 16%",
         "text #0e35b3 x6",
-        "text #ffffff x3",
-        "text #0e68b3 x2"
+        "text #ffffff x1"
       ],
-      "hits": 0.013173652694610778,
-      "rules": 835,
-      "gates": [],
-      "suggested": 13
+      "hits": 0.020214030915576695,
+      "rules": 841,
+      "gates": []
     },
     {
       "id": "chatgpt",
@@ -193,8 +189,8 @@
         "text #ffffff x15",
         "#040404 1%"
       ],
-      "hits": 0.24324324324324326,
-      "rules": 37,
+      "hits": 0.23255813953488372,
+      "rules": 43,
       "gates": []
     },
     {
@@ -211,7 +207,7 @@
       "title": "Cinny | Site",
       "host": "cinny.in",
       "onPalette": 0.995,
-      "bright": 0.015,
+      "bright": 0.005,
       "sampled": 800,
       "text": 1,
       "textCount": 13,
@@ -219,8 +215,8 @@
         "#ffffff 0%",
         "#f2f2f2 0%"
       ],
-      "hits": 0.29411764705882354,
-      "rules": 17,
+      "hits": 0.2608695652173913,
+      "rules": 23,
       "gates": [
         ".dark-theme, .butter-theme",
         ":root body.oq6d071w, .silver-theme body.oq6d071w, :root._15q3ngn0, .silver-theme._15q3ngn0",
@@ -241,13 +237,13 @@
       "title": "cobalt",
       "host": "cobalt.tools",
       "onPalette": 1,
-      "bright": 0.005,
+      "bright": 0,
       "sampled": 1200,
       "text": 1,
       "textCount": 15,
       "off": [],
       "hits": 0.16666666666666666,
-      "rules": 30,
+      "rules": 36,
       "gates": [
         "[data-theme=\"light\"]"
       ]
@@ -270,10 +266,9 @@
         "text #ffffff x1",
         "text #144b49 x1"
       ],
-      "hits": 0.5,
-      "rules": 10,
-      "gates": [],
-      "suggested": 11
+      "hits": 0.375,
+      "rules": 16,
+      "gates": []
     },
     {
       "id": "crates.io",
@@ -283,13 +278,13 @@
       "title": "crates.io: Rust Package Registry",
       "host": "crates.io",
       "onPalette": 1,
-      "bright": 0.00667779632721202,
+      "bright": 0,
       "sampled": 1198,
       "text": 1,
       "textCount": 35,
       "off": [],
-      "hits": 0.12048192771084337,
-      "rules": 166,
+      "hits": 0.12209302325581395,
+      "rules": 172,
       "gates": [
         ":root[data-color-scheme=\"light\"]"
       ]
@@ -323,13 +318,13 @@
       "title": "DeepL AI Platform: Translation, Voice & API",
       "host": "www.deepl.com",
       "onPalette": 1,
-      "bright": 0.016792611251049538,
+      "bright": 0,
       "sampled": 1191,
       "text": 1,
       "textCount": 27,
       "off": [],
-      "hits": 0.14339622641509434,
-      "rules": 265,
+      "hits": 0.14391143911439114,
+      "rules": 271,
       "gates": []
     },
     {
@@ -352,12 +347,12 @@
       "host": "dev.to",
       "onPalette": 1,
       "bright": 0,
-      "sampled": 991,
+      "sampled": 1013,
       "text": 1,
       "textCount": 48,
       "off": [],
-      "hits": 0.125,
-      "rules": 48,
+      "hits": 0.12962962962962962,
+      "rules": 54,
       "gates": [
         "body.dark-theme",
         "body.light-theme"
@@ -376,8 +371,8 @@
       "text": 1,
       "textCount": 61,
       "off": [],
-      "hits": 0.4166666666666667,
-      "rules": 12,
+      "hits": 0.3333333333333333,
+      "rules": 18,
       "gates": [
         "html._theme-default"
       ]
@@ -414,8 +409,8 @@
       "text": 1,
       "textCount": 45,
       "off": [],
-      "hits": 0.06666666666666667,
-      "rules": 60,
+      "hits": 0.07575757575757576,
+      "rules": 66,
       "gates": [
         ":root[data-docs-rs-theme=\"dark\"]",
         ":root[data-docs-rs-theme=\"light\"]"
@@ -437,13 +432,12 @@
         "text #ffffff x8",
         "text #75b6eb x2"
       ],
-      "hits": 0.011834319526627219,
-      "rules": 507,
+      "hits": 0.01364522417153996,
+      "rules": 513,
       "gates": [
         ":root.dark-bg",
         ":root.no-theme"
-      ],
-      "suggested": 8
+      ]
     },
     {
       "id": "ecosia",
@@ -459,7 +453,7 @@
       "title": "Local Timeline | Elk",
       "host": "elk.zone",
       "onPalette": 1,
-      "bright": 0.01381509032943677,
+      "bright": 0,
       "sampled": 941,
       "text": 0.9615384615384616,
       "textCount": 52,
@@ -467,8 +461,8 @@
         "text #4ade80 x1",
         "text #fb7185 x1"
       ],
-      "hits": 0.23076923076923078,
-      "rules": 26,
+      "hits": 0.21875,
+      "rules": 32,
       "gates": [
         ":root.light"
       ]
@@ -492,10 +486,9 @@
         "text #a50000 x2",
         "text #ffffff x1"
       ],
-      "hits": 0.018867924528301886,
-      "rules": 371,
-      "gates": [],
-      "suggested": 12
+      "hits": 0.021220159151193633,
+      "rules": 377,
+      "gates": []
     },
     {
       "id": "freedesktop",
@@ -512,8 +505,8 @@
       "off": [
         "text #ebecf0 x4"
       ],
-      "hits": 0.4117647058823529,
-      "rules": 17,
+      "hits": 0.34782608695652173,
+      "rules": 23,
       "gates": []
     },
     {
@@ -531,8 +524,8 @@
       "off": [
         "text #ffffff x1"
       ],
-      "hits": 0.375,
-      "rules": 8,
+      "hits": 0.2857142857142857,
+      "rules": 14,
       "gates": []
     },
     {
@@ -543,7 +536,7 @@
       "title": "GitHub - catppuccin/userstyles: 🖌 Soothing pastel userstyles · GitHub",
       "host": "github.com",
       "onPalette": 0.9337248322147651,
-      "bright": 0.0041946308724832215,
+      "bright": 0.0016778523489932886,
       "sampled": 1192,
       "text": 0.9393939393939394,
       "textCount": 132,
@@ -553,8 +546,8 @@
         "#ffffff 0%",
         "text #000000 x1"
       ],
-      "hits": 0.05185185185185185,
-      "rules": 135,
+      "hits": 0.05673758865248227,
+      "rules": 141,
       "gates": [
         "[data-color-mode][data-color-mode=\"auto\"][data-dark-theme=\"light\"]",
         "[data-color-mode=\"light\"][data-light-theme=\"light\"], [data-color-mode=\"dark\"][data-dark-th"
@@ -573,8 +566,8 @@
       "text": 1,
       "textCount": 23,
       "off": [],
-      "hits": 0.21153846153846154,
-      "rules": 52,
+      "hits": 0.20689655172413793,
+      "rules": 58,
       "gates": [
         "body.theme-light",
         "body.theme-dark"
@@ -600,8 +593,8 @@
       "text": 1,
       "textCount": 26,
       "off": [],
-      "hits": 0.18518518518518517,
-      "rules": 108,
+      "hits": 0.18421052631578946,
+      "rules": 114,
       "gates": [
         ":root[data-theme=\"dark\"]",
         ":root[data-theme=\"light\"]"
@@ -637,8 +630,8 @@
         "text #ff4747 x1",
         "text #9e9eff x1"
       ],
-      "hits": 0.1,
-      "rules": 80,
+      "hits": 0.10465116279069768,
+      "rules": 86,
       "gates": [
         ":root .light-theme"
       ]
@@ -658,13 +651,13 @@
       "title": "Grabify IP Logger & URL Shortener",
       "host": "grabify.link",
       "onPalette": 1,
-      "bright": 0.06315789473684211,
+      "bright": 0,
       "sampled": 95,
       "text": 1,
       "textCount": 6,
       "off": [],
-      "hits": 0.4421052631578947,
-      "rules": 95,
+      "hits": 0.42574257425742573,
+      "rules": 101,
       "gates": []
     },
     {
@@ -698,13 +691,13 @@
       "title": "Introduction | Hackage",
       "host": "hackage.haskell.org",
       "onPalette": 1,
-      "bright": 0.06197654941373534,
+      "bright": 0,
       "sampled": 1194,
       "text": 1,
       "textCount": 42,
       "off": [],
-      "hits": 0.09302325581395349,
-      "rules": 129,
+      "hits": 0.0962962962962963,
+      "rules": 135,
       "gates": []
     },
     {
@@ -715,13 +708,13 @@
       "title": "Hacker News",
       "host": "news.ycombinator.com",
       "onPalette": 1,
-      "bright": 0.027522935779816515,
+      "bright": 0,
       "sampled": 1199,
       "text": 1,
-      "textCount": 235,
+      "textCount": 233,
       "off": [],
-      "hits": 0.6428571428571429,
-      "rules": 28,
+      "hits": 0.5588235294117647,
+      "rules": 34,
       "gates": []
     },
     {
@@ -741,8 +734,8 @@
         "text #1d72a7 x3",
         "text #f6f8fa x2"
       ],
-      "hits": 0.13333333333333333,
-      "rules": 75,
+      "hits": 0.13580246913580246,
+      "rules": 81,
       "gates": []
     },
     {
@@ -752,17 +745,17 @@
       "status": "themed",
       "title": "Holodex",
       "host": "holodex.net",
-      "onPalette": 0.9761336515513126,
+      "onPalette": 0.9706959706959707,
       "bright": 0,
-      "sampled": 838,
-      "text": 0.6938775510204082,
+      "sampled": 819,
+      "text": 0.7040816326530612,
       "textCount": 98,
       "off": [
-        "text #ffffff x30",
-        "#7c0609 2%"
+        "text #ffffff x29",
+        "#7c0609 3%"
       ],
-      "hits": 0.4166666666666667,
-      "rules": 48,
+      "hits": 0.3888888888888889,
+      "rules": 54,
       "gates": [
         ":root:has(.theme--light)"
       ]
@@ -780,8 +773,8 @@
       "text": 1,
       "textCount": 57,
       "off": [],
-      "hits": 0.7727272727272727,
-      "rules": 22,
+      "hits": 0.6428571428571429,
+      "rules": 28,
       "gates": []
     },
     {
@@ -799,13 +792,13 @@
       "title": "Hoogle",
       "host": "hoogle.haskell.org",
       "onPalette": 1,
-      "bright": 0.03361344537815126,
+      "bright": 0,
       "sampled": 1190,
       "text": 1,
       "textCount": 24,
       "off": [],
-      "hits": 0.40476190476190477,
-      "rules": 42,
+      "hits": 0.375,
+      "rules": 48,
       "gates": []
     },
     {
@@ -816,15 +809,15 @@
       "title": "Hoppscotch • Open source API development ecosystem • Hoppscotch",
       "host": "hoppscotch.io",
       "onPalette": 1,
-      "bright": 0.006785411365564037,
+      "bright": 0,
       "sampled": 1179,
       "text": 0.975609756097561,
       "textCount": 41,
       "off": [
         "text #10b981 x1"
       ],
-      "hits": 0.3125,
-      "rules": 16,
+      "hits": 0.2727272727272727,
+      "rules": 22,
       "gates": [
         ":root.light"
       ]
@@ -842,8 +835,8 @@
       "text": 1,
       "textCount": 30,
       "off": [],
-      "hits": 0.3333333333333333,
-      "rules": 9,
+      "hits": 0.26666666666666666,
+      "rules": 15,
       "gates": []
     },
     {
@@ -854,13 +847,13 @@
       "title": "ichi.moe - Japanese transliteration and dictionary service",
       "host": "ichi.moe",
       "onPalette": 1,
-      "bright": 0.004545454545454545,
+      "bright": 0,
       "sampled": 1100,
       "text": 1,
       "textCount": 20,
       "off": [],
-      "hits": 0.35555555555555557,
-      "rules": 45,
+      "hits": 0.3333333333333333,
+      "rules": 51,
       "gates": []
     },
     {
@@ -878,8 +871,8 @@
       "off": [
         "text #ffffff x2"
       ],
-      "hits": 0,
-      "rules": 3,
+      "hits": 0.1111111111111111,
+      "rules": 9,
       "gates": []
     },
     {
@@ -920,8 +913,8 @@
         "text #ffffff x1",
         "text #4a5df9 x1"
       ],
-      "hits": 0.07575757575757576,
-      "rules": 132,
+      "hits": 0.07971014492753623,
+      "rules": 138,
       "gates": [
         "._aa4c, ._aa4c .x1qjc9v5, ._aa4c .x9f619, ._aa4c .x78zum5, ._aa4c .xdt5ytf, ._aa4c .x1iyjq"
       ]
@@ -939,8 +932,8 @@
       "text": 1,
       "textCount": 14,
       "off": [],
-      "hits": 0.04878048780487805,
-      "rules": 123,
+      "hits": 0.05426356589147287,
+      "rules": 129,
       "gates": []
     },
     {
@@ -961,8 +954,8 @@
       "text": 1,
       "textCount": 32,
       "off": [],
-      "hits": 0.1039426523297491,
-      "rules": 279,
+      "hits": 0.10526315789473684,
+      "rules": 285,
       "gates": []
     },
     {
@@ -973,13 +966,13 @@
       "title": "Practice",
       "host": "www.keybr.com",
       "onPalette": 1,
-      "bright": 0.0017513134851138354,
+      "bright": 0,
       "sampled": 1142,
       "text": 1,
-      "textCount": 209,
+      "textCount": 213,
       "off": [],
-      "hits": 0.3333333333333333,
-      "rules": 9,
+      "hits": 0.26666666666666666,
+      "rules": 15,
       "gates": [
         "html[data-color=\"dark\"]",
         "html[data-color=\"light\"]"
@@ -993,13 +986,13 @@
       "title": "Keyoxide Docs",
       "host": "docs.keyoxide.org",
       "onPalette": 1,
-      "bright": 0.007556675062972292,
+      "bright": 0,
       "sampled": 1191,
       "text": 1,
       "textCount": 84,
       "off": [],
-      "hits": 0.23809523809523808,
-      "rules": 21,
+      "hits": 0.2222222222222222,
+      "rules": 27,
       "gates": []
     },
     {
@@ -1017,8 +1010,8 @@
       "off": [
         "#000000 7%"
       ],
-      "hits": 0.0111731843575419,
-      "rules": 179,
+      "hits": 0.016216216216216217,
+      "rules": 185,
       "gates": []
     },
     {
@@ -1034,8 +1027,8 @@
       "text": 1,
       "textCount": 66,
       "off": [],
-      "hits": 0.1111111111111111,
-      "rules": 72,
+      "hits": 0.11538461538461539,
+      "rules": 78,
       "gates": [
         "html.light",
         "html.dark"
@@ -1057,7 +1050,7 @@
       "onPalette": 0.9958333333333333,
       "bright": 0.0025,
       "sampled": 1200,
-      "text": 0.7625,
+      "text": 0.7375,
       "textCount": 80,
       "off": [
         "text #66d7ba x7",
@@ -1065,11 +1058,11 @@
         "#00bc8c 0%",
         "text #000000 x3",
         "text #ffffff x3",
-        "#e74c3c 0%",
-        "text #00bc8c x1"
+        "text #00bc8c x3",
+        "#e74c3c 0%"
       ],
-      "hits": 0.375,
-      "rules": 8,
+      "hits": 0.2857142857142857,
+      "rules": 14,
       "gates": []
     },
     {
@@ -1099,37 +1092,34 @@
         "text #10b981 x1",
         "text #ffffff x1"
       ],
-      "hits": 0,
-      "rules": 36,
-      "gates": [],
-      "suggested": 9
+      "hits": 0.023809523809523808,
+      "rules": 42,
+      "gates": []
     },
     {
       "id": "linkedin",
       "url": "https://www.linkedin.com/",
       "landed": "https://www.linkedin.com/",
-      "status": "partial",
-      "title": "LinkedIn: Log In or Sign Up",
+      "status": "broken",
+      "title": "Autentificați-vă sau înscrieți-vă | LinkedIn",
       "host": "www.linkedin.com",
-      "onPalette": 0.8601895734597157,
-      "bright": 0.13507109004739337,
-      "sampled": 844,
-      "text": 0.34782608695652173,
-      "textCount": 23,
+      "onPalette": 0,
+      "bright": 0.9912280701754386,
+      "sampled": 912,
+      "text": 0.7777777777777778,
+      "textCount": 27,
       "off": [
-        "#ffffff 14%",
-        "text #ffffff x7",
+        "#ffffff 95%",
+        "#f4f2ee 4%",
+        "#0a66c2 1%",
         "text #0a66c2 x5",
-        "#0a66c2 0%",
-        "text #020202 x2",
-        "text #050505 x1"
+        "text #ffffff x1"
       ],
-      "hits": 0.3,
-      "rules": 10,
+      "hits": 0.25,
+      "rules": 16,
       "gates": [
         ":root.theme--dark, :root.theme--mercado-dark"
-      ],
-      "suggested": 16
+      ]
     },
     {
       "id": "listenbrainz",
@@ -1163,8 +1153,8 @@
       "text": 1,
       "textCount": 197,
       "off": [],
-      "hits": 0.2222222222222222,
-      "rules": 18,
+      "hits": 0.20833333333333334,
+      "rules": 24,
       "gates": [
         "html:has(head > link[rel=\"stylesheet\"][href^=\"/assets/light-\"])",
         "html:has(head > link[rel=\"stylesheet\"][href^=\"/assets/dark-\"])"
@@ -1178,13 +1168,13 @@
       "title": "Explore - Fosstodon",
       "host": "fosstodon.org",
       "onPalette": 1,
-      "bright": 0.013157894736842105,
-      "sampled": 988,
+      "bright": 0,
+      "sampled": 1039,
       "text": 1,
-      "textCount": 37,
+      "textCount": 51,
       "off": [],
-      "hits": 0.3333333333333333,
-      "rules": 12,
+      "hits": 0.2777777777777778,
+      "rules": 18,
       "gates": [
         "[data-color-scheme=\"light\"]"
       ]
@@ -1204,10 +1194,9 @@
       "off": [
         "text #9e9eff x5"
       ],
-      "hits": 0.2222222222222222,
-      "rules": 9,
-      "gates": [],
-      "suggested": 1
+      "hits": 0.2,
+      "rules": 15,
+      "gates": []
     },
     {
       "id": "mdn",
@@ -1222,8 +1211,8 @@
       "text": 1,
       "textCount": 58,
       "off": [],
-      "hits": 0.1111111111111111,
-      "rules": 18,
+      "hits": 0.125,
+      "rules": 24,
       "gates": [
         ".light",
         ".dark"
@@ -1249,8 +1238,8 @@
       "text": 1,
       "textCount": 9,
       "off": [],
-      "hits": 0.09230769230769231,
-      "rules": 65,
+      "hits": 0.09859154929577464,
+      "rules": 71,
       "gates": []
     },
     {
@@ -1266,8 +1255,8 @@
       "text": 1,
       "textCount": 48,
       "off": [],
-      "hits": 0.5074626865671642,
-      "rules": 67,
+      "hits": 0.4794520547945205,
+      "rules": 73,
       "gates": []
     },
     {
@@ -1285,10 +1274,9 @@
       "off": [
         "#00bd3c 81%"
       ],
-      "hits": 0.36363636363636365,
-      "rules": 22,
-      "gates": [],
-      "suggested": 1
+      "hits": 0.32142857142857145,
+      "rules": 28,
+      "gates": []
     },
     {
       "id": "namemc",
@@ -1309,8 +1297,8 @@
       "text": 1,
       "textCount": 49,
       "off": [],
-      "hits": 0.6923076923076923,
-      "rules": 13,
+      "hits": 0.5263157894736842,
+      "rules": 19,
       "gates": []
     },
     {
@@ -1340,8 +1328,8 @@
       "text": 1,
       "textCount": 13,
       "off": [],
-      "hits": 0.2,
-      "rules": 15,
+      "hits": 0.19047619047619047,
+      "rules": 21,
       "gates": [
         ":root[data-theme=\"dark\"]",
         ":root[data-theme=\"light\"]"
@@ -1364,10 +1352,10 @@
       "bright": 0,
       "sampled": 1182,
       "text": 1,
-      "textCount": 0,
+      "textCount": 33,
       "off": [],
-      "hits": 0.5,
-      "rules": 6,
+      "hits": 0.3333333333333333,
+      "rules": 12,
       "gates": [
         ":root[data-theme=\"light\"]"
       ]
@@ -1385,8 +1373,8 @@
       "text": 1,
       "textCount": 25,
       "off": [],
-      "hits": 0.23255813953488372,
-      "rules": 43,
+      "hits": 0.22448979591836735,
+      "rules": 49,
       "gates": []
     },
     {
@@ -1407,8 +1395,8 @@
       "text": 1,
       "textCount": 3,
       "off": [],
-      "hits": 0.13333333333333333,
-      "rules": 30,
+      "hits": 0.1388888888888889,
+      "rules": 36,
       "gates": []
     },
     {
@@ -1427,15 +1415,15 @@
       "onPalette": 0.974937343358396,
       "bright": 0,
       "sampled": 1197,
-      "text": 0.8,
-      "textCount": 20,
+      "text": 0.8787878787878788,
+      "textCount": 33,
       "off": [
         "#016a71 3%",
         "text #ffffff x2",
         "text #4e99a3 x2"
       ],
-      "hits": 0.03888888888888889,
-      "rules": 180,
+      "hits": 0.043010752688172046,
+      "rules": 186,
       "gates": []
     },
     {
@@ -1451,8 +1439,8 @@
       "text": 1,
       "textCount": 3,
       "off": [],
-      "hits": 0.1875,
-      "rules": 16,
+      "hits": 0.18181818181818182,
+      "rules": 22,
       "gates": [
         ":root.is-light"
       ]
@@ -1460,23 +1448,25 @@
     {
       "id": "picrew",
       "url": "https://picrew.me/",
-      "landed": "https://picrew.me/",
-      "status": "partial",
-      "title": "Picrew メンテンナンス中",
+      "landed": "https://picrew.me/en",
+      "status": "themed",
+      "title": "Picrew | The Character Maker & Creator",
       "host": "picrew.me",
-      "onPalette": 1,
-      "bright": 0,
-      "sampled": 1200,
-      "text": 0.5,
-      "textCount": 4,
+      "onPalette": 0.9442379182156134,
+      "bright": 0.055762081784386616,
+      "sampled": 807,
+      "text": 0.84375,
+      "textCount": 32,
       "off": [
+        "#ffbd16 5%",
+        "#ffffff 1%",
+        "text #000000 x3",
         "text #ffffff x1",
-        "text #9e9eff x1"
+        "text #ff597e x1"
       ],
-      "hits": 0.009202453987730062,
-      "rules": 326,
-      "gates": [],
-      "suggested": 2
+      "hits": 0.09064327485380116,
+      "rules": 342,
+      "gates": []
     },
     {
       "id": "pinterest",
@@ -1508,8 +1498,8 @@
       "text": 1,
       "textCount": 0,
       "off": [],
-      "hits": 0.04838709677419355,
-      "rules": 62,
+      "hits": 0.058823529411764705,
+      "rules": 68,
       "gates": []
     },
     {
@@ -1520,13 +1510,13 @@
       "title": "pronouns.cc",
       "host": "pronouns.cc",
       "onPalette": 1,
-      "bright": 0.0042158516020236085,
+      "bright": 0,
       "sampled": 1186,
       "text": 1,
       "textCount": 43,
       "off": [],
-      "hits": 0.125,
-      "rules": 48,
+      "hits": 0.12962962962962962,
+      "rules": 54,
       "gates": [
         ":root[data-bs-theme=\"light\"]"
       ]
@@ -1546,8 +1536,8 @@
       "off": [
         "#ffffff 13%"
       ],
-      "hits": 0.2153846153846154,
-      "rules": 130,
+      "hits": 0.21323529411764705,
+      "rules": 136,
       "gates": [
         "body:not([data-theme=\"dark\"])"
       ]
@@ -1573,10 +1563,9 @@
         "#f9f9f9 23%",
         "#fddd8c 0%"
       ],
-      "hits": 0.17532467532467533,
-      "rules": 154,
-      "gates": [],
-      "suggested": 1
+      "hits": 0.175,
+      "rules": 160,
+      "gates": []
     },
     {
       "id": "pythonanywhere",
@@ -1586,13 +1575,13 @@
       "title": "Host, run, and code Python in the cloud: PythonAnywhere",
       "host": "eu.pythonanywhere.com",
       "onPalette": 1,
-      "bright": 0.059003051881993895,
+      "bright": 0,
       "sampled": 983,
       "text": 1,
       "textCount": 21,
       "off": [],
-      "hits": 0.1596958174904943,
-      "rules": 263,
+      "hits": 0.15985130111524162,
+      "rules": 269,
       "gates": []
     },
     {
@@ -1609,13 +1598,13 @@
       "title": "Sign in",
       "host": "app.raindrop.io",
       "onPalette": 1,
-      "bright": 0.020100502512562814,
+      "bright": 0,
       "sampled": 1194,
       "text": 1,
       "textCount": 8,
       "off": [],
-      "hits": 0.10416666666666667,
-      "rules": 48,
+      "hits": 0.1111111111111111,
+      "rules": 54,
       "gates": [
         "[data-theme=\"day\"], [data-theme=\"sunset\"], [data-theme=\"day\"] [data-theme], [data-theme=\"s",
         "[class^=\"theme-\"][data-index=\"0\"], [class^=\"theme-\"][data-index=\"2\"] > [class^=\"main-\"], [",
@@ -1630,13 +1619,13 @@
       "title": "React",
       "host": "react.dev",
       "onPalette": 1,
-      "bright": 0.007594936708860759,
+      "bright": 0,
       "sampled": 1185,
       "text": 1,
       "textCount": 17,
       "off": [],
-      "hits": 0.18181818181818182,
-      "rules": 220,
+      "hits": 0.18141592920353983,
+      "rules": 226,
       "gates": []
     },
     {
@@ -1652,8 +1641,8 @@
       "text": 1,
       "textCount": 3,
       "off": [],
-      "hits": 0.2222222222222222,
-      "rules": 27,
+      "hits": 0.21212121212121213,
+      "rules": 33,
       "gates": []
     },
     {
@@ -1677,8 +1666,8 @@
         "#423922 0%",
         "text #f5d880 x1"
       ],
-      "hits": 0.5,
-      "rules": 8,
+      "hits": 0.35714285714285715,
+      "rules": 14,
       "gates": [
         ":root[data-theme=\"light\"]"
       ]
@@ -1698,13 +1687,13 @@
       "title": "Scalar — API Documentation, SDKs & Hosted MCP Servers",
       "host": "scalar.com",
       "onPalette": 1,
-      "bright": 0.019524617996604415,
-      "sampled": 1178,
+      "bright": 0,
+      "sampled": 1176,
       "text": 1,
       "textCount": 32,
       "off": [],
-      "hits": 0.4117647058823529,
-      "rules": 17,
+      "hits": 0.5652173913043478,
+      "rules": 23,
       "gates": [
         ".light-mode"
       ]
@@ -1717,13 +1706,13 @@
       "title": "Searchix",
       "host": "searchix.ovh",
       "onPalette": 1,
-      "bright": 0.0016666666666666668,
+      "bright": 0,
       "sampled": 1200,
       "text": 1,
       "textCount": 27,
       "off": [],
-      "hits": 1,
-      "rules": 4,
+      "hits": 0.5,
+      "rules": 10,
       "gates": []
     },
     {
@@ -1743,8 +1732,8 @@
       "onPalette": 0.6612410986775178,
       "bright": 0.002034587995930824,
       "sampled": 983,
-      "text": 0.22580645161290322,
-      "textCount": 62,
+      "text": 0.21311475409836064,
+      "textCount": 61,
       "off": [
         "#451093 32%",
         "text #efeff1 x29",
@@ -1755,10 +1744,9 @@
         "#ffffff 0%",
         "text #000000 x2"
       ],
-      "hits": 0.02,
-      "rules": 50,
-      "gates": [],
-      "suggested": 29
+      "hits": 0.03571428571428571,
+      "rules": 56,
+      "gates": []
     },
     {
       "id": "shinigami-eyes",
@@ -1770,15 +1758,15 @@
       "onPalette": 0.9916839916839917,
       "bright": 0,
       "sampled": 962,
-      "text": 0.6,
-      "textCount": 50,
+      "text": 0.6363636363636364,
+      "textCount": 55,
       "off": [
         "text #eeedf3 x19",
         "#5638cc 1%",
         "text #ffffff x1"
       ],
-      "hits": 0.3333333333333333,
-      "rules": 3,
+      "hits": 0.2222222222222222,
+      "rules": 9,
       "gates": []
     },
     {
@@ -1794,8 +1782,8 @@
       "text": 1,
       "textCount": 3,
       "off": [],
-      "hits": 0.13636363636363635,
-      "rules": 22,
+      "hits": 0.14285714285714285,
+      "rules": 28,
       "gates": [
         ":root[theme=\"light\"], :root[theme=\"light\"] body > main#root *"
       ]
@@ -1813,8 +1801,8 @@
       "text": 1,
       "textCount": 45,
       "off": [],
-      "hits": 0.6666666666666666,
-      "rules": 3,
+      "hits": 0.3333333333333333,
+      "rules": 9,
       "gates": []
     },
     {
@@ -1835,8 +1823,8 @@
         "text #ffffff x14",
         "text #000000 x4"
       ],
-      "hits": 0.24509803921568626,
-      "rules": 102,
+      "hits": 0.28703703703703703,
+      "rules": 108,
       "gates": []
     },
     {
@@ -1850,7 +1838,7 @@
       "bright": 0,
       "sampled": 1181,
       "text": 1,
-      "textCount": 151,
+      "textCount": 150,
       "off": [],
       "hits": 0.10828025477707007,
       "rules": 157,
@@ -1874,16 +1862,16 @@
       "title": "Status Cafe",
       "host": "status.cafe",
       "onPalette": 1,
-      "bright": 0.015873015873015872,
+      "bright": 0,
       "sampled": 1197,
-      "text": 0.96,
-      "textCount": 50,
+      "text": 0.9583333333333334,
+      "textCount": 48,
       "off": [
         "text #006400 x1",
         "text #9e9eff x1"
       ],
-      "hits": 0.3684210526315789,
-      "rules": 19,
+      "hits": 0.32,
+      "rules": 25,
       "gates": [
         ":root input"
       ]
@@ -1904,8 +1892,8 @@
         "#ffffff 5%",
         "text #ffffff x16"
       ],
-      "hits": 0.15384615384615385,
-      "rules": 26,
+      "hits": 0.15625,
+      "rules": 32,
       "gates": []
     },
     {
@@ -1924,16 +1912,12 @@
       "bright": 0,
       "sampled": 1199,
       "text": 1,
-      "textCount": 91,
+      "textCount": 94,
       "off": [],
-      "hits": 0.05128205128205128,
-      "rules": 78,
+      "hits": 0.04819277108433735,
+      "rules": 83,
       "gates": [
         ":root:has(div[data-color-mode=\"dark\"])"
-      ],
-      "eval": [
-        "TabNews\nRele rgb(205, 214, 244) on rgba(0, 0, 0, 0) @16,16 190w",
-        "Recentes rgb(205, 214, 244) on rgba(0, 0, 0, 0) @222,22 62w"
       ]
     },
     {
@@ -1944,15 +1928,15 @@
       "title": "tldraw • very good free whiteboard",
       "host": "www.tldraw.com",
       "onPalette": 0.9991666666666666,
-      "bright": 0.006666666666666667,
+      "bright": 0.0008333333333333334,
       "sampled": 1200,
       "text": 1,
       "textCount": 4,
       "off": [
         "#6ed166 0%"
       ],
-      "hits": 0.046296296296296294,
-      "rules": 324,
+      "hits": 0.048484848484848485,
+      "rules": 330,
       "gates": [
         ".tl-theme__dark",
         ":root:has(.tl-container.tl-theme__dark) .cl-modalContent",
@@ -1974,8 +1958,8 @@
       "off": [
         "text #e6e8ea x2"
       ],
-      "hits": 0.029045643153526972,
-      "rules": 241,
+      "hits": 0.032388663967611336,
+      "rules": 247,
       "gates": []
     },
     {
@@ -1994,8 +1978,8 @@
         "text #f3ecec x3",
         "text #561d22 x1"
       ],
-      "hits": 0.2222222222222222,
-      "rules": 36,
+      "hits": 0.21428571428571427,
+      "rules": 42,
       "gates": []
     },
     {
@@ -2007,12 +1991,12 @@
       "host": "www.twitch.tv",
       "onPalette": 1,
       "bright": 0,
-      "sampled": 984,
+      "sampled": 983,
       "text": 1,
-      "textCount": 66,
+      "textCount": 61,
       "off": [],
-      "hits": 0.03968253968253968,
-      "rules": 378,
+      "hits": 0.041666666666666664,
+      "rules": 384,
       "gates": [
         ".tw-root--theme-light, .tw-root--theme-light .tw-dialog-layer, .tw-root--theme-light [clas"
       ]
@@ -2032,13 +2016,13 @@
       "title": "Agentic Infrastructure - Vercel",
       "host": "vercel.com",
       "onPalette": 1,
-      "bright": 0.0075,
+      "bright": 0,
       "sampled": 1200,
       "text": 1,
       "textCount": 17,
       "off": [],
-      "hits": 0.18181818181818182,
-      "rules": 22,
+      "hits": 0.17857142857142858,
+      "rules": 28,
       "gates": [
         ":root.light-theme"
       ]
@@ -2058,8 +2042,8 @@
       "off": [
         "text #e5e7eb x2"
       ],
-      "hits": 0.08928571428571429,
-      "rules": 112,
+      "hits": 0.09322033898305085,
+      "rules": 118,
       "gates": [
         ":root.light"
       ]
@@ -2082,8 +2066,8 @@
         "text #1967d2 x1",
         "text #ffffff x1"
       ],
-      "hits": 0.6,
-      "rules": 15,
+      "hits": 0.47619047619047616,
+      "rules": 21,
       "gates": []
     },
     {
@@ -2099,8 +2083,8 @@
       "text": 1,
       "textCount": 73,
       "off": [],
-      "hits": 0.17511520737327188,
-      "rules": 217,
+      "hits": 0.17488789237668162,
+      "rules": 223,
       "gates": []
     },
     {
@@ -2121,8 +2105,8 @@
         "#ffffff 0%",
         "text #ffffff x2"
       ],
-      "hits": 0.05865921787709497,
-      "rules": 358,
+      "hits": 0.06043956043956044,
+      "rules": 364,
       "gates": [
         ":root.skin-theme-clientpref-night",
         ":root:has(.central-featured)"
@@ -2147,8 +2131,8 @@
       "text": 1,
       "textCount": 34,
       "off": [],
-      "hits": 0.10282776349614396,
-      "rules": 389,
+      "hits": 0.10152284263959391,
+      "rules": 394,
       "gates": [
         ":root[dark], :root[dark] [dark], :root[dark] [system-icons], :root[dark] [darker-dark-them",
         "html[dark]",
@@ -2163,13 +2147,13 @@
       "title": "Zen Browser",
       "host": "zen-browser.app",
       "onPalette": 1,
-      "bright": 0.02284527518172378,
+      "bright": 0,
       "sampled": 963,
       "text": 1,
       "textCount": 14,
       "off": [],
-      "hits": 0.2222222222222222,
-      "rules": 18,
+      "hits": 0.20833333333333334,
+      "rules": 24,
       "gates": [
         ":root[data-theme=\"light\"], .light"
       ]
