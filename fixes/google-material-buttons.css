@@ -1,0 +1,17 @@
+/* ==OmaWebFix==
+@name Google's filled Material buttons
+@match domain google.com
+@engine reader
+==/OmaWebFix== */
+/* Google's Angular Material apps (Voice, and others) fill their main buttons
+   with the primary color; Dark Reader keeps a colored background dark, so
+   they came out navy. A Catppuccin style puts a main button on the accent
+   with dark text; this does the same. Disabled buttons keep their own look. */
+:is(.mat-mdc-unelevated-button, .mat-mdc-raised-button, .mat-mdc-fab, .mat-mdc-mini-fab, .mdc-button--unelevated, .mdc-button--raised):not([disabled], .mat-mdc-button-disabled, .mdc-button--disabled, .mat-mdc-button-disabled-interactive) {
+  background-color: var(--omaweb-accent) !important;
+  color: var(--omaweb-base) !important;
+}
+:is(.mat-mdc-unelevated-button, .mat-mdc-raised-button, .mat-mdc-fab, .mat-mdc-mini-fab, .mdc-button--unelevated, .mdc-button--raised):not([disabled], .mat-mdc-button-disabled, .mdc-button--disabled, .mat-mdc-button-disabled-interactive) :is(.mdc-button__label, .mat-icon, .mat-mdc-button-touch-target, svg) {
+  color: var(--omaweb-base) !important;
+  fill: currentColor !important;
+}
