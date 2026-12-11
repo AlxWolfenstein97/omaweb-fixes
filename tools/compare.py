@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Side-by-side sheets: each site in its own colors and under every engine.
+
+For each site, one PNG with a labelled panel per variant:
+
+    site light    the site untouched, the browser asking for light
+    site dark     the same, asking for dark (differs where the site has a dark mode)
+    styles        the Catppuccin style alone, no fixes
+    styles+fixes  the style with this repo's fixes
+    reader        OmaWeb's Dark Reader engine alone
+    reader+fixes  the reader with this repo's fixes
+    remap+fixes   the variables remap with this repo's fixes
+    omaweb        what OmaWeb does with the user's settings
+
+Each variant is one run of tools/audit.mjs with the real extension and host
+(AUDIT_WEB), under its own copy of the OmaWeb config with the engines set;
+the user's own config and data are only read. The sheets are the reference
+for picking colors: what the site looked like, and what each engine made of
+it.
+
+    python3 tools/compare.py bing.com voice.google.com
+    python3 tools/compare.py --fixed              # every site a fix names
+    python3 tools/compare.py --variants site-light,reader,omaweb example.com
+
+Options: --out DIR (default reports/compare/<date>), --index FILE (an OmaWeb
+index.json for another theme, e.g. a light one), --host PATH (an
+omaweb-host working copy).
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+HOME = Path.home()
+
+# name: (engines, browser color scheme or None for the theme's)
+VARIANTS = {
+    "site-light": ({"styles": False, "reader": False, "remap": False, "fixes": False}, "light"),
+    "site-dark": ({"styles": False, "reader": False, "remap": False, "fixes": False}, "dark"),
+    "styles": ({"styles": True, "reader": False, "remap": False, "fixes": False}, None),
+    "styles+fixes": ({"styles": True, "reader": False, "remap": False, "fixes": True}, None),
+    "reader": ({"styles": False, "reader": True, "remap": False, "fixes": False}, None),
+    "reader+fixes": ({"styles": False, "reader": True, "remap": False, "fixes": True}, None),
+    "remap+fixes": ({"styles": False, "reader": False, "remap": True, "fixes": True}, None),
+    "omaweb": (None, None),
+}
+
+
+def fixed_sites() -> list[str]:
+    """One site per domain a fix in fixes/ matches."""
+    sites = []
+    for path in sorted((ROOT / "fixes").glob("*.css")):
+        head = path.read_text(encoding="utf-8").split("==/OmaWebFix==")[0]
+        for kind, value in re.findall(r"@match\s+(domain|url|prefix)\s+(\S+)", head):
+            site = value if kind == "domain" else re.sub(r"^https?://", "", value).rstrip("/")
+            if site not in sites:
+                sites.append(site)
+    return sites
+
+
+def config_dir(out: Path, name: str, engines: dict | None) -> Path:
+    """An XDG_CONFIG_HOME with the user's OmaWeb config, engines replaced, and
+    Omarchy's config linked so the theme resolves the same."""
+    home = out / ".cfg" / name
+    (home / "omaweb").mkdir(parents=True, exist_ok=True)
+    src = HOME / ".config" / "omaweb" / "config.json"
+    cfg = json.loads(src.read_text()) if src.exists() else {"version": 1}
+    if engines is not None:
+        cfg["engines"] = engines
+    (home / "omaweb" / "config.json").write_text(json.dumps(cfg, indent=2))
+    link = home / "omarchy"
+    if not link.exists():
+        link.symlink_to(HOME / ".config" / "omarchy")
+    return home
+
+
+def run(out: Path, name: str, sites: list[str], args: argparse.Namespace) -> dict[str, dict]:
+    engines, scheme = VARIANTS[name]
+    env = dict(os.environ, AUDIT_WEB="1", AUDIT_SHOTS="1", AUDIT_OUT=str(out / name),
+               AUDIT_DELAY=str(args.delay), XDG_CONFIG_HOME=str(config_dir(out, name, engines)))
+    if args.host:
+        env["AUDIT_HOST"] = args.host
+    if args.index:
+        env["OMAWEB_INDEX"] = args.index
+    if scheme:
+        env["AUDIT_SCHEME"] = scheme
+    print(f"compare: {name} ({len(sites)} sites)", flush=True)
+    subprocess.run(["node", str(ROOT / "tools" / "audit.mjs"), *sites], env=env, cwd=ROOT,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120 * len(sites) + 60)
+    try:
+        results = json.loads((out / name / "web.json").read_text())["results"]
+    except (OSError, ValueError, KeyError):
+        return {}
+    return {r["site"]: r for r in results}
+
+
+def sheet(out: Path, site: str, names: list[str], found: dict[str, dict[str, dict]]) -> Path | None:
+    from PIL import Image, ImageDraw, ImageFont
+    cols, w, h, bar = 2, 640, 400, 28
+    rows = (len(names) + cols - 1) // cols
+    img = Image.new("RGB", (cols * w, rows * (h + bar)), "#202020")
+    draw = ImageDraw.Draw(img)
+    try:
+        font = ImageFont.truetype("DejaVuSans.ttf", 16)
+    except OSError:
+        font = ImageFont.load_default()
+    any_shot = False
+    for i, name in enumerate(names):
+        x, y = (i % cols) * w, (i // cols) * (h + bar)
+        r = found.get(name, {}).get(site, {})
+        m = r.get("measure") or r
+        # The engine as measured only for "omaweb": the page-side guess
+        # mistakes a site's own constructed sheets for a style.
+        label = name if name != "omaweb" else f"omaweb: {r.get('engine') or 'none'}"
+        if not r:
+            label += " (no result)"
+        if isinstance(m.get("onPalette"), (int, float)):
+            label += f", palette {round(100 * m['onPalette'])}%"
+        draw.text((x + 8, y + 5), label, fill="#ffffff", font=font)
+        shot = out / name / "web" / f"{site}.png"
+        if shot.exists():
+            any_shot = True
+            img.paste(Image.open(shot).convert("RGB").crop((0, 0, 1280, 800)).resize((w, h)), (x, y + bar))
+    if not any_shot:
+        return None
+    path = out / f"{site}.png"
+    img.save(path)
+    return path
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    p.add_argument("sites", nargs="*")
+    p.add_argument("--fixed", action="store_true", help="every site a fix names")
+    p.add_argument("--variants", default=",".join(VARIANTS))
+    p.add_argument("--out")
+    p.add_argument("--index")
+    p.add_argument("--host", default=str(HOME / "Work" / "omaweb" / "bin" / "omaweb-host")
+                   if (HOME / "Work" / "omaweb" / "bin" / "omaweb-host").exists() else None)
+    p.add_argument("--delay", type=int, default=4000)
+    args = p.parse_args()
+    sites = args.sites + (fixed_sites() if args.fixed else [])
+    names = [n for n in args.variants.split(",") if n in VARIANTS]
+    if not sites or not names:
+        p.error("no sites or variants")
+    out = Path(args.out) if args.out else ROOT / "reports" / "compare" / datetime.date.today().isoformat()
+    out.mkdir(parents=True, exist_ok=True)
+    found = {name: run(out, name, sites, args) for name in names}
+    summary = {}
+    for site in sites:
+        path = sheet(out, site, names, found)
+        summary[site] = {n: {k: (found[n].get(site) or {}).get(k) for k in ("status", "engine")}
+                         | {"palette": ((found[n].get(site) or {}).get("measure") or found[n].get(site) or {}).get("onPalette")}
+                         for n in names}
+        print(f"  {site}: {path.name if path else 'no shots'}")
+    (out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

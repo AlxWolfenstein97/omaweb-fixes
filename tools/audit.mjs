@@ -44,7 +44,8 @@ const FIXES = readdirSync(join(ROOT, "fixes")).filter((f) => f.endsWith(".css"))
   return { id: f.slice(0, -4), css, match };
 });
 const date = new Date().toISOString().slice(0, 10);
-const outDir = join(ROOT, "reports", date);
+// AUDIT_OUT: another folder for the report and shots (tools/compare.py).
+const outDir = process.env.AUDIT_OUT || join(ROOT, "reports", date);
 mkdirSync(outDir, { recursive: true });
 
 function pageFor(style) {

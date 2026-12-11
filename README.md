@@ -102,6 +102,17 @@ AUDIT_NO_FIXES=1 node tools/audit.mjs youtube   # without this repo's fixes
 `audit/pages.json` points a style at a better page to check when the front
 page isn't what the style is for (GitHub's logged-out landing page, say).
 
+`tools/compare.py` makes a sheet of screenshots per site: the site in its own
+light and dark colors, then the Catppuccin style, Dark Reader's engine and
+the remap, each with and without this repo's fixes, and what OmaWeb does with
+the user's settings. It's the reference for a fix: what the site looked like,
+and what each engine made of it.
+
+```bash
+python3 tools/compare.py bing.com    # one site
+python3 tools/compare.py --fixed     # every site a fix names (about an hour)
+```
+
 ## The baseline every fix passes
 
 `tools/check.py` runs on every push, and OmaWeb runs the same checks again
