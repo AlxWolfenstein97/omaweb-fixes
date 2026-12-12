@@ -1,0 +1,13 @@
+/* ==OmaWebFix==
+@name Auvik header under the remap
+@match domain auvik.com
+@engine remap
+==/OmaWebFix== */
+/* The header paints its own white, outside the color variables the remap
+   points at theme roles, so it stays a white bar over the themed page. */
+.main-header {
+  background-color: var(--omaweb-mantle) !important;
+}
+.main-header .pr-menu :is(a, span, button) {
+  color: var(--omaweb-text) !important;
+}

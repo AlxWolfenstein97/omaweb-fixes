@@ -28,6 +28,7 @@
 @match domain threads.com
 @match domain ubuntu.com
 @match domain yahoo.com
+@match domain wordpress.org
 @engine reader
 @remap off
 ==/OmaWebFix== */

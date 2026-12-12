@@ -1,0 +1,14 @@
+/* ==OmaWebFix==
+@name WordPress.org front page under Dark Reader
+@match domain wordpress.org
+@engine reader
+==/OmaWebFix== */
+/* The band behind the Design / Build / Extend pictures keeps its light gray
+   (a preset painted with !important), and the labels on it stay dark. The
+   pictures themselves are screenshots of the editor and stay as they are. */
+.has-light-grey-2-background-color {
+  background-color: var(--omaweb-mantle) !important;
+}
+.has-light-grey-2-background-color :is(p, h1, h2, h3, h4, a, strong) {
+  color: var(--omaweb-text) !important;
+}

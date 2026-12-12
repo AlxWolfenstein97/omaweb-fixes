@@ -1,0 +1,23 @@
+/* ==OmaWebFix==
+@name No-IP cards and hostname box
+@match domain noip.com
+@match domain no-ip.com
+@engine reader
+==/OmaWebFix== */
+/* The product cards' pale tint comes from Bootstrap utility classes Dark
+   Reader turns dark, but their titles keep the site's near-black: dark on
+   dark. The hostname box loses its edge on the darkened hero. */
+.bg-secondary_50 {
+  background-color: var(--omaweb-surface0) !important;
+}
+.bg-secondary_50 :is(h1, h2, h3, h4, h5, h6, p, span, a) {
+  color: var(--omaweb-text) !important;
+}
+#host-add-form :is(input, select) {
+  background-color: var(--omaweb-surface0) !important;
+  border-color: var(--omaweb-overlay0) !important;
+  color: var(--omaweb-text) !important;
+}
+#host-add-form input::placeholder {
+  color: var(--omaweb-subtext0) !important;
+}

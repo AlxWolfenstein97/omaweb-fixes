@@ -32,6 +32,14 @@
   background-color: transparent !important;
 }
 
+/* Cookiebot's switches are spans too: the rule above would clear their track. */
+#CybotCookiebotDialog .CybotCookiebotDialogBodyLevelButtonSlider {
+  background-color: var(--omaweb-surface2) !important;
+}
+#CybotCookiebotDialog input:checked + .CybotCookiebotDialogBodyLevelButtonSlider {
+  background-color: var(--omaweb-accent) !important;
+}
+
 #onetrust-banner-sdk a, #onetrust-pc-sdk a, .cky-consent-bar a, #CybotCookiebotDialog a,
 #didomi-host a, #qc-cmp2-ui a, .osano-cm-dialog a, .fc-consent-root a {
   color: var(--omaweb-accent) !important;
