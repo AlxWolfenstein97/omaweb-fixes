@@ -23,7 +23,7 @@
 
 import { spawn } from "node:child_process";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync, rmSync } from "node:fs";
-import { homedir, tmpdir } from "node:os";
+import { homedir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -70,7 +70,10 @@ function pageFor(style) {
 
 // ------------------------------------------------------------------ chromium + CDP
 
-const profile = join(tmpdir(), `omaweb-audit-${process.pid}`);
+// On disk, not in /tmp: /tmp is RAM here, and a profile grows past 1 GB
+// over a run, memory the browsers themselves need.
+const profile = join(process.env.AUDIT_PROFILES || join(homedir(), ".cache", "omaweb-audit"), `profile-${process.pid}`);
+mkdirSync(profile, { recursive: true });
 // AUDIT_WEB runs the real OmaWeb extension and host, as installed on this
 // machine, so a page gets whichever engine OmaWeb would pick for it.
 const WEB = !!process.env.AUDIT_WEB;

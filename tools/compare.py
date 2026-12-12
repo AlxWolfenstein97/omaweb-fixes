@@ -155,6 +155,24 @@ BROWSERS = threading.BoundedSemaphore(4)
 CHUNK = 25  # sites per browser run
 
 
+MIN_FREE_GB = 3.0  # don't start a browser below this much available RAM
+
+
+def wait_for_memory() -> None:
+    """Hold a browser's start until the box has room for it: a heavy page can
+    take a browser past 2 GB, and running out takes the whole session down."""
+    import time
+    while True:
+        try:
+            info = dict(line.split(":", 1) for line in Path("/proc/meminfo").read_text().splitlines())
+            free = int(info["MemAvailable"].split()[0]) / 1024 / 1024
+        except (OSError, KeyError, ValueError):
+            return
+        if free >= MIN_FREE_GB:
+            return
+        time.sleep(5)
+
+
 def run(out: Path, name: str, sites: list[str], args: argparse.Namespace, parts: int = 1) -> dict[str, dict]:
     """One variant over its sites, split across `parts` browsers at once; each
     part writes to its own folder and the parts are merged into out/name."""
@@ -176,6 +194,7 @@ def run(out: Path, name: str, sites: list[str], args: argparse.Namespace, parts:
         pdir = dest / f"part-{k}" if parts > 1 else dest
         try:
             with BROWSERS:
+                wait_for_memory()
                 subprocess.run(["node", str(ROOT / "tools" / "audit.mjs"), *chunks[k]],
                                env=env | {"AUDIT_OUT": str(pdir)}, cwd=ROOT, stdout=subprocess.DEVNULL,
                                stderr=subprocess.DEVNULL, timeout=120 * len(chunks[k]) + 60)
