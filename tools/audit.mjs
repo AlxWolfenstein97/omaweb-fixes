@@ -74,7 +74,9 @@ const profile = join(tmpdir(), `omaweb-audit-${process.pid}`);
 // AUDIT_WEB runs the real OmaWeb extension and host, as installed on this
 // machine, so a page gets whichever engine OmaWeb would pick for it.
 const WEB = !!process.env.AUDIT_WEB;
-const EXT = join(homedir(), ".local/share/omaweb/webext/OmaWeb");
+// A browser with OmaWeb's ExtensionInstallForcelist policy (as on this box)
+// installs the policy's copy under the same ID instead, whatever this names.
+const EXT = join(process.env.XDG_DATA_HOME || join(homedir(), ".local/share"), "omaweb/webext/OmaWeb");
 if (WEB) {
   mkdirSync(join(profile, "NativeMessagingHosts"), { recursive: true });
   const hostJson = join(homedir(), ".config/chromium/NativeMessagingHosts/io.github.alxwolfenstein97.omaweb.json");
