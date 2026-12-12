@@ -30,7 +30,12 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const INDEX = process.env.OMAWEB_INDEX || join(homedir(), ".local/share/omaweb/index.json");
 const DELAY = Number(process.env.AUDIT_DELAY || 4000);
-const BROWSER = process.env.AUDIT_BROWSER || "/usr/bin/chromium";
+// AUDIT_HEADED: the user's real Google Chrome in visible windows (real GPU,
+// fonts, the policy-installed OmaWeb), each run a fresh first-visit profile.
+const HEADED = !!process.env.AUDIT_HEADED;
+const BROWSER = process.env.AUDIT_BROWSER || (HEADED ? "/usr/bin/google-chrome-stable" : "/usr/bin/chromium");
+// AUDIT_SCROLL=N: N more shots, a screen further down each, after the top.
+const SCROLL = Number(process.env.AUDIT_SCROLL || 0);
 const PAGES = JSON.parse(readFileSync(join(ROOT, "audit/pages.json"), "utf8"));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -82,14 +87,16 @@ const WEB = !!process.env.AUDIT_WEB;
 const EXT = join(process.env.XDG_DATA_HOME || join(homedir(), ".local/share"), "omaweb/webext/OmaWeb");
 if (WEB) {
   mkdirSync(join(profile, "NativeMessagingHosts"), { recursive: true });
-  const hostJson = join(homedir(), ".config/chromium/NativeMessagingHosts/io.github.alxwolfenstein97.omaweb.json");
+  const hostJson = join(homedir(), BROWSER.includes("chrome") ? ".config/google-chrome" : ".config/chromium", "NativeMessagingHosts/io.github.alxwolfenstein97.omaweb.json");
   // AUDIT_HOST: another omaweb-host (a working copy) in place of the installed one.
   const manifest = JSON.parse(readFileSync(hostJson, "utf8"));
   if (process.env.AUDIT_HOST) manifest.path = process.env.AUDIT_HOST;
   writeFileSync(join(profile, "NativeMessagingHosts", "io.github.alxwolfenstein97.omaweb.json"), JSON.stringify(manifest));
 }
 const chrome = spawn(BROWSER, [
-  "--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
+  ...(HEADED ? ["--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding",
+                "--disable-background-timer-throttling", "--new-window"] : ["--headless=new"]),
+  "--remote-debugging-port=0", `--user-data-dir=${profile}`,
   "--no-first-run", "--no-default-browser-check",
   ...(WEB ? [`--load-extension=${EXT}`, "--disable-features=DisableLoadExtensionCommandLineSwitch"] : ["--disable-extensions"]),
   "--window-size=1280,900", "--hide-scrollbars", "--mute-audio", "about:blank",
@@ -152,6 +159,9 @@ await send("Page.enable");
 // site's stylesheets and leaves its crude load-time fallback (every element
 // on the page background) in place. A user's tab is visible; so is this one.
 await send("Page.bringToFront");
+// A headed window's size is the tiling's business: the page is 1280x900 all
+// the same, as headless.
+if (HEADED) await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
 await send("Emulation.setFocusEmulationEnabled", { enabled: true });
 // The extension adds CSS with chrome.scripting.insertCSS, which a page's
 // Content-Security-Policy can't block; an inline <style> can be. Match it.
@@ -487,6 +497,11 @@ if (WEB) {
   const sites = want;
   const out = [];
   await sleep(3000);  // the extension's worker and host start up
+  // Policy-installed extensions in a fresh profile open pages of their own
+  // (a sign-in tab): close every page but ours.
+  for (const t of await (await fetch(`http://127.0.0.1:${port}/json`)).json().catch(() => [])) {
+    if (t.type === "page" && t.webSocketDebuggerUrl !== ws.url) await fetch(`http://127.0.0.1:${port}/json/close/${t.id}`).catch(() => {});
+  }
   // AUDIT_COOKIES="name=value@.example.com;...": a site's own setting to
   // test under, like YouTube's dark appearance (PREF=f6=400@.youtube.com).
   for (const spec of (process.env.AUDIT_COOKIES || "").split(";").filter(Boolean)) {
@@ -515,6 +530,13 @@ if (WEB) {
           mkdirSync(join(outDir, "web"), { recursive: true });
           const shot = await send("Page.captureScreenshot", { format: "png" });
           writeFileSync(join(outDir, "web", `${site}.png`), Buffer.from(shot.data, "base64"));
+          for (let k = 1; k <= SCROLL; k++) {
+            const moved = await evaluate(`(() => { const y = scrollY; scrollBy(0, 800); return scrollY !== y; })()`);
+            if (!moved) break;
+            await sleep(1200);  // late content and sticky bars settle
+            const more = await send("Page.captureScreenshot", { format: "png" });
+            writeFileSync(join(outDir, "web", `${site}.s${k}.png`), Buffer.from(more.data, "base64"));
+          }
         }
       }
     } catch (e) { r.status = "error"; r.reason = String(e.message || e).slice(0, 120); }

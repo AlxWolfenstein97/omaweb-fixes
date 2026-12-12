@@ -226,8 +226,12 @@ def run(out: Path, name: str, sites: list[str], args: argparse.Namespace, parts:
 def sheet(out: Path, site: str, names: list[str], found: dict[str, dict[str, dict]]) -> Path | None:
     from PIL import Image, ImageDraw, ImageFont
     cols, w, h, bar = 2, 640, 400, 28
+    # Scroll shots (AUDIT_SCROLL) stack under each panel's top.
+    screens = 1 + max((len(list((out / n / "web").glob(f"{site}.s*.png"))) for n in names
+                       if (out / n / "web").exists()), default=0)
+    ph = h * screens
     rows = (len(names) + cols - 1) // cols
-    img = Image.new("RGB", (cols * w, rows * (h + bar)), "#202020")
+    img = Image.new("RGB", (cols * w, rows * (ph + bar)), "#202020")
     draw = ImageDraw.Draw(img)
     try:
         font = ImageFont.truetype("DejaVuSans.ttf", 16)
@@ -235,7 +239,7 @@ def sheet(out: Path, site: str, names: list[str], found: dict[str, dict[str, dic
         font = ImageFont.load_default()
     any_shot = False
     for i, name in enumerate(names):
-        x, y = (i % cols) * w, (i // cols) * (h + bar)
+        x, y = (i % cols) * w, (i // cols) * (ph + bar)
         r = found.get(name, {}).get(site, {})
         m = r.get("measure") or r
         # The engine as measured only for "omaweb": the page-side guess
@@ -250,6 +254,10 @@ def sheet(out: Path, site: str, names: list[str], found: dict[str, dict[str, dic
         if shot.exists():
             any_shot = True
             img.paste(Image.open(shot).convert("RGB").crop((0, 0, 1280, 800)).resize((w, h)), (x, y + bar))
+            for k in range(1, screens):
+                more = out / name / "web" / f"{site}.s{k}.png"
+                if more.exists():
+                    img.paste(Image.open(more).convert("RGB").crop((0, 0, 1280, 800)).resize((w, h)), (x, y + bar + k * h))
     if not any_shot:
         return None
     path = out / f"{site}.png"
