@@ -1,0 +1,22 @@
+/* ==OmaWebFix==
+@name LinkedIn signed-out pages under Dark Reader
+@match url https://www.linkedin.com/
+@match prefix https://www.linkedin.com/login
+@match prefix https://www.linkedin.com/signup
+@engine reader
+==/OmaWebFix== */
+/* styles-off-pages.css hands these pages to Dark Reader. Its lightened
+   brand color filled the logo's "in" square, where the letters are cut out
+   in white, so the bug read as a blank square: square in blue, letters in
+   the page's base. */
+.inbug .background {
+  fill: var(--omaweb-blue) !important;
+}
+.inbug .bug-text-color {
+  fill: var(--omaweb-base) !important;
+}
+/* The hero illustration sits at z-index -1, under the background Dark
+   Reader paints on its section. */
+[data-test-id="hero__illustration"] {
+  z-index: 0 !important;
+}
