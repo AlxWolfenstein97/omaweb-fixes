@@ -142,6 +142,12 @@ const evaluate = async (expression) => {
 };
 
 await send("Page.enable");
+// Headless tabs report document.visibilityState "hidden", and Dark Reader's
+// engine puts off its real work on hidden pages: it never processes the
+// site's stylesheets and leaves its crude load-time fallback (every element
+// on the page background) in place. A user's tab is visible; so is this one.
+await send("Page.bringToFront");
+await send("Emulation.setFocusEmulationEnabled", { enabled: true });
 // The extension adds CSS with chrome.scripting.insertCSS, which a page's
 // Content-Security-Policy can't block; an inline <style> can be. Match it.
 await send("Page.setBypassCSP", { enabled: true });
