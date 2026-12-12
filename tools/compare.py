@@ -40,8 +40,10 @@ import datetime
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -144,9 +146,18 @@ def config_dir(out: Path, name: str, engines: dict | None) -> Path:
     return home
 
 
-def run(out: Path, name: str, sites: list[str], args: argparse.Namespace) -> dict[str, dict]:
+# Every browser of every variant takes a slot: --jobs is the most headless
+# Chromes alive at once, whatever the split (8 variants each starting their own
+# ran a 16 GB box out of memory).
+BROWSERS = threading.BoundedSemaphore(4)
+CHUNK = 25  # sites per browser run
+
+
+def run(out: Path, name: str, sites: list[str], args: argparse.Namespace, parts: int = 1) -> dict[str, dict]:
+    """One variant over its sites, split across `parts` browsers at once; each
+    part writes to its own folder and the parts are merged into out/name."""
     engines, scheme = VARIANTS[name]
-    env = dict(os.environ, AUDIT_WEB="1", AUDIT_SHOTS="1", AUDIT_OUT=str(out / name),
+    env = dict(os.environ, AUDIT_WEB="1", AUDIT_SHOTS="1",
                AUDIT_DELAY=str(args.delay), XDG_CONFIG_HOME=str(config_dir(out, name, engines)))
     if args.host:
         env["AUDIT_HOST"] = args.host
@@ -154,13 +165,40 @@ def run(out: Path, name: str, sites: list[str], args: argparse.Namespace) -> dic
         env["OMAWEB_INDEX"] = args.index
     if scheme:
         env["AUDIT_SCHEME"] = scheme
-    print(f"compare: {name} ({len(sites)} sites)", flush=True)
-    subprocess.run(["node", str(ROOT / "tools" / "audit.mjs"), *sites], env=env, cwd=ROOT,
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120 * len(sites) + 60)
-    try:
-        results = json.loads((out / name / "web.json").read_text())["results"]
-    except (OSError, ValueError, KeyError):
-        return {}
+    parts = max(1, min(parts, len(sites)))
+    chunks = [sites[k::parts] for k in range(parts)]
+    dest = out / name
+    print(f"compare: {name} ({len(sites)} sites, {parts} run(s))", flush=True)
+
+    def part(k: int) -> list[dict]:
+        pdir = dest / f"part-{k}" if parts > 1 else dest
+        try:
+            with BROWSERS:
+                subprocess.run(["node", str(ROOT / "tools" / "audit.mjs"), *chunks[k]],
+                               env=env | {"AUDIT_OUT": str(pdir)}, cwd=ROOT, stdout=subprocess.DEVNULL,
+                               stderr=subprocess.DEVNULL, timeout=120 * len(chunks[k]) + 60)
+        except subprocess.TimeoutExpired:
+            print(f"compare: {name} part {k} timed out", flush=True)
+        try:
+            return json.loads((pdir / "web.json").read_text())["results"]
+        except (OSError, ValueError, KeyError):
+            return []
+
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=parts) as pool:
+        lists = list(pool.map(part, range(parts)))
+    results = [r for rs in lists for r in rs]
+    if parts > 1:
+        (dest / "web").mkdir(parents=True, exist_ok=True)
+        for k in range(parts):
+            pdir = dest / f"part-{k}"
+            for shot in (pdir / "web").glob("*.png"):
+                shot.replace(dest / "web" / shot.name)
+            shutil.rmtree(pdir, ignore_errors=True)
+        (dest / "web.json").write_text(json.dumps({"results": results}, indent=1) + "\n")
+    missing = len(sites) - len(results)
+    if missing:
+        print(f"compare: {name}: {missing} of {len(sites)} site(s) have no result", flush=True)
     return {r["site"]: r for r in results}
 
 
@@ -211,8 +249,10 @@ def main() -> int:
     p.add_argument("--host", default=str(HOME / "Work" / "omaweb" / "bin" / "omaweb-host")
                    if (HOME / "Work" / "omaweb" / "bin" / "omaweb-host").exists() else None)
     p.add_argument("--delay", type=int, default=4000)
-    p.add_argument("--jobs", type=int, default=4, help="browsers at once (default 4)")
+    p.add_argument("--jobs", type=int, default=4, help="browsers at once, across all variants (default 4)")
     args = p.parse_args()
+    global BROWSERS
+    BROWSERS = threading.BoundedSemaphore(max(1, args.jobs))
     sites = args.sites + (fixed_sites() if args.fixed else [])
     if args.styles:
         sites += [s for s in style_sites() if s not in sites]
@@ -237,8 +277,12 @@ def main() -> int:
         todo = sites if name not in STYLE_ONLY or args.all else [s for s in sites if s in keep]
         shift = (i * len(todo)) // max(1, len(names))
         todo = todo[shift:] + todo[:shift]
-        return name, (run(out, name, todo, args) if todo else {})
-    with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
+        # Each variant is cut into short runs that queue for the --jobs
+        # browser slots, so a slot that frees up takes the next run of any
+        # variant and the long variants don't finish one browser at a time.
+        parts = max(1, -(-len(todo) // CHUNK))
+        return name, (run(out, name, todo, args, parts) if todo else {})
+    with ThreadPoolExecutor(max_workers=len(names)) as pool:
         found = dict(pool.map(one, enumerate(names)))
     summary = {}
     for site in sites:
