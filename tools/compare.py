@@ -83,7 +83,9 @@ def styled(sites: list[str]) -> set[str]:
     index = Index()
     index.load()
     real = [b["matches"] for b in index.blocks if not b.get("fix") and not b.get("overlay")]
-    return {s for s in sites if any(fixes.matches(f"https://{s}/", m) for m in real)}
+    # Most bare domains answer from www., and many styles only name that.
+    return {s for s in sites if any(fixes.matches(u, m) for m in real
+                                    for u in (f"https://{s}/", f"https://www.{s}/"))}
 
 
 def style_sites() -> list[str]:
