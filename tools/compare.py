@@ -247,6 +247,13 @@ def main() -> int:
                          | {"palette": ((found[n].get(site) or {}).get("measure") or found[n].get(site) or {}).get("onPalette")}
                          for n in names}
         print(f"  {site}: {path.name if path else 'no shots'}")
+    # Trust nothing: with every engine off, nothing of OmaWeb's may paint. If
+    # it did, the variant configs didn't reach the host and the run is void.
+    for name in ("site-light", "site-dark"):
+        painted = [s for s, r in (found.get(name) or {}).items() if r.get("engine") in ("reader", "remap")]
+        if painted:
+            print(f"compare: WARNING: {name} has OmaWeb painting on {len(painted)} site(s) "
+                  f"(e.g. {' '.join(painted[:3])}); the engine settings didn't take. Don't trust this run.")
     # The skipped variants rest on styled(): a site it calls unstyled but that
     # OmaWeb painted with a style means the skip hid something (the page-side
     # engine guess can also mistake a site's own constructed sheets for a
