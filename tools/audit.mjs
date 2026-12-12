@@ -88,7 +88,19 @@ const chrome = spawn(BROWSER, [
   "--no-first-run", "--no-default-browser-check",
   ...(WEB ? [`--load-extension=${EXT}`, "--disable-features=DisableLoadExtensionCommandLineSwitch"] : ["--disable-extensions"]),
   "--window-size=1280,900", "--hide-scrollbars", "--mute-audio", "about:blank",
-], { stdio: ["ignore", "ignore", "pipe"] });
+], { stdio: ["ignore", "ignore", "pipe"], detached: true });
+// The profile is ~1.3 GB of RAM-backed /tmp by the end of a run: remove it on
+// every way out, not only the happy paths, or crashed runs pile up in memory.
+// Chrome runs in its own process group so its helpers die with it; otherwise
+// they keep writing cache files into the profile after it is removed.
+process.on("exit", () => {
+  try { process.kill(-chrome.pid, "SIGKILL"); } catch {}
+  const until = Date.now() + 300; while (Date.now() < until) {} // let the kernel reap them
+  rmSync(profile, { recursive: true, force: true });
+});
+for (const sig of ["SIGINT", "SIGTERM", "SIGHUP"]) process.on(sig, () => process.exit(130));
+process.on("uncaughtException", (e) => { console.error(e); process.exit(1); });
+process.on("unhandledRejection", (e) => { console.error(e); process.exit(1); });
 const wsUrl = await new Promise((resolve, reject) => {
   let buf = "";
   chrome.stderr.on("data", (d) => {
