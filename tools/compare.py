@@ -257,7 +257,30 @@ def sheet(out: Path, site: str, names: list[str], found: dict[str, dict[str, dic
     return path
 
 
+def own_scope() -> None:
+    """Run in a systemd scope of our own with a memory cap, unless already in
+    one. The browsers otherwise share the caller's cgroup (a terminal, an
+    agent's shell), and when they eat the memory, systemd-oomd kills that whole
+    group, caller included; at the cap only a browser goes (its sites come
+    back with no result). The cap is 60% of RAM; OMAWEB_COMPARE_SCOPE=off
+    skips this, a number sets the cap in GB."""
+    want = os.environ.get("OMAWEB_COMPARE_SCOPE", "")
+    if want in ("off", "in") or not shutil.which("systemd-run"):
+        return
+    try:
+        total = int(dict(line.split(":", 1) for line in Path("/proc/meminfo").read_text().splitlines())
+                    ["MemTotal"].split()[0]) / 1024 / 1024
+    except (OSError, KeyError, ValueError):
+        return
+    cap = float(want) if want else round(total * 0.6, 1)
+    os.environ["OMAWEB_COMPARE_SCOPE"] = "in"
+    os.execvp("systemd-run", ["systemd-run", "--user", "--scope", "--quiet", "--collect",
+                              "-p", f"MemoryMax={cap}G", "-p", "MemorySwapMax=0",
+                              sys.executable, *sys.argv])
+
+
 def main() -> int:
+    own_scope()
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("sites", nargs="*")
     p.add_argument("--fixed", action="store_true", help="every site a fix names")
