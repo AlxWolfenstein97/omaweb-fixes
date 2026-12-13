@@ -1,4 +1,32 @@
 {
-  "github": {"url": "https://github.com/catppuccin/userstyles"},
-  "anonymous-overflow": {"skip": "ao.vern.cc is a parked domain now; the style's other instances are self-hosted"}
+  "github": {
+    "url": "https://github.com/catppuccin/userstyles"
+  },
+  "anonymous-overflow": {
+    "skip": "ao.vern.cc is a parked domain now; the style's other instances are self-hosted"
+  },
+  "desmos": {
+    "url": "https://www.desmos.com/calculator"
+  },
+  "proton": {
+    "url": "https://account.proton.me/login"
+  },
+  "google": {
+    "url": "https://www.google.com/"
+  },
+  "pinterest": {
+    "url": "https://www.pinterest.com/"
+  },
+  "boringproxy": {
+    "skip": "self-hosted: no public instance"
+  },
+  "openmediavault": {
+    "skip": "self-hosted: no public instance"
+  },
+  "invokeai": {
+    "skip": "runs on localhost: not installed here"
+  },
+  "syncthing": {
+    "skip": "runs on localhost: not installed here"
+  }
 }
