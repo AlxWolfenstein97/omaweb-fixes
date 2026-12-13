@@ -3,7 +3,7 @@
     "url": "https://github.com/catppuccin/userstyles"
   },
   "anonymous-overflow": {
-    "skip": "ao.vern.cc is a parked domain now; the style's other instances are self-hosted"
+    "url": "https://overflow.hostux.net/"
   },
   "desmos": {
     "url": "https://www.desmos.com/calculator"
@@ -18,10 +18,10 @@
     "url": "https://www.pinterest.com/"
   },
   "boringproxy": {
-    "skip": "self-hosted: no public instance"
+    "skip": "self-hosted, and its rule names only boring.example.com: no real install matches it"
   },
   "openmediavault": {
-    "skip": "self-hosted: no public instance"
+    "skip": "self-hosted, and its rule names only openmediavault.example.com: no real install matches it"
   },
   "invokeai": {
     "skip": "runs on localhost: not installed here"
