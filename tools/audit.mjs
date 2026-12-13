@@ -158,6 +158,13 @@ const waitFor = (method, ms) => new Promise((resolve) => {
   listeners.add(l);
   setTimeout(() => { listeners.delete(l); resolve(false); }, ms);
 });
+// A hidden window draws only when asked: if a shot stalls, bring the tab
+// forward and ask once more.
+const capture = () => send("Page.captureScreenshot", { format: "png" }).catch(async () => {
+  await send("Page.bringToFront").catch(() => {});
+  await sleep(1000);
+  return send("Page.captureScreenshot", { format: "png" });
+});
 const evaluate = async (expression) => {
   const r = await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
   if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || "page script failed");
@@ -414,7 +421,7 @@ async function audit(style) {
   }
   // AUDIT_EVAL: an extra expression to run on each page, for digging in.
   if (process.env.AUDIT_EVAL) m.eval = await evaluate(process.env.AUDIT_EVAL).catch((e) => String(e));
-  const shot = await send("Page.captureScreenshot", { format: "png" });
+  const shot = await capture();
   writeFileSync(join(outDir, `${style.id}.png`), Buffer.from(shot.data, "base64"));
   const verdict = m.onPalette >= 0.85 && m.bright < 0.08 && m.text >= 0.6 ? "themed"
     : m.onPalette >= 0.6 && m.bright < 0.25 ? "partial" : "broken";
@@ -559,13 +566,13 @@ if (WEB) {
           : m.onPalette >= 0.6 && m.bright < 0.25 ? "partial" : "broken";
         if (process.env.AUDIT_SHOTS) {
           mkdirSync(join(outDir, "web"), { recursive: true });
-          const shot = await send("Page.captureScreenshot", { format: "png" });
+          const shot = await capture();
           writeFileSync(join(outDir, "web", `${FILE_OF(site)}.png`), Buffer.from(shot.data, "base64"));
           for (let k = 1; k <= SCROLL; k++) {
             const moved = await evaluate(`(() => { const y = scrollY; scrollBy(0, 800); return scrollY !== y; })()`);
             if (!moved) break;
             await sleep(1200);  // late content and sticky bars settle
-            const more = await send("Page.captureScreenshot", { format: "png" });
+            const more = await capture();
             writeFileSync(join(outDir, "web", `${FILE_OF(site)}.s${k}.png`), Buffer.from(more.data, "base64"));
           }
         }
@@ -621,7 +628,7 @@ if (process.env.AUDIT_FAMILY) {
           Object.assign(r, { onPalette: m.onPalette, bright: m.bright, text: m.text, off: m.off });
           r.status = m.onPalette >= 0.85 && m.bright < 0.08 && m.text >= 0.6 ? "themed"
             : m.onPalette >= 0.6 && m.bright < 0.25 ? "partial" : "broken";
-          const shot = await send("Page.captureScreenshot", { format: "png" });
+          const shot = await capture();
           writeFileSync(join(famDir, `${FILE_OF(site)}.png`), Buffer.from(shot.data, "base64"));
         }
       }
