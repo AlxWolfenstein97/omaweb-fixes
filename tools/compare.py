@@ -69,6 +69,12 @@ VARIANTS = {
 STYLE_ONLY = {"styles", "styles+fixes", "reader+fixes", "reader"}
 
 
+def file_of(site: str) -> str:
+    """A site's file name, as tools/audit.mjs writes it: a whole address (a
+    local app, http://127.0.0.1:8384/) without its scheme."""
+    return re.sub(r"^https?://", "", site).rstrip("/").replace("/", "_")
+
+
 def styled(sites: list[str], landed: dict[str, str] | None = None) -> set[str]:
     """The sites a Catppuccin style (not an add-on overlay) claims, by the
     installed OmaWeb's own index: at the bare and www. address, or, given
@@ -87,8 +93,11 @@ def styled(sites: list[str], landed: dict[str, str] | None = None) -> set[str]:
     real = [b["matches"] for b in index.blocks if not b.get("fix") and not b.get("overlay")]
     # Most bare domains answer from www., and many styles only name that.
     landed = landed or {}
-    return {s for s in sites if any(fixes.matches(u, m) for m in real
-                                    for u in (f"https://{s}/", f"https://www.{s}/", *([landed[s]] if landed.get(s) else [])))}
+    def urls(s):
+        if s.startswith("http://"):
+            return [s]
+        return [f"https://{s}/", f"https://www.{s}/", *([landed[s]] if landed.get(s) else [])]
+    return {s for s in sites if any(fixes.matches(u, m) for m in real for u in urls(s))}
 
 
 def style_sites() -> list[str]:
@@ -117,7 +126,8 @@ def style_sites() -> list[str]:
             url = f"https://{domains[0]}/" if domains else next(
                 (m["value"] for m in rules if m["type"] == "prefix" and m["value"].startswith("https://")), None)
         if url:
-            site = re.sub(r"^https?://", "", url).rstrip("/")
+            # Local apps keep their http:// address; the rest is a host.
+            site = url if url.startswith("http://") else re.sub(r"^https?://", "", url).rstrip("/")
             if site not in out:
                 out.append(site)
     return out
@@ -230,7 +240,7 @@ def sheet(out: Path, site: str, names: list[str], found: dict[str, dict[str, dic
     from PIL import Image, ImageDraw, ImageFont
     cols, w, h, bar = 2, 640, 400, 28
     # Scroll shots (AUDIT_SCROLL) stack under each panel's top.
-    screens = 1 + max((len(list((out / n / "web").glob(f"{site}.s*.png"))) for n in names
+    screens = 1 + max((len(list((out / n / "web").glob(f"{file_of(site)}.s*.png"))) for n in names
                        if (out / n / "web").exists()), default=0)
     ph = h * screens
     rows = (len(names) + cols - 1) // cols
@@ -253,17 +263,17 @@ def sheet(out: Path, site: str, names: list[str], found: dict[str, dict[str, dic
         if isinstance(m.get("onPalette"), (int, float)):
             label += f", palette {round(100 * m['onPalette'])}%"
         draw.text((x + 8, y + 5), label, fill="#ffffff", font=font)
-        shot = out / name / "web" / f"{site}.png"
+        shot = out / name / "web" / f"{file_of(site)}.png"
         if shot.exists():
             any_shot = True
             img.paste(Image.open(shot).convert("RGB").crop((0, 0, 1280, 800)).resize((w, h)), (x, y + bar))
             for k in range(1, screens):
-                more = out / name / "web" / f"{site}.s{k}.png"
+                more = out / name / "web" / f"{file_of(site)}.s{k}.png"
                 if more.exists():
                     img.paste(Image.open(more).convert("RGB").crop((0, 0, 1280, 800)).resize((w, h)), (x, y + bar + k * h))
     if not any_shot:
         return None
-    path = out / f"{site}.png"
+    path = out / f"{file_of(site)}.png"
     img.save(path)
     return path
 

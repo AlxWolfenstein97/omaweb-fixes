@@ -24,9 +24,11 @@
     "skip": "self-hosted, and its rule names only openmediavault.example.com: no real install matches it"
   },
   "invokeai": {
-    "skip": "runs on localhost: not installed here"
+    "url": "http://127.0.0.1:9090/",
+    "local": "runs on this machine: install invokeai and start it"
   },
   "syncthing": {
-    "skip": "runs on localhost: not installed here"
+    "url": "http://127.0.0.1:8384/",
+    "local": "runs on this machine: install syncthing and start it"
   }
 }

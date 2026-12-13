@@ -504,6 +504,11 @@ const VARS_REMAP = (pageMode) => {
   return { n: out.length, css: `:root { ${out.join("; ")} }` };
 };
 
+// A site is a host (https://host/), or a whole http(s) address for what runs
+// on this machine (http://127.0.0.1:8384/, Syncthing); its files drop the scheme.
+const URL_OF = (site) => (/^https?:\/\//.test(site) ? site : `https://${site}/`);
+const FILE_OF = (site) => site.replace(/^https?:\/\//, "").replace(/\/+$/, "").replace(/\//g, "_");
+
 // Which engine painted the page, from what each leaves behind.
 const ENGINE = () => document.documentElement.hasAttribute("data-omaweb-page") ? "remap"
   : document.querySelector("style.darkreader, meta[name=darkreader]") ? "reader"
@@ -537,7 +542,7 @@ if (WEB) {
     try {
       // A site gets two minutes, whatever it does.
       await Promise.race([new Promise((_, no) => { deadline = setTimeout(() => no(new Error("site took over 2 minutes")), 120000); }), (async () => {
-      await send("Page.navigate", { url: `https://${site}/` });
+      await send("Page.navigate", { url: URL_OF(site) });
       await waitFor("Page.loadEventFired", 25000);
       await sleep(3500);
       const head = await evaluate(`({ title: document.title, text: (document.body?.innerText || "").slice(0, 600), url: location.href })`);
@@ -555,13 +560,13 @@ if (WEB) {
         if (process.env.AUDIT_SHOTS) {
           mkdirSync(join(outDir, "web"), { recursive: true });
           const shot = await send("Page.captureScreenshot", { format: "png" });
-          writeFileSync(join(outDir, "web", `${site}.png`), Buffer.from(shot.data, "base64"));
+          writeFileSync(join(outDir, "web", `${FILE_OF(site)}.png`), Buffer.from(shot.data, "base64"));
           for (let k = 1; k <= SCROLL; k++) {
             const moved = await evaluate(`(() => { const y = scrollY; scrollBy(0, 800); return scrollY !== y; })()`);
             if (!moved) break;
             await sleep(1200);  // late content and sticky bars settle
             const more = await send("Page.captureScreenshot", { format: "png" });
-            writeFileSync(join(outDir, "web", `${site}.s${k}.png`), Buffer.from(more.data, "base64"));
+            writeFileSync(join(outDir, "web", `${FILE_OF(site)}.s${k}.png`), Buffer.from(more.data, "base64"));
           }
         }
       }
@@ -594,7 +599,7 @@ if (process.env.AUDIT_FAMILY) {
   for (const [i, site] of want.entries()) {
     let r = { site };
     try {
-      await send("Page.navigate", { url: `https://${site}/` });
+      await send("Page.navigate", { url: URL_OF(site) });
       await waitFor("Page.loadEventFired", 25000);
       await sleep(2500);
       const head = await evaluate(`({ title: document.title, text: (document.body?.innerText || "").slice(0, 600) })`);
@@ -617,7 +622,7 @@ if (process.env.AUDIT_FAMILY) {
           r.status = m.onPalette >= 0.85 && m.bright < 0.08 && m.text >= 0.6 ? "themed"
             : m.onPalette >= 0.6 && m.bright < 0.25 ? "partial" : "broken";
           const shot = await send("Page.captureScreenshot", { format: "png" });
-          writeFileSync(join(famDir, `${site}.png`), Buffer.from(shot.data, "base64"));
+          writeFileSync(join(famDir, `${FILE_OF(site)}.png`), Buffer.from(shot.data, "base64"));
         }
       }
     } catch (e) { r.status = "error"; r.reason = String(e.message || e).slice(0, 120); }
