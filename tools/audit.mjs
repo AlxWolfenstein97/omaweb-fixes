@@ -95,7 +95,12 @@ if (WEB) {
 }
 const chrome = spawn(BROWSER, [
   ...(HEADED ? ["--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding",
-                "--disable-background-timer-throttling", "--new-window"] : ["--headless=new"]),
+                "--disable-background-timer-throttling", "--new-window",
+                // A visible Chrome's bubbles and prompts (translate, notifications,
+                // permissions, popups, crash restore) wait for a person.
+                "--disable-notifications", "--deny-permission-prompts", "--block-new-web-contents",
+                "--disable-features=Translate,TranslateUI", "--hide-crash-restore-bubble",
+                "--disable-session-crashed-bubble"] : ["--headless=new"]),
   "--remote-debugging-port=0", `--user-data-dir=${profile}`,
   "--no-first-run", "--no-default-browser-check",
   ...(WEB ? [`--load-extension=${EXT}`, "--disable-features=DisableLoadExtensionCommandLineSwitch"] : ["--disable-extensions"]),
@@ -137,9 +142,12 @@ ws.addEventListener("message", (ev) => {
     msg.error ? reject(new Error(msg.error.message)) : resolve(msg.result);
   } else if (msg.method) for (const l of listeners) l(msg);
 });
-const send = (method, params = {}) => new Promise((resolve, reject) => {
+// Every call has a deadline: a page that never answers (a dialog, a hung
+// renderer) fails its site instead of holding the whole run.
+const send = (method, params = {}, ms = 30000) => new Promise((resolve, reject) => {
   const id = ++nextId;
-  pending.set(id, { resolve, reject });
+  const timer = setTimeout(() => { pending.delete(id); reject(new Error(`${method} timed out`)); }, ms);
+  pending.set(id, { resolve: (v) => { clearTimeout(timer); resolve(v); }, reject: (e) => { clearTimeout(timer); reject(e); } });
   ws.send(JSON.stringify({ id, method, params }));
 });
 const waitFor = (method, ms) => new Promise((resolve) => {
@@ -154,6 +162,11 @@ const evaluate = async (expression) => {
 };
 
 await send("Page.enable");
+// alert(), confirm() and "leave this page?" block the page, and every call
+// after them: answer them.
+listeners.add((msg) => {
+  if (msg.method === "Page.javascriptDialogOpening") send("Page.handleJavaScriptDialog", { accept: true }).catch(() => {});
+});
 // Headless tabs report document.visibilityState "hidden", and Dark Reader's
 // engine puts off its real work on hidden pages: it never processes the
 // site's stylesheets and leaves its crude load-time fallback (every element
@@ -498,10 +511,16 @@ if (WEB) {
   const out = [];
   await sleep(3000);  // the extension's worker and host start up
   // Policy-installed extensions in a fresh profile open pages of their own
-  // (a sign-in tab): close every page but ours.
-  for (const t of await (await fetch(`http://127.0.0.1:${port}/json`)).json().catch(() => [])) {
-    if (t.type === "page" && t.webSocketDebuggerUrl !== ws.url) await fetch(`http://127.0.0.1:${port}/json/close/${t.id}`).catch(() => {});
-  }
+  // (a sign-in tab), and a page can still open windows: close every page but
+  // ours, now and after each site.
+  const strays = async () => {
+    try {
+      for (const t of await (await fetch(`http://127.0.0.1:${port}/json`)).json()) {
+        if (t.type === "page" && t.webSocketDebuggerUrl !== ws.url) await fetch(`http://127.0.0.1:${port}/json/close/${t.id}`).catch(() => {});
+      }
+    } catch {}
+  };
+  await strays();
   // AUDIT_COOKIES="name=value@.example.com;...": a site's own setting to
   // test under, like YouTube's dark appearance (PREF=f6=400@.youtube.com).
   for (const spec of (process.env.AUDIT_COOKIES || "").split(";").filter(Boolean)) {
@@ -511,7 +530,10 @@ if (WEB) {
   }
   for (const [i, site] of sites.entries()) {
     const r = { site };
+    let deadline;
     try {
+      // A site gets two minutes, whatever it does.
+      await Promise.race([new Promise((_, no) => { deadline = setTimeout(() => no(new Error("site took over 2 minutes")), 120000); }), (async () => {
       await send("Page.navigate", { url: `https://${site}/` });
       await waitFor("Page.loadEventFired", 25000);
       await sleep(3500);
@@ -539,7 +561,10 @@ if (WEB) {
           }
         }
       }
+      })()]);
     } catch (e) { r.status = "error"; r.reason = String(e.message || e).slice(0, 120); }
+    clearTimeout(deadline);
+    if (HEADED) await strays();
     out.push(r);
     const pct = (v) => (v == null ? "  -" : String(Math.round(v * 100)).padStart(3) + "%");
     console.log(`${String(i + 1).padStart(3)}/${sites.length} ${r.status.padEnd(8)} ${(r.engine || "").padEnd(7)} ${site.padEnd(26)} palette ${pct(r.onPalette)} bright ${pct(r.bright)} text ${pct(r.text)} ${(r.off || []).slice(0, 2).join(", ")}`);
