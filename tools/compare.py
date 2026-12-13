@@ -63,8 +63,9 @@ VARIANTS = {
 
 
 # Variants that only differ from the others where a Catppuccin style claims
-# the site: without one, "styles" is the site untouched and "reader+fixes"
-# is what OmaWeb does. --all keeps them anyway.
+# the site, a fix names it, or OmaWeb gives it the remap: elsewhere "styles"
+# is the site untouched and "reader+fixes" and "reader" are what OmaWeb does.
+# --all keeps them anyway.
 STYLE_ONLY = {"styles", "styles+fixes", "reader+fixes", "reader"}
 
 
@@ -321,7 +322,11 @@ def main() -> int:
     # nowhere and the host falls back to the default engines.
     out = (Path(args.out) if args.out else ROOT / "reports" / "compare" / datetime.date.today().isoformat()).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    keep = set(sites) if args.all else styled(sites)
+    # A fixed site's "reader" shot (no fixes) is the one that shows whether
+    # its fix is still needed.
+    fixed = {f.split("/")[0] for f in fixed_sites()}
+    keep = set(sites) if args.all else styled(sites) | {
+        s for s in sites if any(s == f or s.endswith("." + f) or f.endswith("." + s) for f in fixed)}
     # Views run side by side (--jobs browsers at once; most of a page's time is
     # waiting for it to settle). Each starts at a different point of the list,
     # so one site isn't loaded by every browser at the same moment.
@@ -348,9 +353,10 @@ def main() -> int:
         landed = {s: r.get("url") for n in ("omaweb", "site-dark", "site-light", "remap+fixes")
                   for s, r in (found.get(n) or {}).items() if r.get("url")}
         rest = [s for s in sites if s not in keep]
-        doubt = sorted(styled(rest, landed) | {s for s in rest if ((found.get("omaweb") or {}).get(s) or {}).get("engine") == "styles"})
+        # A remapped site's "reader" shot shows whether the remap still wins.
+        doubt = sorted(styled(rest, landed) | {s for s in rest if ((found.get("omaweb") or {}).get(s) or {}).get("engine") in ("styles", "remap")})
         if doubt:
-            print(f"compare: {len(doubt)} site(s) redirect to a styled page or were painted by a style; "
+            print(f"compare: {len(doubt)} site(s) redirect to a styled page or were painted by a style or the remap; "
                   f"shooting the style variants for them too: {' '.join(doubt)}", flush=True)
             def extra(name):
                 got = run(out / ".extra", name, doubt, args, max(1, -(-len(doubt) // CHUNK)))
