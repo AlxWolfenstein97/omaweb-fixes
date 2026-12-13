@@ -96,6 +96,9 @@ if (WEB) {
 const chrome = spawn(BROWSER, [
   ...(HEADED ? ["--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding",
                 "--disable-background-timer-throttling", "--new-window",
+                // Its own window class, for a rule that keeps the windows on one
+                // workspace: Omarchy's omaweb-audit rule, workspace 9 silent.
+                "--class=omaweb-audit",
                 // A visible Chrome's bubbles and prompts (translate, notifications,
                 // permissions, popups, crash restore) wait for a person.
                 "--disable-notifications", "--deny-permission-prompts", "--block-new-web-contents",
