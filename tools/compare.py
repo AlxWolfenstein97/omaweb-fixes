@@ -68,9 +68,10 @@ VARIANTS = {
 STYLE_ONLY = {"styles", "styles+fixes", "reader+fixes", "reader"}
 
 
-def styled(sites: list[str]) -> set[str]:
+def styled(sites: list[str], landed: dict[str, str] | None = None) -> set[str]:
     """The sites a Catppuccin style (not an add-on overlay) claims, by the
-    installed OmaWeb's own index."""
+    installed OmaWeb's own index: at the bare and www. address, or, given
+    landed (site: the URL a run ended up at), where the site redirected."""
     lib = HOME / "Work" / "omaweb" / "lib"
     if not lib.exists():
         lib = HOME / ".config/omarchy/plugins/io.github.alxwolfenstein97.omaweb/lib"
@@ -84,8 +85,9 @@ def styled(sites: list[str]) -> set[str]:
     index.load()
     real = [b["matches"] for b in index.blocks if not b.get("fix") and not b.get("overlay")]
     # Most bare domains answer from www., and many styles only name that.
+    landed = landed or {}
     return {s for s in sites if any(fixes.matches(u, m) for m in real
-                                    for u in (f"https://{s}/", f"https://www.{s}/"))}
+                                    for u in (f"https://{s}/", f"https://www.{s}/", *([landed[s]] if landed.get(s) else [])))}
 
 
 def style_sites() -> list[str]:
@@ -336,6 +338,32 @@ def main() -> int:
         return name, (run(out, name, todo, args, parts) if todo else {})
     with ThreadPoolExecutor(max_workers=len(names)) as pool:
         found = dict(pool.map(one, enumerate(names)))
+    # The skip rests on a guess from the address. Check it against what the
+    # run saw: a site that redirected to a styled page, or that OmaWeb painted
+    # with a style, gets the skipped variants after all, in this run. (The
+    # page-side engine guess can mistake a site's own constructed sheets for a
+    # style: those cost a few extra shots, not a missed bug.)
+    doubt: list[str] = []
+    if not args.all and STYLE_ONLY & set(names):
+        landed = {s: r.get("url") for n in ("omaweb", "site-dark", "site-light", "remap+fixes")
+                  for s, r in (found.get(n) or {}).items() if r.get("url")}
+        rest = [s for s in sites if s not in keep]
+        doubt = sorted(styled(rest, landed) | {s for s in rest if ((found.get("omaweb") or {}).get(s) or {}).get("engine") == "styles"})
+        if doubt:
+            print(f"compare: {len(doubt)} site(s) redirect to a styled page or were painted by a style; "
+                  f"shooting the style variants for them too: {' '.join(doubt)}", flush=True)
+            def extra(name):
+                got = run(out / ".extra", name, doubt, args, max(1, -(-len(doubt) // CHUNK)))
+                src = out / ".extra" / name / "web"
+                if src.exists():
+                    (out / name / "web").mkdir(parents=True, exist_ok=True)
+                    for shot in src.glob("*.png"):
+                        shot.replace(out / name / "web" / shot.name)
+                found[name] = (found.get(name) or {}) | got
+                (out / name / "web.json").write_text(json.dumps({"results": list(found[name].values())}, indent=1) + "\n")
+            with ThreadPoolExecutor(max_workers=len(STYLE_ONLY)) as pool:
+                list(pool.map(extra, [n for n in names if n in STYLE_ONLY]))
+            shutil.rmtree(out / ".extra", ignore_errors=True)
     summary = {}
     for site in sites:
         path = sheet(out, site, names, found)
@@ -350,18 +378,8 @@ def main() -> int:
         if painted:
             print(f"compare: WARNING: {name} has OmaWeb painting on {len(painted)} site(s) "
                   f"(e.g. {' '.join(painted[:3])}); the engine settings didn't take. Don't trust this run.")
-    # The skipped variants rest on styled(): a site it calls unstyled but that
-    # OmaWeb painted with a style means the skip hid something (the page-side
-    # engine guess can also mistake a site's own constructed sheets for a
-    # style, so it's a flag to look at, not a verdict).
-    if not args.all:
-        doubt = [s for s in sites if s not in keep
-                 and ((found.get("omaweb") or {}).get(s) or {}).get("engine") == "styles"]
-        if doubt:
-            print(f"compare: {len(doubt)} site(s) painted by a style that styled() missed; "
-                  f"recheck with --all: {' '.join(doubt)}")
-        for s in doubt:
-            summary[s]["doubt"] = "omaweb painted it with a style; the style variants were skipped"
+    for s in doubt:
+        summary[s]["redirected"] = "the address guess skipped the style variants; shot after the run"
     (out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     return 0
 

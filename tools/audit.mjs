@@ -541,6 +541,7 @@ if (WEB) {
       await waitFor("Page.loadEventFired", 25000);
       await sleep(3500);
       const head = await evaluate(`({ title: document.title, text: (document.body?.innerText || "").slice(0, 600), url: location.href })`);
+      r.url = head.url;  // where the site landed: compare checks styles against it
       if (BLOCKED.test(head.title) || BLOCKED.test(head.text) || head.url.startsWith("chrome-error:")) r.status = "blocked";
       else {
         await sleep(2000);  // a style's own check runs after load
