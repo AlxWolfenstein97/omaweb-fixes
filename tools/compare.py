@@ -117,7 +117,8 @@ def style_sites() -> list[str]:
         if not url:
             for m in rules:
                 lead = m["type"] == "regexp" and re.match(r"^\^?https?(?:\??|\[s\]\?)?://((?:[a-z0-9-]|\\?\.)+)", m["value"], re.I)
-                if lead and not re.search(r"[*+?(\[]", lead[1]):
+                # Only a whole host: "homepage\\." leads to nowhere.
+                if lead and not re.search(r"[*+?(\[]", lead[1]) and not lead[1].replace("\\.", ".").endswith("."):
                     url = "https://" + lead[1].replace("\\.", ".") + "/"
                     break
         if not url:
@@ -392,12 +393,33 @@ def main() -> int:
             with ThreadPoolExecutor(max_workers=len(STYLE_ONLY)) as pool:
                 list(pool.map(extra, [n for n in names if n in STYLE_ONLY]))
             shutil.rmtree(out / ".extra", ignore_errors=True)
+    # The page measure reads styles, not pixels: a white canvas or a big light
+    # picture passes it. The top shot of what OmaWeb did says what it looks
+    # like: the share of pixels far off the theme's side (bright on a dark
+    # theme, dark on a light one).
+    index_path = Path(args.index) if args.index else Path(os.environ.get("XDG_DATA_HOME") or HOME / ".local/share") / "omaweb" / "index.json"
+    try:
+        light = json.loads(index_path.read_text())["theme"]["mode"] == "light"
+    except (OSError, ValueError, KeyError):
+        light = False
+    looks = {}
+    if "omaweb" in names:
+        from PIL import Image
+        for site in sites:
+            shot = out / "omaweb" / "web" / f"{file_of(site)}.png"
+            if shot.exists():
+                im = Image.open(shot).convert("L").resize((256, 180))
+                px = list(im.getdata())
+                off = sum(1 for v in px if (v < 60 if light else v > 200)) / len(px)
+                looks[site] = round(off, 3)
     summary = {}
     for site in sites:
         path = sheet(out, site, names, found)
         summary[site] = {n: {k: (found[n].get(site) or {}).get(k) for k in ("status", "engine")}
                          | {"palette": ((found[n].get(site) or {}).get("measure") or found[n].get(site) or {}).get("onPalette")}
                          for n in names}
+        if site in looks:
+            summary[site]["shotOff"] = looks[site]
         print(f"  {site}: {path.name if path else 'no shots'}")
     # Trust nothing: with every engine off, nothing of OmaWeb's may paint. If
     # it did, the variant configs didn't reach the host and the run is void.
@@ -406,6 +428,11 @@ def main() -> int:
         if painted:
             print(f"compare: WARNING: {name} has OmaWeb painting on {len(painted)} site(s) "
                   f"(e.g. {' '.join(painted[:3])}); the engine settings didn't take. Don't trust this run.")
+    seen = [s for s in sites if looks.get(s, 0) > 0.25
+            and ((found.get("omaweb") or {}).get(s) or {}).get("status") == "themed"]
+    if seen:
+        print(f"compare: {len(seen)} site(s) measure as themed but over a quarter of the shot is "
+              f"{'dark' if light else 'bright'} (a canvas, a big picture?): {' '.join(seen)}")
     for s in doubt:
         summary[s]["redirected"] = "the address guess skipped the style variants; shot after the run"
     (out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")

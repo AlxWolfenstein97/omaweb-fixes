@@ -5,6 +5,8 @@
 @match url https://www.linkedin.com/
 @match prefix https://www.linkedin.com/login
 @match prefix https://www.linkedin.com/signup
+@match prefix http://127.0.0.1:9090/
+@match prefix http://localhost:9090/
 @engine reader
 @styles off
 ==/OmaWebFix== */
@@ -12,4 +14,7 @@
    own colors. Formative's style themes the app after sign-in; the login page
    keeps a white panel. LinkedIn's style themes the signed-in app; on the
    signed-out front page it darkens the page under dark text and leaves the
-   banner and header white. Dark Reader's engine paints these pages instead. */
+   banner and header white. InvokeAI's style sets the variables of InvokeAI
+   2 (--root-bg-color and the like), which the current app no longer reads,
+   so it claims the page and changes nothing. Dark Reader's engine paints
+   these pages instead. */

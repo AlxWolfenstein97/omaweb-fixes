@@ -568,12 +568,20 @@ if (WEB) {
           mkdirSync(join(outDir, "web"), { recursive: true });
           const shot = await capture();
           writeFileSync(join(outDir, "web", `${FILE_OF(site)}.png`), Buffer.from(shot.data, "base64"));
-          for (let k = 1; k <= SCROLL; k++) {
+          let k = 1, end = false;
+          for (; k <= SCROLL; k++) {
             const moved = await evaluate(`(() => { const y = scrollY; scrollBy(0, 800); return scrollY !== y; })()`);
-            if (!moved) break;
+            if (!moved) { end = true; break; }
             await sleep(1200);  // late content and sticky bars settle
             const more = await capture();
             writeFileSync(join(outDir, "web", `${FILE_OF(site)}.s${k}.png`), Buffer.from(more.data, "base64"));
+          }
+          // And the bottom, where footers keep their own colors (an endless
+          // feed's bottom is wherever it has loaded to).
+          if (SCROLL && !end && await evaluate(`(() => { const y = scrollY; scrollTo(0, document.documentElement.scrollHeight); return scrollY > y + 400; })()`)) {
+            await sleep(1500);
+            const last = await capture();
+            writeFileSync(join(outDir, "web", `${FILE_OF(site)}.s${k}.png`), Buffer.from(last.data, "base64"));
           }
         }
       }
