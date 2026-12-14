@@ -377,7 +377,9 @@ def main() -> int:
                   for s, r in (found.get(n) or {}).items() if r.get("url")}
         rest = [s for s in sites if s not in keep]
         # A remapped site's "reader" shot shows whether the remap still wins.
-        doubt = sorted(styled(rest, landed) | {s for s in rest if ((found.get("omaweb") or {}).get(s) or {}).get("engine") in ("styles", "remap")})
+        # Any view counts: msn.com's plain shots showed a style claiming the
+        # page while OmaWeb's own view had picked the reader.
+        doubt = sorted(styled(rest, landed) | {s for s in rest for n in found if ((found.get(n) or {}).get(s) or {}).get("engine") in ("styles", "remap")})
         if doubt:
             print(f"compare: {len(doubt)} site(s) redirect to a styled page or were painted by a style or the remap; "
                   f"shooting the style variants for them too: {' '.join(doubt)}", flush=True)
