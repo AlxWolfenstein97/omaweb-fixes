@@ -519,7 +519,7 @@ const FILE_OF = (site) => site.replace(/^https?:\/\//, "").replace(/\/+$/, "").r
 // Which engine painted the page, from what each leaves behind.
 const ENGINE = () => document.documentElement.hasAttribute("data-omaweb-page") ? "remap"
   : document.querySelector("style.darkreader, meta[name=darkreader]") ? "reader"
-  : document.adoptedStyleSheets.length ? "styles" : "none";
+  : document.documentElement.hasAttribute("data-omaweb-styles") ? "styles" : "none";
 
 if (WEB) {
   const sites = want;
