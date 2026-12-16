@@ -1,0 +1,14 @@
+/* ==OmaWebFix==
+@name MEGA text viewer selection
+@match domain mega.nz
+@engine reader
+==/OmaWebFix== */
+/* MEGA's text viewer (CodeMirror) paints a selection with its brand green
+   (--secondary-green), which the reader keeps as a dark green. The accent at
+   30%, as Catppuccin's styles paint a selection. */
+.CodeMirror-focused .CodeMirror-selected,
+.CodeMirror-line::selection,
+.CodeMirror-line > span::selection,
+.CodeMirror-line > span > span::selection {
+  background: rgb(from var(--omaweb-accent) r g b / 0.3) !important;
+}
