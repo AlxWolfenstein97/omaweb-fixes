@@ -1,0 +1,13 @@
+/* ==OmaWebFix==
+@name Suno hero under light themes
+@match domain suno.com
+@engine reader
+==/OmaWebFix== */
+/* Suno's home hero ("Let's make a song") glows on a WebGL canvas, which
+   neither the reader nor a stylesheet can recolor. Suno is dark by design,
+   so under dark themes it fits; under light ones (Dark Reader's "dimmed")
+   it stayed a black box on a light page. Turned over like the page, the
+   black goes light and the glow keeps its hue. */
+html[data-darkreader-scheme="dimmed"] canvas.pointer-events-none.absolute {
+  filter: invert(1) hue-rotate(180deg) !important;
+}

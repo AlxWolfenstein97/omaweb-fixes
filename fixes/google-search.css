@@ -1,0 +1,26 @@
+/* ==OmaWebFix==
+@name Google Search side panel and AI overview
+@match regexp https?://(www[.])?google[.][a-z.]+/search.*
+@engine styles
+==/OmaWebFix== */
+/* With a Google account set to dark, Google serves its dark tokens and the
+   Catppuccin style recolors most of them, but not these; under dark themes
+   they passed as a dark gray, under Latte they were dark blocks.
+   The knowledge panel's cards (ratings, the facts table) and the AI
+   overview's source chips take their background from one token: defined on
+   them, so it wins over Google's own, as surface0. The chips' text was
+   black. */
+.b3puKe, .eD8fgb, .vDOt8c { --aYn2S: var(--omaweb-surface0) !important; }
+.vDOt8c { color: var(--omaweb-text) !important; }
+/* The AI overview's highlighted sentence: Google's dark-mode highlight blue
+   swept in as a half-and-half gradient, with near-white text. The accent at
+   30%, as a selection, keeping the sweep. */
+mark.b6AQX {
+  background-image: linear-gradient(90deg, rgb(from var(--omaweb-accent) r g b / 0.3) 50%, transparent 50%) !important;
+  color: var(--omaweb-text) !important;
+}
+/* The fade over a collapsed AI overview ("Show more") ran through Google's
+   dark gray before the page color: a gray band under Latte. Base all along. */
+.iIXkZe.LrrQLb {
+  background-image: linear-gradient(transparent 0, rgb(from var(--omaweb-base) r g b / 0.9) 52px, var(--omaweb-base) 80px) !important;
+}
