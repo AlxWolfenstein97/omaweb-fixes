@@ -7,6 +7,7 @@
 @match prefix https://www.linkedin.com/signup
 @match prefix http://127.0.0.1:9090/
 @match prefix http://localhost:9090/
+@match domain outlook.live.com
 @engine reader
 @styles off
 ==/OmaWebFix== */
@@ -16,5 +17,8 @@
    signed-out front page it darkens the page under dark text and leaves the
    banner and header white. InvokeAI's style sets the variables of InvokeAI
    2 (--root-bg-color and the like), which the current app no longer reads,
-   so it claims the page and changes nothing. Dark Reader's engine paints
-   these pages instead. */
+   so it claims the page and changes nothing. The Microsoft Word style
+   claims all of live.com, Outlook included, where it paints nothing; each
+   opened mail is a new address, so it was tried again on every click and
+   the reader went off and on (Outlook showed its own light colors for two
+   seconds). Dark Reader's engine paints these pages instead. */
