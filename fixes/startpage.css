@@ -1,0 +1,11 @@
+/* ==OmaWebFix==
+@name Startpage
+@match domain startpage.com
+@engine styles
+==/OmaWebFix== */
+/* The Catppuccin style covers the results pages only. The home page's newer
+   layout keeps Startpage's own near-black hero (rgb(9, 9, 10)) over a
+   gray-black main, so under the style the first screen was off the palette
+   behind the theme's text. Base, as the style paints the page. Class names
+   only: the css-* names beside them are hashes that change. */
+main.home, main.home section.hero { background-color: var(--omaweb-base) !important; }
