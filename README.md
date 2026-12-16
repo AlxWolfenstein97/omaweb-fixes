@@ -40,7 +40,11 @@ html[dark] {
   **`@reader on`** (1.6.1 and later) hands the matched pages to Dark
   Reader's engine while that engine is on, for a site whose style paints
   only part of it (Gmail's leaves an opened mail white); with the reader
-  off, and on older versions, the style stays. Fixes can also paint from **`--omaweb-light-*`** and **`--omaweb-dark-*`**
+  off, and on older versions, the style stays. **`@reader off`** (1.7.13 and later) keeps
+  Dark Reader's engine and the remap off the matched pages, as a site the
+  user keeps unthemed: for a site that ships its own themes and draws them
+  as meant (omarchy.org). Older versions refuse such a fix and paint the
+  site as before. Fixes can also paint from **`--omaweb-light-*`** and **`--omaweb-dark-*`**
 (1.5.7 and later): the theme in its own mode, and a twin OmaWeb makes from it
 in the other, for a site the user set to the opposite mode. Give the plain
 role as the fallback: `var(--omaweb-light-base, var(--omaweb-base))`.
@@ -147,7 +151,7 @@ and stop at the first that fits:
 2. **A pattern.** One fix for a shared tool covers every site using it: a
    consent banner vendor, Google's Material buttons.
 3. **The engine choice for a site.** A header line, no CSS: `@engine reader`
-   with `@styles off` or `@reader on`, `@remap on` or `@remap off`.
+   with `@styles off`, `@reader on` or `@reader off`, `@remap on` or `@remap off`.
 4. **A few selectors** for one thing that's actually wrong, in the theme's
    roles. Never a hand-written theme for a whole site: that's Catppuccin's
    work, in [catppuccin/userstyles](https://github.com/catppuccin/userstyles).

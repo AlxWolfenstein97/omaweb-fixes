@@ -1,12 +1,11 @@
 /* ==OmaWebFix==
-@name Omarchy's site hero
+@name Omarchy's site, in its own themes
 @match domain omarchy.org
-@engine reader
-@canvas on
+@engine any
+@reader off
+@styles off
 ==/OmaWebFix== */
-/* omarchy.org draws its hero (the pixel field behind the wordmark) on a 2D
-   canvas in the colors of the site theme picked with T, which the reader
-   can't reach: with a light site theme under a dark desktop theme the hero
-   stayed light under darkened text. The canvas hook paints it in the
-   theme's roles as it's drawn, its paper on base whichever way the site
-   theme runs. */
+/* omarchy.org ships its own themes, every one Omarchy has, picked with T and
+   drawn as meant, its hero canvas included. Repainting it over whichever one
+   is picked only washes them out: a light one came out dark under a dark
+   desktop theme. OmaWeb 1.7.13 and later leave it to its own picker. */

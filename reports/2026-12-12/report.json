@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-12",
+  "theme": "catppuccin",
+  "mode": "dark",
+  "omaweb": "1.6.0",
+  "build": "ea129b4e736cdf3fad50",
+  "results": [
+    {
+      "id": "github",
+      "url": "https://github.com/catppuccin/userstyles",
+      "landed": "https://github.com/catppuccin/userstyles",
+      "status": "themed",
+      "title": "GitHub - catppuccin/userstyles: 🖌 Soothing pastel userstyles · GitHub",
+      "host": "github.com",
+      "onPalette": 0.9337248322147651,
+      "bright": 0.0016778523489932886,
+      "sampled": 1192,
+      "text": 0.9393939393939394,
+      "textCount": 132,
+      "off": [
+        "#000000 6%",
+        "text #ffffff x7",
+        "#ffffff 0%",
+        "text #000000 x1"
+      ],
+      "hits": 0.05517241379310345,
+      "rules": 145,
+      "gates": [
+        "[data-color-mode][data-color-mode=\"auto\"][data-dark-theme=\"light\"]",
+        "[data-color-mode=\"light\"][data-light-theme=\"light\"], [data-color-mode=\"dark\"][data-dark-th"
+      ]
+    }
+  ]
+}
