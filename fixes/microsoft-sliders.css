@@ -1,0 +1,12 @@
+/* ==OmaWebFix==
+@name Microsoft slider arrow fades
+@match domain microsoft.com
+@engine reader
+==/OmaWebFix== */
+/* Microsoft's product pages (the signed-out outlook.com lands on one) fade
+   a slider's edge under its arrow: a gradient from a variable, white unless
+   a section's theme sets it, which the reader leaves unconverted. A white
+   bar's end on a dark page. The page's base, as the bars they sit on. */
+.ocr-slider .slider__arrow-next, .ocr-slider .slider__arrow-prev {
+  --arrow-background-color: var(--omaweb-base) !important;
+}
