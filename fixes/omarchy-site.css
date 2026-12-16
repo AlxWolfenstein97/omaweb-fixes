@@ -1,0 +1,12 @@
+/* ==OmaWebFix==
+@name Omarchy's site hero
+@match domain omarchy.org
+@engine reader
+@canvas on
+==/OmaWebFix== */
+/* omarchy.org draws its hero (the pixel field behind the wordmark) on a 2D
+   canvas in the colors of the site theme picked with T, which the reader
+   can't reach: with a light site theme under a dark desktop theme the hero
+   stayed light under darkened text. The canvas hook paints it in the
+   theme's roles as it's drawn, its paper on base whichever way the site
+   theme runs. */
