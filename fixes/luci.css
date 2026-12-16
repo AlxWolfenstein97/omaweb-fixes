@@ -55,3 +55,28 @@ html, body { background-color: var(--omaweb-base) !important; }
 /* The login (and every dialog) dims the page behind it with black at 70%:
    gray under light themes. Crust at that strength, as Catppuccin dims. */
 #modal_overlay { background-color: rgb(from var(--omaweb-crust) r g b / 0.7) !important; }
+/* The top bar and its menus keep fixed grays: the bar a #333-#222 gradient
+   with gray links, the menus #333. On mantle with the subtexts, as
+   Catppuccin's styles do a site's navigation; the menus on surface0 with a
+   surface1 hover, the brand on text. */
+header {
+  background-image: none !important;
+  background-color: var(--omaweb-mantle) !important;
+  color: var(--omaweb-subtext1) !important;
+  border-bottom: 1px solid var(--omaweb-surface0) !important;
+}
+header .brand { color: var(--omaweb-text) !important; }
+header .nav > li > a, header .pull-right { color: var(--omaweb-subtext1) !important; }
+header .nav > li > a:hover, header .nav > li.open > a, header .nav > li > a:focus {
+  color: var(--omaweb-text) !important;
+  background-color: var(--omaweb-surface0) !important;
+}
+header .dropdown-menu {
+  background-color: var(--omaweb-surface0) !important;
+  border-color: var(--omaweb-surface1) !important;
+}
+header .dropdown-menu li > a { color: var(--omaweb-subtext1) !important; background-image: none !important; }
+header .dropdown-menu li > a:hover, header .dropdown-menu li > a:focus {
+  color: var(--omaweb-text) !important;
+  background-color: var(--omaweb-surface1) !important;
+}
