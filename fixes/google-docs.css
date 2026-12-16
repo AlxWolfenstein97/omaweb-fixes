@@ -1,0 +1,12 @@
+/* ==OmaWebFix==
+@name Google Docs page
+@match domain docs.google.com
+@engine reader
+@canvas on
+==/OmaWebFix== */
+/* Docs draws the page you write on onto a 2D canvas, which no stylesheet
+   reaches; Dark Reader's own fix inverts it, so the page went black with
+   white text instead of the theme's colors. @canvas on (OmaWeb 1.7.0 and
+   later) recolors it as it's drawn: paper on base, text on text, colors by
+   role. Older OmaWeb keeps Dark Reader's inversion. */
+.kix-page-paginated, .kix-page-content-wrapper { background-color: var(--omaweb-base) !important; }

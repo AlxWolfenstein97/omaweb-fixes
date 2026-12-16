@@ -7,7 +7,7 @@ A fix is plain CSS that only recolors:
 * a header naming the fix, where it applies (@match) and which engine's
   pages it belongs to (@engine styles | remap | reader | any;
   styles fixes also apply on remapped pages), and maybe an engine choice
-  for its pages (@remap on | off, @styles off, @reader on);
+  for its pages (@remap on | off, @styles off, @reader on, @canvas on);
 * no way to load anything: no url(), image-set(), @import or @font-face, so a
   fix can't fetch a file or report which pages you visit;
 * nothing that runs code: no expression(), behavior, -moz-binding or
@@ -86,6 +86,8 @@ def problems(text: str) -> list[str]:
         found.append(f"bad @styles {meta.get('styles')}")
     if meta.get("reader", "on") != "on":
         found.append(f"bad @reader {meta.get('reader')}")
+    if meta.get("canvas", "on") != "on":
+        found.append(f"bad @canvas {meta.get('canvas')}")
     for pattern, label in FORBIDDEN:
         if pattern.search(text):
             found.append(f"uses {label}")
