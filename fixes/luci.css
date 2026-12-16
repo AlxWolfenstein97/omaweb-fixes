@@ -1,0 +1,57 @@
+/* ==OmaWebFix==
+@name OpenWrt LuCI (Bootstrap theme)
+@match regexp https?://[^/]+/cgi-bin/luci.*
+@engine remap
+@remap on
+==/OmaWebFix== */
+/* A router's web interface, at whatever address the router has. No
+   Catppuccin style covers it, and in its dark mode Dark Reader leaves it as
+   it is (a dark page), so it kept OpenWrt's grays and teal. LuCI's Bootstrap
+   theme keeps every color in named variables built from hue, saturation and
+   lightness numbers, which the remap can't read as colors; they're pinned to
+   roles here: backgrounds base, mantle, crust (deeper panels, in light and
+   dark themes alike), text down through the subtexts, borders on the
+   surfaces, primary on the accent, and the states on red, green and yellow
+   with base text, as Catppuccin's styles put text on a color. On body as
+   well: the remap writes its own reading of the few plain ones there. */
+:root, :root[data-darkmode="true"], :root > body {
+  --background-color-high: var(--omaweb-base) !important;
+  --background-color-medium: var(--omaweb-mantle) !important;
+  --background-color-low: var(--omaweb-crust) !important;
+  --text-color-highest: var(--omaweb-text) !important;
+  --text-color-high: var(--omaweb-subtext1) !important;
+  --text-color-medium: var(--omaweb-subtext0) !important;
+  --text-color-low: var(--omaweb-overlay1) !important;
+  --border-color-high: var(--omaweb-surface2) !important;
+  --border-color-medium: var(--omaweb-surface1) !important;
+  --border-color-low: var(--omaweb-surface0) !important;
+  --primary-color-high: var(--omaweb-accent) !important;
+  --primary-color-medium: var(--omaweb-accent) !important;
+  --primary-color-low: var(--omaweb-accent) !important;
+  --on-primary-color: var(--omaweb-base) !important;
+  --error-color-high: var(--omaweb-red) !important;
+  --error-color-medium: var(--omaweb-red) !important;
+  --error-color-low: var(--omaweb-red) !important;
+  --on-error-color: var(--omaweb-base) !important;
+  --success-color-high: var(--omaweb-green) !important;
+  --success-color-medium: var(--omaweb-green) !important;
+  --success-color-low: var(--omaweb-green) !important;
+  --on-success-color: var(--omaweb-base) !important;
+  --warn-color-high: var(--omaweb-yellow) !important;
+  --warn-color-medium: var(--omaweb-yellow) !important;
+  --warn-color-low: var(--omaweb-yellow) !important;
+  --on-warn-color: var(--omaweb-base) !important;
+  --tab-bar-background-color: var(--omaweb-mantle) !important;
+  --tab-inactive-background-color: var(--omaweb-mantle) !important;
+  --tab-inactive-border-color: var(--omaweb-surface0) !important;
+  --tab-inactive-text-color: var(--omaweb-subtext0) !important;
+  --tab-inactive-hover-background-color: var(--omaweb-surface0) !important;
+  --tab-active-background-color: var(--omaweb-base) !important;
+  --tab-active-text-color: var(--omaweb-text) !important;
+  --tab-active-border-color: var(--omaweb-surface1) !important;
+  --default-btn-background: var(--omaweb-surface0) !important;
+}
+html, body { background-color: var(--omaweb-base) !important; }
+/* The login (and every dialog) dims the page behind it with black at 70%:
+   gray under light themes. Crust at that strength, as Catppuccin dims. */
+#modal_overlay { background-color: rgb(from var(--omaweb-crust) r g b / 0.7) !important; }
