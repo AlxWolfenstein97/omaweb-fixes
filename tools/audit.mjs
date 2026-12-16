@@ -42,7 +42,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const index = JSON.parse(readFileSync(INDEX, "utf8"));
 const roles = index.theme.roles;
 const want = process.argv.slice(2);
-const ROLES_CSS = ":root{" + Object.entries({ ...roles, accent: roles.mauve }).map(([k, v]) => `--omaweb-${k}:${v}`).join(";") + "}";
+// The roles as the host hands them to a fix, with each role's icon filter
+// (OmaWeb 1.6.1 and later; an older index has none).
+const chains = index.theme.filters || {};
+const ROLES_CSS = ":root{" + Object.entries({ ...roles, accent: roles.mauve }).map(([k, v]) => `--omaweb-${k}:${v}`)
+  .concat(Object.entries(chains.mauve ? { ...chains, accent: chains.mauve } : chains).map(([k, v]) => `--omaweb-${k}-filter:${v}`))
+  .join(";") + "}";
 const FIXES = readdirSync(join(ROOT, "fixes")).filter((f) => f.endsWith(".css")).map((f) => {
   const css = readFileSync(join(ROOT, "fixes", f), "utf8");
   const match = [...css.matchAll(/^@match (\S+) (\S+)$/gm)].map((m) => ({ type: m[1], value: m[2] }));
@@ -217,31 +222,137 @@ const MEASURE = (rolesJson, dark) => {
   const palette = Object.values(roles).map(hex);
   const over = (c, under) => ({ r: c.r * c.a + under.r * (1 - c.a), g: c.g * c.a + under.g * (1 - c.a), b: c.b * c.a + under.b * (1 - c.a), a: 1 });
   const dist = (a, b) => Math.abs(a.r - b.r) + Math.abs(a.g - b.g) + Math.abs(a.b - b.b);
-  // On palette: a theme role, or a blend of two (Catppuccin mixes and fades).
-  const onPalette = (c) => palette.some((p) => dist(p, c) <= 36) || palette.some((p) => palette.some((q) => {
+  // On palette: a theme role, or a blend the theme makes of them: two of its
+  // gray steps, or a color over one of its surfaces (Catppuccin's tints and
+  // fades). Any two roles would be too many: a plain light gray passed as
+  // yellow mixed into text. Of the colors in the compiled styles, 92.2% are
+  // on the palette this way and 92.5% with any two.
+  const GRAYS = ["crust", "mantle", "base", "surface0", "surface1", "surface2", "overlay0", "overlay1", "overlay2", "subtext0", "subtext1", "text"];
+  const blends = [];
+  for (const a of Object.keys(roles)) for (const b of Object.keys(roles)) {
+    const grayA = GRAYS.includes(a), b9 = GRAYS.indexOf(b);
+    if (grayA ? b9 >= 0 : b9 >= 0 && b9 < 9) blends.push([hex(roles[a]), hex(roles[b])]);
+  }
+  const onPalette = (c) => palette.some((p) => dist(p, c) <= 36) || blends.some(([p, q]) => {
     for (let t = 0.1; t < 1; t += 0.1) if (dist({ r: p.r * t + q.r * (1 - t), g: p.g * t + q.g * (1 - t), b: p.b * t + q.b * (1 - t) }, c) <= 24) return true;
     return false;
-  }));
+  });
   const lum = (c) => (0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b) / 255;
   const key = (c) => "#" + [c.r, c.g, c.b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
   const W = innerWidth, H = innerHeight;
   const MEDIA = new Set(["IMG", "VIDEO", "CANVAS", "SVG", "PICTURE", "IFRAME", "OBJECT", "EMBED"]);
   const canvas = /dark/.test(getComputedStyle(document.documentElement).colorScheme) ? { r: 18, g: 18, b: 18, a: 1 } : { r: 255, g: 255, b: 255, a: 1 };
+  // elementsFromPoint leaves out whatever takes no clicks (pointer-events:
+  // none), and such a layer is painted all the same: Gmail's side-panel
+  // toggle was a white tab the measurement never saw. Note which elements
+  // those are, then let every element be hit for as long as this runs.
+  const passive = new WeakSet();
+  for (const el of document.querySelectorAll("*")) if (getComputedStyle(el).pointerEvents === "none") passive.add(el);
+  const hit = document.createElement("style");
+  hit.textContent = "*{pointer-events:auto!important}";
+  document.documentElement.appendChild(hit);
+  // Opacity fades a whole subtree: a menu hidden by opacity 0 on a parent
+  // isn't painted, whatever its own boxes say.
+  const fades = new WeakMap();
+  const fade = (el) => {
+    if (!el || el.nodeType !== 1) return 1;
+    if (!fades.has(el)) fades.set(el, Number(getComputedStyle(el).opacity) * fade(el.parentElement));
+    return fades.get(el);
+  };
+  // A linear gradient is paint too: Pinterest's near-white fade over a themed
+  // section read as the section under it. This gives its color at a point,
+  // for a gradient stretched over its box (a hero, a fade); tiled, radial and
+  // conic ones are left out, as all gradients were before.
+  const split = (text) => {
+    const out = [];
+    let depth = 0, start = 0;
+    for (let i = 0; i < text.length; i++) {
+      if (text[i] === "(") depth++;
+      else if (text[i] === ")") depth--;
+      else if (text[i] === "," && depth === 0) { out.push(text.slice(start, i).trim()); start = i + 1; }
+    }
+    out.push(text.slice(start).trim());
+    return out;
+  };
+  const gradientAt = (el, st, x, y) => {
+    const m = split(st.backgroundImage)[0].match(/^linear-gradient\((.*)\)$/s);
+    const size = split(st.backgroundSize)[0];
+    if (!m || !["auto", "100% 100%", "cover"].includes(size) || split(st.backgroundAttachment)[0] === "fixed") return null;
+    const r = el.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) return null;
+    const parts = split(m[1]);
+    // The angle runs clockwise from straight up; a corner's depends on the box.
+    let angle = Math.PI;
+    const turn = parts[0].match(/^(-?[\d.]+)(deg|grad|rad|turn)$/);
+    if (turn) {
+      angle = Number(turn[1]) * { deg: Math.PI / 180, grad: Math.PI / 200, rad: 1, turn: 2 * Math.PI }[turn[2]];
+      parts.shift();
+    } else if (parts[0].startsWith("to ")) {
+      const to = parts.shift().slice(3).split(" ");
+      const up = to.includes("top"), down = to.includes("bottom"), left = to.includes("left"), right = to.includes("right");
+      const corner = Math.atan2(r.height, r.width);
+      angle = up && right ? corner : down && right ? Math.PI - corner : down && left ? Math.PI + corner : up && left ? -corner
+        : up ? 0 : right ? Math.PI / 2 : left ? 1.5 * Math.PI : Math.PI;
+    }
+    const length = Math.abs(r.width * Math.sin(angle)) + Math.abs(r.height * Math.cos(angle));
+    const stops = [];
+    for (const part of parts) {
+      const cut = part.lastIndexOf(")") + 1;
+      const color = cut ? parse(part.slice(0, cut)) : null;
+      const at = part.slice(cut).trim().split(/\s+/).filter(Boolean)
+        .map((v) => v.endsWith("%") ? parseFloat(v) / 100 : v.endsWith("px") ? parseFloat(v) / length : NaN);
+      if (!color || at.some(Number.isNaN)) return null;
+      for (const v of at.length ? at : [null]) stops.push({ color, at: v });
+    }
+    if (stops.length < 2) return null;
+    if (stops[0].at == null) stops[0].at = 0;
+    if (stops[stops.length - 1].at == null) stops[stops.length - 1].at = 1;
+    for (let i = 1; i < stops.length; i++) {
+      if (stops[i].at == null) {
+        let j = i;
+        while (stops[j].at == null) j++;
+        const from = stops[i - 1].at, step = (stops[j].at - from) / (j - i + 1);
+        for (let k = i; k < j; k++) stops[k].at = from + step * (k - i + 1);
+      }
+      stops[i].at = Math.max(stops[i].at, stops[i - 1].at);
+    }
+    const t = ((x - r.left - r.width / 2) * Math.sin(angle) - (y - r.top - r.height / 2) * Math.cos(angle)) / length + 0.5;
+    let i = 1;
+    while (i < stops.length - 1 && stops[i].at < t) i++;
+    const a = stops[i - 1], b = stops[i];
+    const k = b.at === a.at ? (t < a.at ? 0 : 1) : Math.min(1, Math.max(0, (t - a.at) / (b.at - a.at)));
+    // Mixed with each color weighed by its alpha, as CSS does.
+    const alpha = a.color.a + (b.color.a - a.color.a) * k;
+    if (alpha <= 0) return { r: 0, g: 0, b: 0, a: 0 };
+    const mix = (ch) => (a.color[ch] * a.color.a * (1 - k) + b.color[ch] * b.color.a * k) / alpha;
+    return { r: mix("r"), g: mix("g"), b: mix("b"), a: alpha };
+  };
+  const clipsText = (st) => /text/.test(st.webkitBackgroundClip || st.backgroundClip || "");
   // What the eye sees at a point: the stack of elements under it, painted
   // from the bottom up, skipping dialog backdrops. A picture on top means
-  // the point is content, not theme, and doesn't count.
+  // the point is content, not theme, and doesn't count; a picture that takes
+  // no clicks is decoration laid over the page (grain, a glow), looked through.
+  // A background clipped to the text paints the letters, not the box.
   const seen = (x, y) => {
     const stack = document.elementsFromPoint(x, y);
     const layers = [];
     for (const el of stack) {
-      if (MEDIA.has(el.tagName.toUpperCase())) { if (!layers.length) return null; break; }
+      if (MEDIA.has(el.tagName.toUpperCase())) { if (passive.has(el)) continue; if (!layers.length) return null; break; }
       const st = getComputedStyle(el);
-      if (st.backgroundImage !== "none" && !/gradient/.test(st.backgroundImage) && !layers.length) return null;
-      const bg = parse(st.backgroundColor);
-      if (bg) bg.a *= Number(st.opacity);
-      if (!bg || bg.a <= 0.02) continue;
       const r = el.getBoundingClientRect();
-      if (bg.a < 0.9 && r.width * r.height > 0.5 * W * H && (st.position === "fixed" || st.position === "absolute")) continue;
+      const scrim = (c) => c.a < 0.9 && r.width * r.height > 0.5 * W * H && (st.position === "fixed" || st.position === "absolute");
+      if (st.backgroundImage !== "none" && !clipsText(st)) {
+        const fill = gradientAt(el, st, x, y);
+        if (fill) fill.a *= fade(el);
+        const solid = fill && fill.a >= 0.99;
+        if (!solid && /url\(/.test(st.backgroundImage) && !layers.length) { if (passive.has(el)) continue; return null; }
+        if (fill && fill.a > 0.02 && !scrim(fill)) layers.push(fill);
+        if (solid) break;
+      }
+      const bg = parse(st.backgroundColor);
+      if (bg) bg.a *= fade(el);
+      if (!bg || bg.a <= 0.02) continue;
+      if (scrim(bg)) continue;
       layers.push(bg);
       if (bg.a >= 0.99) break;
     }
@@ -249,6 +360,7 @@ const MEASURE = (rolesJson, dark) => {
     for (const bg of layers.reverse()) c = over(bg, c);
     return c;
   };
+  try {
   let n = 0, on = 0, bright = 0;
   const off = {};
   for (let gy = 0; gy < 30; gy++) for (let gx = 0; gx < 40; gx++) {
@@ -265,9 +377,19 @@ const MEASURE = (rolesJson, dark) => {
     const r = el.getBoundingClientRect();
     if (r.bottom < 0 || r.top > H || r.right < 0 || r.left > W || r.width < 2) continue;
     const st = getComputedStyle(el);
-    if (st.visibility === "hidden" || st.opacity === "0") continue;
-    const fg = parse(st.color);
-    const under = seen(Math.min(W - 1, Math.max(0, r.left + 2)), Math.min(H - 1, Math.max(0, r.top + r.height / 2)));
+    if (st.visibility === "hidden" || fade(el) < 0.05) continue;
+    const px = Math.min(W - 1, Math.max(0, r.left + 2)), py = Math.min(H - 1, Math.max(0, r.top + r.height / 2));
+    // What paints the letters: the fill color, which wins over color, and
+    // where that is clear, a gradient clipped to the text (Microsoft 365's
+    // headline was black that way, with its color long since the theme's).
+    let fg = parse(st.webkitTextFillColor || st.color);
+    if (fg && fg.a < 0.2) {
+      let host = el;
+      while (host && !clipsText(getComputedStyle(host))) host = host.parentElement;
+      fg = host ? gradientAt(host, getComputedStyle(host), px, py) : null;
+    }
+    if (fg) fg.a *= fade(el);
+    const under = seen(px, py);
     if (!fg || fg.a < 0.2 || !under) continue;
     textN++;
     const c = over(fg, under);
@@ -280,7 +402,59 @@ const MEASURE = (rolesJson, dark) => {
     off: Object.entries(off).sort((a, b) => b[1] - a[1]).slice(0, 8)
       .map(([c, k]) => c.startsWith("text") ? `${c} x${k}` : `${c} ${Math.round((100 * k) / Math.max(1, n))}%`),
   };
+  } finally { hit.remove(); }
 };
+
+// AUDIT_SELFTEST=1: the measurement against pages made for it, where the
+// right answer is known. Run it after any change to MEASURE.
+if (process.env.AUDIT_SELFTEST) {
+  // Catppuccin Mocha, whole: the blends between roles are part of the test.
+  const R = JSON.stringify({ rosewater: "#f5e0dc", flamingo: "#f2cdcd", pink: "#f5c2e7", mauve: "#cba6f7", red: "#f38ba8", maroon: "#eba0ac",
+    peach: "#fab387", yellow: "#f9e2af", green: "#a6e3a1", teal: "#94e2d5", sky: "#89dceb", sapphire: "#74c7ec", blue: "#89b4fa", lavender: "#b4befe",
+    text: "#cdd6f4", subtext1: "#bac2de", subtext0: "#a6adc8", overlay2: "#9399b2", overlay1: "#7f849c", overlay0: "#6c7086",
+    surface2: "#585b70", surface1: "#45475a", surface0: "#313244", base: "#1e1e2e", mantle: "#181825", crust: "#11111b" });
+  const box = (style, inner = "") => `<div style="position:fixed;left:0;top:0;width:50%;height:50%;${style}">${inner}</div>`;
+  const gif = "url(data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==)";
+  const cases = [
+    ["a plain page in the theme", "<p>x</p>", (m) => m.onPalette === 1 && m.sampled === 1200 && m.text === 1],
+    ["a white box over a quarter of it", box("background:#fff"), (m) => m.onPalette === 0.75 && m.bright === 0.25],
+    ["the same box taking no clicks", box("background:#fff;pointer-events:none"), (m) => m.onPalette === 0.75],
+    ["a box in a role taking no clicks", box("background:#313244;pointer-events:none"), (m) => m.onPalette === 1],
+    ["a picture over the whole page taking no clicks", `<div style="position:fixed;inset:0;pointer-events:none;background-image:${gif}"></div>`, (m) => m.onPalette === 1 && m.sampled === 1200],
+    ["a picture that takes clicks is content", `<div style="position:fixed;inset:0;background-image:${gif}"></div>`, (m) => m.sampled === 0],
+    ["a menu hidden by its parent's opacity", `<div style="opacity:0;pointer-events:none">${box("background:#fff")}</div>`, (m) => m.onPalette === 1],
+    ["a box waiting to fade in", `<div style="opacity:0">${box("background:#fff", "<p>x</p>")}</div>`, (m) => m.onPalette === 1 && m.textCount === 0],
+    ["white text", `<p style="color:#fff">x</p>`, (m) => m.text === 0 && m.textCount === 1],
+    ["a plain light gray box", box("background:#d6d6d5"), (m) => m.onPalette === 0.75 && m.bright === 0.25],
+    ["a green tint on a surface", box("background:#546760"), (m) => m.onPalette === 1],
+    ["muted text, between two gray steps", `<p style="color:#8990a8">x</p>`, (m) => m.text === 1 && m.textCount === 1],
+    ["a white fade down the top half", `<div style="position:fixed;inset:0 0 50% 0;background-image:linear-gradient(#ffffff, rgba(255,255,255,0))"></div>`, (m) => m.onPalette > 0.55 && m.onPalette < 0.95 && m.bright > 0.05],
+    ["a fade between two roles", `<div style="position:fixed;inset:0;background-image:linear-gradient(#313244, #1e1e2e)"></div>`, (m) => m.onPalette === 1 && m.sampled === 1200],
+    ["white on the left half, sideways", `<div style="position:fixed;inset:0;background-image:linear-gradient(to right, #ffffff 50%, #1e1e2e 50%)"></div>`, (m) => m.onPalette === 0.5 && m.bright === 0.5],
+    ["white up to the diagonal", `<div style="position:fixed;inset:0;background-image:linear-gradient(to bottom right, #ffffff 50%, #1e1e2e 50%)"></div>`, (m) => m.onPalette === 0.5],
+    ["white on the right, by angle and pixels", `<div style="position:fixed;left:0;top:0;width:400px;height:100%;background-image:linear-gradient(270deg, #ffffff 0px, #ffffff 100px, #1e1e2e 100px)"></div>`, (m) => m.sampled === 1200 && m.onPalette > 0.9 && m.onPalette < 0.95],
+    ["a scrim over a picture is still a picture", `<div style="position:fixed;inset:0;background-image:linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)), ${gif}"></div>`, (m) => m.sampled === 0],
+    ["white gradient text", `<p style="background-image:linear-gradient(#ffffff, #ffffff);background-clip:text;-webkit-background-clip:text;color:#cdd6f4;-webkit-text-fill-color:transparent">x</p>`, (m) => m.text === 0 && m.textCount === 1 && m.onPalette === 1],
+    ["gradient text in the theme's colors", `<p style="background-image:linear-gradient(#cdd6f4, #cba6f7);background-clip:text;-webkit-background-clip:text;color:#000;-webkit-text-fill-color:transparent"><span>x</span></p>`, (m) => m.text === 1 && m.textCount === 1],
+    ["nothing left behind on the page", box("background:#fff;pointer-events:none"), (m, after) => after === "none"],
+  ];
+  let failed = 0;
+  for (const [label, body, right] of cases) {
+    const html = `<!doctype html><html><head><style>html,body{margin:0;height:100%;background:#1e1e2e;color:#cdd6f4}</style></head><body>${body}</body></html>`;
+    await send("Page.navigate", { url: "data:text/html;charset=utf-8," + encodeURIComponent(html) });
+    await waitFor("Page.loadEventFired", 5000);
+    await sleep(200);
+    const m = await evaluate(`(${MEASURE.toString()})(${JSON.stringify(R)}, true)`);
+    const after = await evaluate(`getComputedStyle(document.querySelector("div") || document.body).pointerEvents`);
+    const ok = right(m, after);
+    if (!ok) failed++;
+    console.log(`  ${ok ? "ok  " : "FAIL"} ${label}${ok ? "" : "  " + JSON.stringify({ onPalette: m.onPalette, bright: m.bright, sampled: m.sampled, text: m.text, textCount: m.textCount, off: m.off, after })}`);
+  }
+  console.log(failed ? `measure selftest: ${failed} FAILED` : "measure selftest: ok");
+  ws.close(); chrome.kill(); await sleep(500);
+  rmSync(profile, { recursive: true, force: true });
+  process.exit(failed ? 1 : 0);
+}
 
 // How much of the style still finds its targets: the share of its rules (in
 // media queries that apply now) whose selector matches something on the page.

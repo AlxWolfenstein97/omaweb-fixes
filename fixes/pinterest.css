@@ -1,0 +1,18 @@
+/* ==OmaWebFix==
+@name Pinterest
+@match regexp https?://(www|[a-z]{2})[.]pinterest[.](com([.](au|mx))?|co[.](uk|kr)|at|ca|ch|cl|de|dk|es|fr|ie|it|jp|nz|ph|pt|ru|se)/.*
+@engine styles
+==/OmaWebFix== */
+/* The signed-out front page shares its address with the signed-in feed, so
+   the Catppuccin style paints it too (the same addresses as the style's).
+   The style gives it the theme's text, but four of its sections carry a
+   white background of their own, written inline, and the first a near-white
+   fade on top: light text on white (44% of the first screen off the
+   palette). Base, as the style paints the page itself, and the fade from
+   mantle. */
+div.section[style*="background: rgb(255, 255, 255)"] { background: var(--omaweb-base) !important; }
+div.section div[style*="linear-gradient(rgb(246, 246, 243)"] { background-image: linear-gradient(var(--omaweb-mantle) 0%, transparent 100%) !important; }
+/* Primary buttons (Log in, Join): the style paints them the accent and
+   leaves their label the theme's text, 1.5:1 on Catppuccin. Base, as on the
+   style's other accent surfaces; set on the site's own token. */
+:root { --comp-button-color-text-primary-default: var(--omaweb-base) !important; }

@@ -1,0 +1,44 @@
+/* ==OmaWebFix==
+@name Gmail under the reader
+@match domain mail.google.com
+@engine reader
+@reader on
+==/OmaWebFix== */
+/* Catppuccin's Gmail style has no rules for an opened mail and asks for
+   Gmail's own dark theme. On Gmail's default theme an opened mail stayed a
+   white page with black text (41% of the page on the palette; all of it
+   under Dark Reader's engine with this fix), and the "new" badges on the
+   inbox tabs went blank. @reader on hands Gmail to the reader (OmaWeb 1.6.1
+   and later; before that, and with the reader off, the style stays, with
+   gmail.css).
+
+   The rules put back the roles the Catppuccin style gives Gmail's main
+   parts, by its own selectors where Gmail still has them. Checked logged in
+   (the inbox on nine themes, an opened mail on Catppuccin and Latte), by
+   color only (no mail read). */
+
+/* The page behind everything: mantle, as the style's header and sidebars. */
+.wl { background-color: var(--omaweb-mantle) !important; }
+
+/* Search box: surface1, base while typing, with the style's text colors. */
+form#aso_search_form_anchor { background-color: var(--omaweb-surface1) !important; }
+form#aso_search_form_anchor:focus-within { background-color: var(--omaweb-base) !important; }
+form#aso_search_form_anchor input { color: var(--omaweb-text) !important; }
+form#aso_search_form_anchor input::placeholder { color: var(--omaweb-subtext0) !important; }
+
+/* Compose, Send and the other main buttons: the accent with crust text.
+   .UywwFc-I is Gmail's newer filled button (Search, Remind me), which the
+   style doesn't know yet. */
+.z0 > .L3, .T-I-atl, .UywwFc-I:not(:disabled) { background-color: var(--omaweb-accent) !important; color: var(--omaweb-crust) !important; }
+.UywwFc-I:not(:disabled) .UywwFc-anl { color: var(--omaweb-crust) !important; }
+
+/* The pencil on Compose and the arrow on Send are pictures: crust, like
+   the text beside them. The selectors match Dark Reader's own, which
+   inverts the pencil. */
+.WR .z0 > .L3::before, .WR.anZ .z0 > .L3::before, .T-I-atl > .G-asx { filter: var(--omaweb-crust-filter, none) !important; }
+
+/* Gmail's tonal buttons (Upgrade, Pay bill) came out as the accent on a
+   dark tint of itself, 3:1 on a theme with a strong accent. A surface with
+   text, as gmail.css gives them under the style. */
+.FOBRw-I:not(:disabled) { background-color: var(--omaweb-surface0) !important; }
+.FOBRw-I:not(:disabled) .FOBRw-anl { color: var(--omaweb-text) !important; }

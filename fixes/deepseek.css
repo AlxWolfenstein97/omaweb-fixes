@@ -1,0 +1,10 @@
+/* ==OmaWebFix==
+@name DeepSeek
+@match domain chat.deepseek.com
+@engine styles
+==/OmaWebFix== */
+/* The Catppuccin style turns DeepSeek's main buttons (Log in, Accept all
+   cookies) into the accent and leaves their label white: 2:1 on a pastel
+   accent. Base text, as Catppuccin's styles put text on the accent. Checked
+   on the sign-in page only. */
+.ds-button--primary.ds-button--filled { color: var(--omaweb-base) !important; }

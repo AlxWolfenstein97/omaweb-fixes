@@ -1,0 +1,11 @@
+/* ==OmaWebFix==
+@name Claude
+@match domain claude.ai
+@engine styles
+==/OmaWebFix== */
+/* The composer's placeholder ("Reply", "How can I help you today?") takes
+   its color from a newer token the Catppuccin style doesn't set yet, so it
+   kept Claude's own see-through white or black and vanished whenever
+   Claude's light or dark setting and the theme's differed. Subtext0, as the
+   style gives every other placeholder. */
+:root.cds-root, :root .cds-root { --cds-text-placeholder: var(--omaweb-subtext0) !important; }

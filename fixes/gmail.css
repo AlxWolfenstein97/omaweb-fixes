@@ -4,7 +4,11 @@
 @engine styles
 ==/OmaWebFix== */
 /* Gmail's 2026 layout put new white panels over the ones the Catppuccin
-   style colors. Checked logged in, by color only (no mail read). */
+   style colors. Checked logged in, by color only (no mail read).
+
+   From OmaWeb 1.6.1 the reader paints Gmail instead (gmail-reader.css says
+   why). This fix still applies wherever the style does: on older versions,
+   and with the reader switched off. */
 
 /* The page behind everything (Catppuccin puts the page on mantle). */
 .wl { background-color: var(--omaweb-mantle) !important; }
@@ -17,5 +21,22 @@ form#aso_search_form_anchor { background-color: var(--omaweb-surface0) !importan
 form#aso_search_form_anchor:focus-within { background-color: var(--omaweb-surface1) !important; }
 form#aso_search_form_anchor input { color: var(--omaweb-text) !important; }
 
-/* The new pill button beside Compose. */
-.bzc-Uw-LV-Zr > button { background-color: var(--omaweb-surface0) !important; color: var(--omaweb-text) !important; }
+/* Gmail's newer buttons, which the style doesn't know. A filled one (Search,
+   Remind me) goes on the accent with crust text, like the style's own main
+   buttons; a tonal one (Upgrade, Pay bill) is a surface with text. Their
+   labels carry their own color, which left Upgrade dark on dark. */
+.UywwFc-I:not(:disabled) { background-color: var(--omaweb-accent) !important; color: var(--omaweb-crust) !important; }
+.UywwFc-I:not(:disabled) .UywwFc-anl { color: var(--omaweb-crust) !important; }
+.FOBRw-I:not(:disabled) { background-color: var(--omaweb-surface0) !important; }
+.FOBRw-I:not(:disabled) .FOBRw-anl { color: var(--omaweb-text) !important; }
+
+/* Inbox tabs: the style's icon filter now lands on a tab's whole label,
+   which turned the "new" badge into a blank pill. The label keeps the
+   style's text color, the badge its own colors; the line under the label
+   was dark gray on its own. */
+.aAy > .aKw { filter: none !important; }
+.aAy .aKs { color: var(--omaweb-subtext0) !important; }
+
+/* The side panel's toggle in the bottom corner stayed a white tab. */
+.aT5-aOt-I-JX-atM { background-color: var(--omaweb-surface0) !important; }
+.aT5-aOt-I-JX-Jw svg { fill: var(--omaweb-text) !important; }
