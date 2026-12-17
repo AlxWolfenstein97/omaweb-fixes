@@ -1,0 +1,55 @@
+#!/bin/bash
+# The full compare run: every list, every view, the active theme and Catppuccin
+# Latte, with scroll shots. About ten hours on four browsers.
+#
+#   tools/final-run.sh            # reports/compare/<date>-dark and -latte
+#   tools/final-run.sh mytag      # reports/compare/mytag-dark and -latte
+#
+# Sites: the page each Catppuccin style is for, every site a fix names, and
+# runs/*.txt (survey, distros, and mine.txt when present). The active theme
+# runs against the installed OmaWeb; Latte against a copy built from it in
+# reports/compare/latte-data. Syncthing and the InvokeAI test copy are
+# started for their local pages when they're installed, and stopped after
+# if this script started them.
+set -u
+cd "$(dirname "$0")/.." || exit 1
+TAG=${1:-$(date +%F)}
+R=reports/compare
+L=$PWD/$R/latte-data
+DATA=${XDG_DATA_HOME:-$HOME/.local/share}/omaweb
+export AUDIT_HEADED=${AUDIT_HEADED:-1} AUDIT_SCROLL=${AUDIT_SCROLL:-2}
+step() { echo "$(date +%H:%M) $1"; }
+list() { for f in "$@"; do [ -f "$f" ] && grep -v '^\s*\(#\|$\)' "$f"; done; }
+mkdir -p "$R"
+
+SITES=$(list runs/survey.txt runs/distros.txt runs/mine.txt | awk '!seen[$0]++')
+
+# Local apps with a Catppuccin style: their pages are only there while they run.
+started=""
+if systemctl --user cat syncthing.service >/dev/null 2>&1 && ! systemctl --user is-active -q syncthing; then
+  systemctl --user start syncthing && started="$started syncthing"
+fi
+INVOKE=$HOME/.cache/omaweb-invokeai
+if [ -x "$INVOKE/.venv/bin/invokeai-web" ] && ! curl -s -o /dev/null http://127.0.0.1:9090/; then
+  (cd "$INVOKE" && exec .venv/bin/invokeai-web --root "$PWD/root" > run.log 2>&1) &
+  started="$started invokeai"
+  for _ in $(seq 60); do curl -s -o /dev/null http://127.0.0.1:9090/ && break; sleep 2; done
+fi
+
+# The Latte copy: the installed build and fixes, compiled for Catppuccin Latte.
+LATTE=/usr/share/omarchy/themes/catppuccin-latte
+step "building the Latte copy"
+rm -rf "$L" && mkdir -p "$L/omaweb" || exit 1
+cp -r "$DATA/webext" "$DATA/fixes" "$L/omaweb/" && ln -s "$DATA/less" "$L/omaweb/less"
+XDG_DATA_HOME=$L OMAWEB_THEME_DIR=$LATTE OMAWEB_THEME_NAME=catppuccin-latte omaweb apply --no-fetch | tail -1
+
+step "start dark"
+python3 tools/compare.py --all --jobs 4 --styles --fixed --out "$R/$TAG-dark" $SITES > "$R/$TAG-dark.log" 2>&1
+step "start latte"
+XDG_DATA_HOME=$L python3 tools/compare.py --all --jobs 4 \
+  --variants styles,styles+fixes,reader,reader+fixes,remap+fixes,omaweb \
+  --index "$L/omaweb/index.json" --styles --fixed --out "$R/$TAG-latte" $SITES > "$R/$TAG-latte.log" 2>&1
+
+case $started in *syncthing*) systemctl --user stop syncthing ;; esac
+case $started in *invokeai*) pkill -f "omaweb-invokeai/.venv/bin/invokeai-web" ;; esac
+step done

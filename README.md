@@ -126,6 +126,15 @@ python3 tools/compare.py bing.com    # one site
 python3 tools/compare.py --fixed     # every site a fix names (about an hour)
 ```
 
+`tools/final-run.sh` is the full run before a release: every style's page,
+every site a fix names and the lists in `runs/` (the survey of popular sites,
+Linux distributions and Windows mods, and `mine.txt` when it's there), each in
+every view, under the active theme and again under Catppuccin Latte, with
+shots further down each page. It builds the Latte copy itself and starts
+Syncthing and the InvokeAI test copy for their local pages. About ten hours.
+`runs/blocked.txt` lists the survey sites a headless browser can't reach
+(bot checks, logins, regions); those get checked by hand.
+
 ## The baseline every fix passes
 
 `tools/check.py` runs on every push, and OmaWeb runs the same checks again
