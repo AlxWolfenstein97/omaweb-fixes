@@ -41,5 +41,6 @@ gumroad.com
 https://schneegans.de/windows/unattend-generator/
 wiki.cachyos.org
 https://wiki.cachyos.org/installation/installation_prepare/
-https://gitlab.com/gitlab-org/gitlab-runner
+https://gitlab.com/risingprismtv/single-gpu-passthrough
+https://gitlab.com/risingprismtv/single-gpu-passthrough/-/wikis/home
 https://gitlab.com/gitlab-org/gitlab/-/wikis/home
