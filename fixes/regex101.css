@@ -1,0 +1,25 @@
+/* ==OmaWebFix==
+@name regex101 text colors
+@match domain regex101.com
+@engine styles
+==/OmaWebFix== */
+/* regex101 colors its text from a set of --color-text-* variables, and the
+   Catppuccin style sets only --color-text: the header, the title, tooltips,
+   quieter lines, links and the match/warning/error words kept the site's own
+   grays, blue, green and orange. Each goes to its role. */
+:root, html, body {
+  --color-text: var(--omaweb-text) !important;
+  --color-text-light: var(--omaweb-text) !important;
+  --color-text-tooltip: var(--omaweb-text) !important;
+  --color-text-secondary: var(--omaweb-subtext1) !important;
+  --color-text-dimmed: var(--omaweb-subtext0) !important;
+  --color-text-dark: var(--omaweb-base) !important;
+  --color-text-on-danger: var(--omaweb-base) !important;
+  --color-text-action: var(--omaweb-accent) !important;
+  --color-text-action-hover: var(--omaweb-accent) !important;
+  --color-text-action-pressed: var(--omaweb-accent) !important;
+  --color-text-error: var(--omaweb-red) !important;
+  --color-text-warning: var(--omaweb-peach) !important;
+  --color-text-success: var(--omaweb-green) !important;
+  --color-text-pro: var(--omaweb-yellow) !important;
+}

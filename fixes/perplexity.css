@@ -1,0 +1,10 @@
+/* ==OmaWebFix==
+@name Perplexity text
+@match domain perplexity.ai
+@engine styles
+==/OmaWebFix== */
+/* Perplexity's dark mode draws its whole text scale from --odin-dark-1000
+   (primary, and 65% and 50% of it for the quieter lines), which the
+   Catppuccin style leaves at the site's own #dbdee3. In its dark mode only:
+   its light mode uses the same variable for text on dark surfaces. */
+[data-color-scheme="dark"], .dark { --odin-dark-1000: var(--omaweb-text) !important; }
