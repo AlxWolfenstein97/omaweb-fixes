@@ -35,3 +35,6 @@ doukutsu.rs
 back-ups.me
 squid-board.org
 suno.com
+play.google.com
+ko-fi.com
+gumroad.com
