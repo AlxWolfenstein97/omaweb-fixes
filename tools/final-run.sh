@@ -10,7 +10,7 @@
 # runs against the installed OmaWeb; Latte against a copy built from it in
 # reports/compare/latte-data. Syncthing and the InvokeAI test copy are
 # started for their local pages when they're installed, and stopped after
-# if this script started them.
+# if this script started them. On a new box run tools/local-apps.sh first.
 set -u
 cd "$(dirname "$0")/.." || exit 1
 TAG=${1:-$(date +%F)}

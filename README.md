@@ -133,7 +133,15 @@ every view, under the active theme and again under Catppuccin Latte, with
 shots further down each page. It builds the Latte copy itself and starts
 Syncthing and the InvokeAI test copy for their local pages. About ten hours.
 `runs/blocked.txt` lists the survey sites a headless browser can't reach
-(bot checks, logins, regions); those get checked by hand.
+(bot checks, logins, regions); those get checked by hand. On a new box, run
+`tools/local-apps.sh` once first: it installs Syncthing and a test copy of
+InvokeAI (CPU only, no models, about 3 GB) for those local pages.
+
+The lists in `runs/` are plain text, one site per line, and nothing but the
+run reads them: OmaWeb itself takes only `fixes/*.css` from this repository,
+so adding a site there changes nothing for anyone's browser. Names on the
+lists are as the sites give them. Windows mods are there because people
+look at them; a list naming one isn't an endorsement.
 
 ## The baseline every fix passes
 
