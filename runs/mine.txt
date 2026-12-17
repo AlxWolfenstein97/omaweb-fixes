@@ -1,0 +1,37 @@
+# Sites the user checks by hand too: their own, regional, local (the
+# router's LuCI), Omarchy's own, and recent additions.
+ryoku.dev
+mainstreamos.org
+etcher.io
+rufus.ie
+ventoy.net
+target.com
+espn.com
+costco.com
+spiegel.de
+vg.no
+svt.se
+nu.nl
+cbc.ca
+bbc.co.uk
+archlinux.org
+noctalia.dev
+omarchy.org
+https://omarchy.org/themes
+https://omarchy.org/plugins
+https://omarchy.org/manual/
+https://learn.omacom.io/2/the-omarchy-manual
+http://192.168.1.1/cgi-bin/luci/
+https://www.microsoft.com/en-us/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook
+hcs64.com
+moddb.com
+thekinsie.com
+doomworld.com
+itch.io
+begrimed.com
+metroidconstruction.com
+forum.metroidconstruction.com
+doukutsu.rs
+back-ups.me
+squid-board.org
+suno.com
