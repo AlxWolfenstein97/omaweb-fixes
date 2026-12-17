@@ -24,3 +24,9 @@ mark.b6AQX {
 .iIXkZe.LrrQLb {
   background-image: linear-gradient(transparent 0, rgb(from var(--omaweb-base) r g b / 0.9) 52px, var(--omaweb-base) 80px) !important;
 }
+/* The left rail on results (Google's logo and the new-chat pencil) is drawn
+   in a fixed dark gray (.PnNbc), with its icons set light to match: on a
+   light theme it stayed a dark strip down the page. */
+.Lrx7Fc.PnNbc { background-color: var(--omaweb-mantle) !important; }
+.Lrx7Fc.PnNbc button, .Lrx7Fc.PnNbc button * { color: var(--omaweb-subtext1) !important; }
+.Lrx7Fc.PnNbc button svg, .Lrx7Fc.PnNbc button svg *:not([fill="none"]) { fill: currentColor !important; }
