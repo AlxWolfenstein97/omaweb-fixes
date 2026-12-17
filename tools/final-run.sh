@@ -4,6 +4,7 @@
 #
 #   tools/final-run.sh            # reports/compare/<date>-dark and -latte
 #   tools/final-run.sh mytag      # reports/compare/mytag-dark and -latte
+#   tools/final-run.sh mytag latte  # only one half: dark or latte
 #
 # Sites: the page each Catppuccin style is for, every site a fix names, and
 # runs/*.txt (survey, distros, and mine.txt when present). The active theme
@@ -14,6 +15,7 @@
 set -u
 cd "$(dirname "$0")/.." || exit 1
 TAG=${1:-$(date +%F)}
+ONLY=${2:-}
 R=reports/compare
 L=$PWD/$R/latte-data
 DATA=${XDG_DATA_HOME:-$HOME/.local/share}/omaweb
@@ -40,15 +42,25 @@ fi
 LATTE=/usr/share/omarchy/themes/catppuccin-latte
 step "building the Latte copy"
 rm -rf "$L" && mkdir -p "$L/omaweb" || exit 1
-cp -r "$DATA/webext" "$DATA/fixes" "$L/omaweb/" && ln -s "$DATA/less" "$L/omaweb/less"
+# Everything but the compiled index: the reader's files (reader/,
+# darkreader.json) too, or the reader has nothing to run and every reader
+# view measures as unthemed. less/ is only read, so it's shared.
+for f in "$DATA"/*; do
+  case ${f##*/} in less|index.json) ;; *) cp -r "$f" "$L/omaweb/" ;; esac
+done
+ln -s "$DATA/less" "$L/omaweb/less"
 XDG_DATA_HOME=$L OMAWEB_THEME_DIR=$LATTE OMAWEB_THEME_NAME=catppuccin-latte omaweb apply --no-fetch | tail -1
 
+if [ "$ONLY" != latte ]; then
 step "start dark"
 python3 tools/compare.py --all --jobs 4 --styles --fixed --out "$R/$TAG-dark" $SITES > "$R/$TAG-dark.log" 2>&1
+fi
+if [ "$ONLY" != dark ]; then
 step "start latte"
 XDG_DATA_HOME=$L python3 tools/compare.py --all --jobs 4 \
   --variants styles,styles+fixes,reader,reader+fixes,remap+fixes,omaweb \
   --index "$L/omaweb/index.json" --styles --fixed --out "$R/$TAG-latte" $SITES > "$R/$TAG-latte.log" 2>&1
+fi
 
 case $started in *syncthing*) systemctl --user stop syncthing ;; esac
 case $started in *invokeai*) pkill -f "omaweb-invokeai/.venv/bin/invokeai-web" ;; esac
