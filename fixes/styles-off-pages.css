@@ -8,6 +8,7 @@
 @match prefix http://127.0.0.1:9090/
 @match prefix http://localhost:9090/
 @match domain outlook.live.com
+@match regexp https://www[.]google[.]com/(?:intl/[^/]+/)?(?:chrome|photos)(?:[/?#].*)?
 @engine reader
 @styles off
 ==/OmaWebFix== */
@@ -21,4 +22,8 @@
    claims all of live.com, Outlook included, where it paints nothing; each
    opened mail is a new address, so it was tried again on every click and
    the reader went off and on (Outlook showed its own light colors for two
-   seconds). Dark Reader's engine paints these pages instead. */
+   seconds). The Google style themes Search and claims all of www.google.com,
+   Google's product pages too: on /chrome/ the headline stayed near-black on
+   the dark page, on /photos/about/ (where Google Photos sends you signed
+   out) the cards stayed white. Dark Reader's engine paints these pages
+   instead. */
