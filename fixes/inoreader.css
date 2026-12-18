@@ -7,3 +7,13 @@
 a.nav-link.prg-md { color: var(--omaweb-text) !important; }
 a.nav-link.prg-md:hover { color: var(--omaweb-accent) !important; }
 a.btn.btn-tertiary { color: var(--omaweb-accent) !important; }
+
+/* The landing pages hang a light photo on <body> behind the hero; the
+   style paints the theme's base under it, so on a dark theme the words
+   sit light-on-light. The base alone is the theme's own backdrop. */
+body:has(.inoreader-logo) { background-image: none !important; }
+/* Primary buttons take the accent: their words take the base on it. */
+body:has(.inoreader-logo) .btn-primary { color: var(--omaweb-base) !important; }
+/* The language menu and the small-screen menu button keep Inoreader's navy. */
+.header-btns .dropdown-toggle, .header-btns .navbar-toggler,
+.header-btns .landing-burger { color: var(--omaweb-text) !important; }
