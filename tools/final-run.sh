@@ -27,7 +27,15 @@ mkdir -p "$R"
 SITES=$(list runs/survey.txt runs/distros.txt runs/mine.txt | awk '!seen[$0]++')
 
 # Local apps with a Catppuccin style: their pages are only there while they run.
+# Whatever this run starts it stops on the way out, stopped early or not.
 started=""
+cleanup() {
+  case $started in *syncthing*) systemctl --user stop syncthing ;; esac
+  case $started in *invokeai*) pkill -f "omaweb-invokeai/.venv/bin/invokeai-web" ;; esac
+  started=""
+}
+trap cleanup EXIT
+trap 'exit 130' INT TERM HUP
 if systemctl --user cat syncthing.service >/dev/null 2>&1 && ! systemctl --user is-active -q syncthing; then
   systemctl --user start syncthing && started="$started syncthing"
 fi
@@ -62,6 +70,5 @@ XDG_DATA_HOME=$L python3 tools/compare.py --all --jobs 4 \
   --index "$L/omaweb/index.json" --styles --fixed --out "$R/$TAG-latte" $SITES > "$R/$TAG-latte.log" 2>&1
 fi
 
-case $started in *syncthing*) systemctl --user stop syncthing ;; esac
-case $started in *invokeai*) pkill -f "omaweb-invokeai/.venv/bin/invokeai-web" ;; esac
+cleanup
 step done
