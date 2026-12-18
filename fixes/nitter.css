@@ -1,0 +1,9 @@
+/* ==OmaWebFix==
+@name Nitter notice page
+@match url https://nitter.net/
+@engine styles
+==/OmaWebFix== */
+/* nitter.net's front page is now a plain notice in a near-black <main>
+   that the Catppuccin style doesn't know; on a light theme its words
+   (theme text) sit dark on dark. The box takes the theme's mantle. */
+main { background-color: var(--omaweb-mantle) !important; }
