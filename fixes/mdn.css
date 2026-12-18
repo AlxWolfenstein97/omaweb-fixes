@@ -1,0 +1,12 @@
+/* ==OmaWebFix==
+@name MDN baseline pill
+@match domain developer.mozilla.org
+@engine styles
+==/OmaWebFix== */
+/* Catppuccin's MDN style colors the "newly available" pill (blue, base text)
+   but not the "widely available" one, which keeps MDN's own dark green text
+   on dark green, unreadable in light themes. The same pattern, in green. */
+.baseline-indicator.high {
+  --baseline-pill-bg: var(--omaweb-green) !important;
+  --baseline-pill-color: var(--omaweb-base) !important;
+}
