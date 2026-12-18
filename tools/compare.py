@@ -140,7 +140,15 @@ def fixed_sites() -> list[str]:
     for path in sorted((ROOT / "fixes").glob("*.css")):
         head = path.read_text(encoding="utf-8").split("==/OmaWebFix==")[0]
         for kind, value in re.findall(r"@match\s+(domain|url|prefix)\s+(\S+)", head):
-            site = value if kind == "domain" else re.sub(r"^https?://", "", value).rstrip("/")
+            if kind == "domain":
+                site = value
+            elif value.startswith("http://"):
+                # A local app (InvokeAI on 127.0.0.1:9090) speaks only http:
+                # a bare address would be tried over https and fail. Its
+                # localhost twin is the same app.
+                site = re.sub(r"^http://localhost\b", "http://127.0.0.1", value).rstrip("/") + "/"
+            else:
+                site = re.sub(r"^https://", "", value).rstrip("/")
             if site not in sites:
                 sites.append(site)
     return sites
