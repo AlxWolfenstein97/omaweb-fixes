@@ -40,6 +40,12 @@ const PAGES = JSON.parse(readFileSync(join(ROOT, "audit/pages.json"), "utf8"));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const index = JSON.parse(readFileSync(INDEX, "utf8"));
+// A build from a theme switch compiles its styles only as pages ask (the
+// native host does it); these views read the files directly.
+if (existsSync(join(index.cssRoot || "", ".lazy"))) {
+  console.error("audit: this build compiles styles as pages ask; run `omaweb apply --no-fetch` first");
+  process.exit(2);
+}
 const roles = index.theme.roles;
 const want = process.argv.slice(2);
 // The roles as the host hands them to a fix, with each role's icon filter

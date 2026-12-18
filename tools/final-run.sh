@@ -60,6 +60,9 @@ ln -s "$DATA/less" "$L/omaweb/less"
 XDG_DATA_HOME=$L OMAWEB_THEME_DIR=$LATTE OMAWEB_THEME_NAME=catppuccin-latte omaweb apply --no-fetch | tail -1
 
 if [ "$ONLY" != latte ]; then
+# A theme switch builds lazily (styles compile as pages ask, in the native
+# host); the views here read the style files directly, so build them all.
+omaweb apply --no-fetch | tail -1
 step "start dark"
 python3 tools/compare.py --all --jobs 4 --styles --fixed --out "$R/$TAG-dark" $SITES > "$R/$TAG-dark.log" 2>&1
 fi
