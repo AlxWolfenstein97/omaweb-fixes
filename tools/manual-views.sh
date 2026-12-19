@@ -6,6 +6,7 @@
 #
 #   tools/manual-views.sh dark          # the sites without "# vpn"
 #   tools/manual-views.sh latte --vpn   # only the "# vpn" ones
+#   ONLY='pcpartpicker|192.168' tools/manual-views.sh latte   # only sites matching ONLY
 #
 # The browser window must stay in view and in front while it runs: each page
 # opens as a new tab, is shot with grim, and closed with Ctrl+W. Sheets of
@@ -22,6 +23,7 @@ trap 'exit 130' INT TERM HUP
 font=$(fc-list | grep -i -m1 'DejaVuSans.ttf\|NotoSans-Regular' | cut -d: -f1)
 active() { hyprctl activewindow -j | python3 -c 'import json,sys;c=json.load(sys.stdin);print(c.get("class") or "-", "%d,%d %dx%d" % (c["at"][0], c["at"][1]+90, c["size"][0], c["size"][1]-90))'; }
 grep -v '^\s*#' runs/manual.txt | grep -v '^\s*$' | while read -r url rest; do
+  [ -n "${ONLY:-}" ] && ! [[ $url =~ $ONLY ]] && continue
   if [ "$vpn" = --vpn ]; then [[ $rest == *vpn* ]] || continue; else [[ $rest == *vpn* ]] && continue; fi
   omarchy launch browser "$url" >/dev/null 2>&1; sleep 7
   read -r cls geo <<<"$(active)"
@@ -39,6 +41,9 @@ grep -v '^\s*#' runs/manual.txt | grep -v '^\s*$' | while read -r url rest; do
     esac
     sleep 5; grim -g "$geo" -s 0.5 "$out/$name/$v.png"
   done
+  # Further down, as the full run's scroll shots: two pages, in OmaWeb's view.
+  wtype -k Next; wtype -k Next; sleep 3; grim -g "$geo" -s 0.5 "$out/$name/lower.png"
+  views="$views lower"
   (cd "$out/$name" && montage -font "$font" -label '%t' -pointsize 22 $(printf '%s.png ' $views) -tile x1 -geometry 420x+4+4 "../$name.png" 2>/dev/null)
   echo "$out/$name.png"
   [ "$(active | cut -d' ' -f1)" = "$cls" ] && wtype -M ctrl w -m ctrl
