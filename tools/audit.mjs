@@ -21,7 +21,7 @@
 // Writes reports/<date>/<style>.png and reports/<date>/report.json; the
 // history of reports is how breakage shows up over time.
 
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync, rmSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, dirname } from "node:path";
@@ -104,11 +104,18 @@ if (WEB) {
   if (process.env.AUDIT_HOST) manifest.path = process.env.AUDIT_HOST;
   writeFileSync(join(profile, "NativeMessagingHosts", "io.github.alxwolfenstein97.omaweb.json"), JSON.stringify(manifest));
 }
+// The rule is a runtime one, gone whenever Hyprland reloads its config (a
+// theme switch does), so it goes in again before every window.
+if (HEADED) {
+  try {
+    execFileSync("hyprctl", ["eval", 'hl.window_rule({ name = "omaweb-audit", match = { class = "^omaweb-audit$" }, workspace = "9 silent", render_unfocused = true })'], { stdio: "ignore", timeout: 3000 });
+  } catch {}
+}
 const chrome = spawn(BROWSER, [
   ...(HEADED ? ["--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding",
                 "--disable-background-timer-throttling", "--new-window",
                 // Its own window class, for a rule that keeps the windows on one
-                // workspace: Omarchy's omaweb-audit rule, workspace 9 silent.
+                // workspace: the omaweb-audit rule above, workspace 9 silent.
                 "--class=omaweb-audit",
                 // A visible Chrome's bubbles and prompts (translate, notifications,
                 // permissions, popups, crash restore) wait for a person.
