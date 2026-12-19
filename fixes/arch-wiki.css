@@ -1,0 +1,11 @@
+/* ==OmaWebFix==
+@name ArchWiki
+@match domain wiki.archlinux.org
+@engine styles
+==/OmaWebFix== */
+/* The Catppuccin style colors the Related articles title's text but not the
+   wiki's own #333 bar behind it: dark on dark in light themes. */
+.archwiki-template-meta-related-articles > p {
+  background-color: var(--omaweb-surface1) !important;
+  color: var(--omaweb-text) !important;
+}
