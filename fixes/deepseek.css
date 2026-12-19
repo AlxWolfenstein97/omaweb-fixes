@@ -8,3 +8,8 @@
    accent. Base text, as Catppuccin's styles put text on the accent. Checked
    on the sign-in page only. */
 .ds-button--primary.ds-button--filled { color: var(--omaweb-base) !important; }
+
+/* The sign-in fields: the style points them at DeepSeek's fixed near-black
+   (--dsw-static-neutral-900) in every flavor, so Latte's dark text went on
+   black. surface0, as the style gives the chat box. */
+[class*="ds-auth-form"] .ds-input { --dsw-specific-login-input: var(--omaweb-surface0) !important; }
