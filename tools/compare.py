@@ -309,21 +309,8 @@ def own_scope() -> None:
                               sys.executable, *sys.argv])
 
 
-def headed_rule() -> None:
-    """AUDIT_HEADED windows (class omaweb-audit) open on workspace 9 without
-    taking the screen, and keep drawing while it isn't shown: Hyprland stops
-    asking a hidden window for frames, and a screenshot then stalls. A
-    runtime rule, gone on the next reload: audit.mjs puts it in again before
-    every window."""
-    if not os.environ.get("AUDIT_HEADED") or not shutil.which("hyprctl"):
-        return
-    subprocess.run(["hyprctl", "eval", 'hl.window_rule({ name = "omaweb-audit", match = { class = "^omaweb-audit$" }, '
-                    'workspace = "9 silent", render_unfocused = true })'], capture_output=True)
-
-
 def main() -> int:
     own_scope()
-    headed_rule()
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("sites", nargs="*")
     p.add_argument("--fixed", action="store_true", help="every site a fix names")
