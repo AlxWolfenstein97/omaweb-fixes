@@ -1,0 +1,23 @@
+/* ==OmaWebFix==
+@name QR codes
+@match regexp https?://.*
+@engine reader
+==/OmaWebFix== */
+/* A login QR drawn as an SVG with black and white fills (Discord's, and the
+   common QR libraries') gets its fills darkened like any other color, and
+   comes out dark on dark: a phone can't read it. Scanners want dark modules
+   on a light quiet zone, so a QR keeps its own black and white. */
+
+[class*="qrcode" i]:has(> svg), [class*="qr-code" i]:has(> svg) {
+  background-color: #ffffff !important;
+}
+:is([class*="qrcode" i], [class*="qr-code" i]) svg [fill="#ffffff" i],
+:is([class*="qrcode" i], [class*="qr-code" i]) svg [fill="#fff" i],
+:is([class*="qrcode" i], [class*="qr-code" i]) svg [fill="white" i] {
+  fill: #ffffff !important;
+}
+:is([class*="qrcode" i], [class*="qr-code" i]) svg [fill="#000000"],
+:is([class*="qrcode" i], [class*="qr-code" i]) svg [fill="#000"],
+:is([class*="qrcode" i], [class*="qr-code" i]) svg [fill="black" i] {
+  fill: #000000 !important;
+}

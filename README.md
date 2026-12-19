@@ -166,7 +166,8 @@ and stop at the first that fits:
    site at once (Dark Reader skipping `light-dark()` with hex colors, a style
    for a browser add-on holding Dark Reader back). Those go to OmaWeb itself.
 2. **A pattern.** One fix for a shared tool covers every site using it: a
-   consent banner vendor, Google's Material buttons.
+   consent banner vendor, Google's Material buttons, QR codes kept black on
+   white so a phone can read them.
 3. **The engine choice for a site.** A header line, no CSS: `@engine reader`
    with `@styles off`, `@reader on` or `@reader off`, `@remap on` or `@remap off`.
 4. **A few selectors** for one thing that's actually wrong, in the theme's
