@@ -8,3 +8,4 @@ reports/**/*.png
 reports/**/suggest/
 reports/compare/
 reports/*/web/
+reports/manual/

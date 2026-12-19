@@ -1,0 +1,27 @@
+# Sites the full run can't see as you do: behind a login, a bot check, a VPN
+# or your router's password. tools/manual-views.sh walks them in your own
+# browser, logged in, after you've clicked through any check. Not read by
+# tools/final-run.sh. A line ending in "# vpn" waits for --vpn.
+https://mail.google.com
+https://voice.google.com
+https://chatgpt.com
+https://claude.ai
+https://web.whatsapp.com
+https://discord.com/channels/@me
+https://suno.com/create
+https://www.youtube.com
+https://outlook.live.com/mail/
+https://github.com
+https://store.steampowered.com
+https://steamcommunity.com
+https://x.com
+https://chat.deepseek.com
+https://pcpartpicker.com
+https://www.doomworld.com
+https://metroidconstruction.com
+https://forum.metroidconstruction.com
+http://192.168.1.1/cgi-bin/luci/
+https://www.hulu.com # vpn
+https://www.homedepot.com # vpn
+https://www.lowes.com # vpn
+https://www.zillow.com # vpn

@@ -1,0 +1,45 @@
+#!/bin/bash
+# The hand-checked half of a run: each site in runs/manual.txt opened in your
+# own browser (logged in, past its bot check) and shot in every view the full
+# run has, by switching OmaWeb's engines, then laid side by side in one sheet
+# per site under reports/manual/<tag>/. Run it once per theme.
+#
+#   tools/manual-views.sh dark          # the sites without "# vpn"
+#   tools/manual-views.sh latte --vpn   # only the "# vpn" ones
+#
+# The browser window must stay in view and in front while it runs: each page
+# opens as a new tab, is shot with grim, and closed with Ctrl+W. Sheets of
+# logged-in pages can show your account; they stay out of git. Engines are put
+# back to OmaWeb's defaults at the end, stopped early or not.
+set -u
+cd "$(dirname "$0")/.."
+tag=${1:?usage: tools/manual-views.sh TAG [--vpn]}; vpn=${2:-}
+out=reports/manual/$tag; mkdir -p "$out"
+ow() { python3 ~/.config/omarchy/plugins/io.github.alxwolfenstein97.omaweb/bin/omaweb "$@" >/dev/null 2>&1; }
+eng() { ow engine styles "$1"; ow engine reader "$2"; ow engine remap "$3"; ow engine fixes "$4"; }
+trap 'eng on auto auto on' EXIT
+trap 'exit 130' INT TERM HUP
+font=$(fc-list | grep -i -m1 'DejaVuSans.ttf\|NotoSans-Regular' | cut -d: -f1)
+active() { hyprctl activewindow -j | python3 -c 'import json,sys;c=json.load(sys.stdin);print(c.get("class") or "-", "%d,%d %dx%d" % (c["at"][0], c["at"][1]+90, c["size"][0], c["size"][1]-90))'; }
+grep -v '^\s*#' runs/manual.txt | grep -v '^\s*$' | while read -r url rest; do
+  if [ "$vpn" = --vpn ]; then [[ $rest == *vpn* ]] || continue; else [[ $rest == *vpn* ]] && continue; fi
+  omarchy launch browser "$url" >/dev/null 2>&1; sleep 7
+  read -r cls geo <<<"$(active)"
+  case $cls in *chrome*|*chromium*|*brave*|*edge*|*vivaldi*) ;; *) echo "manual-views: the browser isn't in front, stopping"; exit 1 ;; esac
+  name=$(echo "$url" | sed -E 's#^https?://##; s#/$##; s#[/?=&@]#_#g')
+  mkdir -p "$out/$name"
+  views="site reader reader+fixes remap+fixes omaweb"
+  python3 ~/.config/omarchy/plugins/io.github.alxwolfenstein97.omaweb/bin/omaweb match "$url" 2>/dev/null \
+    | grep -v -i shinigami | grep -qi catppuccin && views="site styles styles+fixes reader reader+fixes remap+fixes omaweb"
+  for v in $views; do
+    case $v in
+      site) eng off off off off ;; styles) eng on off off off ;; styles+fixes) eng on off off on ;;
+      reader) eng off on off off ;; reader+fixes) eng off on off on ;; remap+fixes) eng off off on on ;;
+      omaweb) eng on auto auto on ;;
+    esac
+    sleep 5; grim -g "$geo" -s 0.5 "$out/$name/$v.png"
+  done
+  (cd "$out/$name" && montage -font "$font" -label '%t' -pointsize 22 $(printf '%s.png ' $views) -tile x1 -geometry 420x+4+4 "../$name.png" 2>/dev/null)
+  echo "$out/$name.png"
+  [ "$(active | cut -d' ' -f1)" = "$cls" ] && wtype -M ctrl w -m ctrl
+done
