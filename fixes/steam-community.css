@@ -1,0 +1,8 @@
+/* ==OmaWebFix==
+@name Steam Community
+@match domain steamcommunity.com
+@engine reader
+==/OmaWebFix== */
+/* A hub's game art fills the page behind its text. Valve's text is light on
+   it; a light theme turns the text dark on the same dark art. */
+html[data-darkreader-scheme="dimmed"] .apphub_background { background-image: none !important; }
