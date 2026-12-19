@@ -9,12 +9,12 @@ INVOKE=$HOME/.cache/omaweb-invokeai
 INVOKE_VERSION=7.0.0
 
 if ! command -v syncthing >/dev/null; then
-  echo "local-apps: installing Syncthing (sudo asks for your password)"
-  sudo pacman -S --needed --noconfirm syncthing
+  echo "local-apps: installing Syncthing"
+  omarchy pkg add syncthing
 fi
 
 if [ ! -x "$INVOKE/.venv/bin/invokeai-web" ]; then
-  command -v uv >/dev/null || { echo "local-apps: needs uv (sudo pacman -S uv)"; exit 1; }
+  command -v uv >/dev/null || { echo "local-apps: needs uv (omarchy pkg add uv)"; exit 1; }
   echo "local-apps: installing InvokeAI $INVOKE_VERSION into $INVOKE"
   mkdir -p "$INVOKE/root"
   uv venv --python 3.12 "$INVOKE/.venv"

@@ -31,9 +31,10 @@ SITES=$(list runs/survey.txt runs/distros.txt runs/mine.txt | awk '!seen[$0]++')
 # Local apps with a Catppuccin style: their pages are only there while they run.
 # Whatever this run starts it stops on the way out, stopped early or not.
 started=""
+invoke_pid=""
 cleanup() {
   case $started in *syncthing*) systemctl --user stop syncthing ;; esac
-  case $started in *invokeai*) pkill -f "omaweb-invokeai/.venv/bin/invokeai-web" ;; esac
+  case $started in *invokeai*) kill "$invoke_pid" 2>/dev/null ;; esac
   started=""
 }
 trap cleanup EXIT
@@ -44,6 +45,7 @@ fi
 INVOKE=$HOME/.cache/omaweb-invokeai
 if [ -x "$INVOKE/.venv/bin/invokeai-web" ] && ! curl -s -o /dev/null http://127.0.0.1:9090/; then
   (cd "$INVOKE" && exec .venv/bin/invokeai-web --root "$PWD/root" > run.log 2>&1) &
+  invoke_pid=$!
   started="$started invokeai"
   for _ in $(seq 60); do curl -s -o /dev/null http://127.0.0.1:9090/ && break; sleep 2; done
 fi
