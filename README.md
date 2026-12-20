@@ -10,6 +10,44 @@ most once a week after `omarchy update`, or right away with
 Fixes are data, not code: plain CSS that only recolors. They're kept apart
 from the plugin so a new fix never means a new plugin release.
 
+## What's in here
+
+OmaWeb paints a page one of three ways: a Catppuccin style (written by hand
+for that site), the remap (the site's own color variables pointed at your
+theme), or Dark Reader's engine (everything else). Each way gets a few
+things wrong somewhere, and a fix is the small patch for one of them. Every
+fix colors with your theme's roles (base, text, accent and the rest), never
+fixed colors, so one fix works in every theme, light or dark.
+
+- **Gaps in a Catppuccin style.** A site redesigns and the style misses a
+  part: YouTube's new color names, Gmail's new white panels, Bing's search
+  box on its newer home page.
+  The fix covers that part until Catppuccin catches up.
+- **Nudges for Dark Reader's engine.** It guesses colors without knowing
+  the site: Google's Material buttons, Microsoft's sliders, QR codes it
+  would turn dark (they stay black on white so your phone can read them).
+- **Which engine a site gets.** Some fixes are only a header: a page a
+  style claims but wasn't written for goes to Dark Reader's engine (Quizlet's
+  front page, Outlook), a site the remap does better gets the remap (your
+  router's LuCI), a site that ships its own themes is left as it is
+  (omarchy.org).
+- **Cookie banners** from the common vendors (OneTrust, Cookiebot and the
+  like) and Microsoft's own, which paint white panels over a themed page.
+- **Google Docs**, whose page is drawn on a canvas no stylesheet reaches:
+  its fix turns on OmaWeb's canvas recoloring.
+
+**Why YouTube is rebuilt every day:** YouTube names its colors with
+scrambled codes (`--t3e41d7b17b187f69`) that change when it ships a new
+build, and the Catppuccin style can't keep up with that. So that fix isn't
+written by hand: a daily job reads YouTube's live stylesheet, maps each
+color onto your theme's roles, and commits only when YouTube changed. A
+reshuffle on their side is followed within a day. TabNews works the same
+way; ChatGPT too, rebuilt by hand because its stylesheet only shows up in a
+real browser.
+
+<details>
+<summary><strong>How it works</strong> (writing a fix, the checks, the test runs)</summary>
+
 ## How a fix looks
 
 ```css
@@ -26,38 +64,29 @@ html[dark] {
 - **`@match`** works like Stylus and the Catppuccin styles: `domain`,
   `prefix`, `url` or `regexp`, one per line, as many as needed.
 - **`@engine`** says which pages the fix belongs to: `styles` (pages a
-  Catppuccin style paints, and from OmaWeb 1.4.2 pages the remap paints),
-  `remap` (remapped pages only, OmaWeb 1.4.2 and later), `reader` (pages
-  under Dark Reader's engine) or `any`.
-- **`@remap on`** (OmaWeb 1.5 and later) picks the matched sites for the
-  remap, OmaWeb's recoloring of a site's own color variables; everywhere
-  else without a style gets Dark Reader's engine. Only for sites where the
-  audit measured the remap better. **`@remap off`** (1.4.3 and later) keeps
-  the remap off them even where it's switched on everywhere. **`@styles off`**
-  (1.5.3 and later) keeps the Catppuccin styles off the matched pages, for a
-  page a style claims but wasn't written for (a company site on a domain
-  whose style themes the app). Such a fix can be a header and nothing else.
-  **`@reader on`** (1.6.1 and later) hands the matched pages to Dark
-  Reader's engine while that engine is on, for a site whose style paints
-  only part of it (Gmail's leaves an opened mail white); with the reader
-  off, and on older versions, the style stays. **`@reader off`** (1.7.13 and later) keeps
-  Dark Reader's engine and the remap off the matched pages, as a site the
-  user keeps unthemed: for a site that ships its own themes and draws them
-  as meant (omarchy.org). Older versions refuse such a fix and paint the
-  site as before. Fixes can also paint from **`--omaweb-light-*`** and **`--omaweb-dark-*`**
-(1.5.7 and later): the theme in its own mode, and a twin OmaWeb makes from it
-in the other, for a site the user set to the opposite mode. Give the plain
-role as the fallback: `var(--omaweb-light-base, var(--omaweb-base))`.
+  Catppuccin style or the remap paints), `remap` (remapped pages only),
+  `reader` (pages under Dark Reader's engine) or `any`.
+- **The engine choice** for the matched pages, as header lines:
+  **`@remap on`** picks them for the remap (only where the audit measured it
+  better), **`@remap off`** keeps the remap off them; **`@styles off`** keeps
+  the Catppuccin styles off a page a style claims but wasn't written for
+  (such a fix can be a header and nothing else); **`@reader on`** hands
+  them to Dark Reader's engine while it's on, for a site whose style paints
+  only part of it (Gmail's leaves an opened mail white); **`@reader off`**
+  keeps Dark Reader's engine and the remap off, for a site that ships its
+  own themes and draws them as meant (omarchy.org); **`@canvas on`**
+  recolors what the page draws on 2D canvases (Google Docs).
 - **Colors are roles, never values.** `var(--omaweb-base)`,
   `var(--omaweb-surface0)`, `var(--omaweb-text)`, `var(--omaweb-accent)` and
   the rest of Catppuccin's 26 names. OmaWeb fills them in from the current
-  Omarchy theme, so one fix works in every theme, light or dark. `accent` is
-  the theme's accent (Catppuccin's `mauve` slot in OmaWeb).
-- **An icon that's a picture** can't take a color, only a filter. From
-  OmaWeb 1.6.1 every role also comes as a filter that paints an icon in that
-  color, the way Catppuccin's styles do it:
-  `filter: var(--omaweb-crust-filter, none)`. Give `none` (or the filter the
-  icon had) as the fallback for older versions.
+  Omarchy theme. `accent` is the theme's accent (Catppuccin's `mauve` slot
+  in OmaWeb). **`--omaweb-light-*`** and **`--omaweb-dark-*`** are the theme
+  in its own mode and a twin OmaWeb makes from it in the other, for a site
+  the user set to the opposite mode; give the plain role as the fallback:
+  `var(--omaweb-light-base, var(--omaweb-base))`.
+- **An icon that's a picture** can't take a color, only a filter. Every role
+  also comes as a filter that paints an icon in that color, the way
+  Catppuccin's styles do it: `filter: var(--omaweb-crust-filter, none)`.
 
 ## Generated fixes
 
@@ -194,6 +223,8 @@ with `python3 tools/check.py` before pushing. Issues and pull requests are
 welcome, including fixes that belong upstream in
 [catppuccin/userstyles](https://github.com/catppuccin/userstyles): they can
 live here until upstream has them.
+
+</details>
 
 ## License
 
