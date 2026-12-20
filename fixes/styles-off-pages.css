@@ -8,6 +8,7 @@
 @match prefix http://127.0.0.1:9090/
 @match prefix http://localhost:9090/
 @match domain outlook.live.com
+@match url https://quizlet.com/
 @match regexp https://www[.]google[.]com/(?:intl/[^/]+/)?(?:chrome|photos)(?:[/?#].*)?
 @engine reader
 @styles off
@@ -25,5 +26,6 @@
    seconds). The Google style themes Search and claims all of www.google.com,
    Google's product pages too: on /chrome/ the headline stayed near-black on
    the dark page, on /photos/about/ (where Google Photos sends you signed
-   out) the cards stayed white. Dark Reader's engine paints these pages
-   instead. */
+   out) the cards stayed white. Quizlet's style themes the study pages; its
+   front page stayed light around a dark header. Dark Reader's engine paints
+   these pages instead. */
