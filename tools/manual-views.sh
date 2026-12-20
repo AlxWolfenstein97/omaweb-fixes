@@ -26,6 +26,8 @@ grep -v '^\s*#' runs/manual.txt | grep -v '^\s*$' | while read -r url rest; do
   [ -n "${ONLY:-}" ] && ! [[ $url =~ $ONLY ]] && continue
   if [ "$vpn" = --vpn ]; then [[ $rest == *vpn* ]] || continue; else [[ $rest == *vpn* ]] && continue; fi
   omarchy launch browser "$url" >/dev/null 2>&1; sleep 7
+  # Escape closes a sign-in prompt (Google's) laid over the page.
+  wtype -k Escape; sleep 1
   read -r cls geo <<<"$(active)"
   case $cls in *chrome*|*chromium*|*brave*|*edge*|*vivaldi*) ;; *) echo "manual-views: the browser isn't in front, stopping"; exit 1 ;; esac
   name=$(echo "$url" | sed -E 's#^https?://##; s#/$##; s#[/?=&@]#_#g')
@@ -42,8 +44,10 @@ grep -v '^\s*#' runs/manual.txt | grep -v '^\s*$' | while read -r url rest; do
     sleep 5; grim -g "$geo" -s 0.5 "$out/$name/$v.png"
   done
   # Further down, as the full run's scroll shots: two pages, in OmaWeb's view.
-  wtype -k Next; wtype -k Next; sleep 3; grim -g "$geo" -s 0.5 "$out/$name/lower.png"
-  views="$views lower"
+  if [[ $rest != *noscroll* ]]; then
+    wtype -k Next; wtype -k Next; sleep 3; grim -g "$geo" -s 0.5 "$out/$name/lower.png"
+    views="$views lower"
+  fi
   (cd "$out/$name" && montage -font "$font" -label '%t' -pointsize 22 $(printf '%s.png ' $views) -tile x1 -geometry 420x+4+4 "../$name.png" 2>/dev/null)
   echo "$out/$name.png"
   [ "$(active | cut -d' ' -f1)" = "$cls" ] && wtype -M ctrl w -m ctrl

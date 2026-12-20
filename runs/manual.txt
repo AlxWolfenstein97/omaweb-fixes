@@ -1,7 +1,8 @@
 # Sites the full run can't see as you do: behind a login, a bot check, a VPN
 # or your router's password. tools/manual-views.sh walks them in your own
 # browser, logged in, after you've clicked through any check. Not read by
-# tools/final-run.sh. A line ending in "# vpn" waits for --vpn.
+# tools/final-run.sh. A line ending in "# vpn" waits for --vpn; "# noscroll"
+# skips the lower shot (Page Down in a mail app opens a mail).
 https://mail.google.com
 https://voice.google.com
 https://chatgpt.com
@@ -10,7 +11,7 @@ https://web.whatsapp.com
 https://discord.com/channels/@me
 https://suno.com/create
 https://www.youtube.com
-https://outlook.live.com/mail/
+https://outlook.live.com/mail/ # noscroll
 https://github.com
 https://store.steampowered.com
 https://steamcommunity.com
