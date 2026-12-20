@@ -36,14 +36,15 @@ fixed colors, so one fix works in every theme, light or dark.
 - **Google Docs**, whose page is drawn on a canvas no stylesheet reaches:
   its fix turns on OmaWeb's canvas recoloring.
 
-**Why YouTube is rebuilt every day:** YouTube names its colors with
-scrambled codes (`--t3e41d7b17b187f69`) that change when it ships a new
-build, and the Catppuccin style can't keep up with that. So that fix isn't
-written by hand: a daily job reads YouTube's live stylesheet, maps each
-color onto your theme's roles, and commits only when YouTube changed. A
-reshuffle on their side is followed within a day. TabNews works the same
-way; ChatGPT too, rebuilt by hand because its stylesheet only shows up in a
-real browser.
+**Why some fixes are rebuilt every day:** a few sites name their colors
+with scrambled codes (`--t3e41d7b17b187f69`) that change with every new
+build, faster than any hand-written style can follow. Those fixes aren't
+written by hand: a daily job downloads the site's live stylesheet, places
+each color on your theme's roles by Catppuccin's rules (grays by where they
+sit between the page and its text, colors by hue), and commits only when
+the site changed. A reshuffle on their side is followed within a day. The
+sites are the recipes in `sites/`; one whose stylesheet only shows up in a
+real browser is marked `"manual"` and rebuilt by hand.
 
 <details>
 <summary><strong>How it works</strong> (writing a fix, the checks, the test runs)</summary>
