@@ -79,8 +79,9 @@ html[dark] {
   recolors what the page draws on 2D canvases (Google Docs).
 - **Colors are roles, never values.** `var(--omaweb-base)`,
   `var(--omaweb-surface0)`, `var(--omaweb-text)`, `var(--omaweb-accent)` and
-  the rest of Catppuccin's 26 names. OmaWeb fills them in from the current
-  Omarchy theme. `accent` is the theme's accent (Catppuccin's `mauve` slot
+  the rest of Catppuccin's 26 names. An Omarchy theme names fewer colors
+  (background, text, accent and its 16 terminal colors): OmaWeb maps those
+  across and blends the rest from them. `accent` is the theme's accent (Catppuccin's `mauve` slot
   in OmaWeb). **`--omaweb-light-*`** and **`--omaweb-dark-*`** are the theme
   in its own mode and a twin OmaWeb makes from it in the other, for a site
   the user set to the opposite mode; give the plain role as the fallback:
