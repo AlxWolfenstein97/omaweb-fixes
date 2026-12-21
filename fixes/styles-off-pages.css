@@ -9,6 +9,8 @@
 @match prefix http://localhost:9090/
 @match domain outlook.live.com
 @match url https://quizlet.com/
+@match url https://www.amplenote.com/
+@match url https://amplenote.com/
 @match regexp https://www[.]google[.]com/(?:intl/[^/]+/)?(?:chrome|photos)(?:[/?#].*)?
 @engine reader
 @styles off
@@ -27,5 +29,6 @@
    Google's product pages too: on /chrome/ the headline stayed near-black on
    the dark page, on /photos/about/ (where Google Photos sends you signed
    out) the cards stayed white. Quizlet's style themes the study pages; its
-   front page stayed light around a dark header. Dark Reader's engine paints
+   front page stayed light around a dark header. Amplenote's style themes the notes
+   app; its newer front page stayed light. Dark Reader's engine paints
    these pages instead. */
