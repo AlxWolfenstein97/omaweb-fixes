@@ -449,3 +449,14 @@ n-tv.de
 heytapmobi.com
 porkbun.com
 max.ru
+# Added 2026-12-21 (survey_diff, Tranco LGNZ4)
+browserleaks.org
+mogujie.com
+nintendo.com
+threema.ch
+rutube.ru
+health.mil
+clerk.com
+warnerbros.com
+safety.google
+kahoot.it

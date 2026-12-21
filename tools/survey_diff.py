@@ -9,7 +9,8 @@ runs/tranco.txt keeps that list. This fetches today's list and reports:
   (variables, fixed, mixed, no-css) and which CSS family it uses, or that it
   has no front page (unreachable) or shows a bot check (blocked).
 * dropped sites: tracked in runs/survey.txt or runs/blocked.txt, but no
-  longer in today's top 1000.
+  longer in today's top 1000. Reported once; they stay tracked unless we
+  drop them by hand.
 
 Nothing changes by itself: we decide what to add to runs/survey.txt (or
 runs/blocked.txt) and what to drop, then refresh the baseline:
@@ -69,7 +70,7 @@ def main() -> int:
     tracked = set(sites(RUNS / "survey.txt")) | set(sites(RUNS / "blocked.txt"))
     list_id, today = todays_list(args.top)
     entered = [s for s in today if s not in baseline]
-    dropped = sorted(tracked - set(today))
+    dropped = sorted((tracked & baseline) - set(today))  # once: --update forgets them
     with cf.ThreadPoolExecutor(6) as pool:
         checked = list(pool.map(survey, entered))
     news = [r for r in checked if r["kind"] != "unreachable"]
