@@ -1,0 +1,30 @@
+name: survey
+
+# Monthly, on Patch Tuesday: has the popular-sites list (Tranco top 1000)
+# moved since the survey? New sites with a front page, or tracked sites that
+# dropped out, fail the run, so it shows here and in GitHub's mail. Then:
+# decide what to add to or drop from runs/, refresh the baseline with
+# tools/survey_diff.py --update, commit.
+on:
+  schedule:
+    - cron: "31 16 * * 2"   # Tuesdays 8 AM Pacific (9 AM in summer); the step below keeps the second one
+  workflow_dispatch:
+
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Second Tuesday only
+        id: day
+        run: |
+          day=$(date -u +%-d)
+          if [ "${{ github.event_name }}" = schedule ] && { [ "$day" -lt 8 ] || [ "$day" -gt 14 ]; }; then
+            echo "run=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v7
+        if: steps.day.outputs.run == 'yes'
+      - name: Compare with today's list
+        if: steps.day.outputs.run == 'yes'
+        run: python3 tools/survey_diff.py

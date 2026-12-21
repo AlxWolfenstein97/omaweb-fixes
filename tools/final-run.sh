@@ -7,7 +7,7 @@
 #   tools/final-run.sh mytag latte  # only one half: dark or latte
 #
 # Sites: the page each Catppuccin style is for, every site a fix names, and
-# runs/*.txt (survey, distros, and mine.txt when present). Each half runs on
+# runs/survey.txt, runs/distros.txt and runs/mine.txt when present. Each half runs on
 # its own copy of the installed OmaWeb, built for the stock theme in
 # reports/compare/dark-data and latte-data, so switching the desktop's theme
 # during the run changes nothing it measures. Don't update OmaWeb itself

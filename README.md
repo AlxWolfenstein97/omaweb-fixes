@@ -165,6 +165,12 @@ shots further down each page. It builds the Latte copy itself and starts
 Syncthing and the InvokeAI test copy for their local pages. About ten hours.
 `runs/blocked.txt` lists the survey sites a headless browser can't reach
 (bot checks, logins, regions); those get checked by hand.
+Once a month, on Patch Tuesday, a GitHub job runs `tools/survey_diff.py`:
+it compares today's top 1000 popular sites (Tranco) with the list the survey
+came from (`runs/tranco.txt`). New sites that have a front page, each with a
+quick note on how it keeps its colors, and tracked sites that dropped out
+fail the run, so GitHub mails it. Nothing gets added by itself: pick what to
+track in `runs/`, then `python3 tools/survey_diff.py --update` and commit.
 `tools/manual-views.sh <tag>` does that half in your own browser: each site
 in `runs/manual.txt` (logins, bot checks, your router; `--vpn` for the
 region-locked ones), shot in every view by switching OmaWeb's engines, plus
