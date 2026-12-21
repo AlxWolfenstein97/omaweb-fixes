@@ -7,7 +7,7 @@ name: survey
 # tools/survey_diff.py --update, commit.
 on:
   schedule:
-    - cron: "31 16 * * 2"   # Tuesdays 8 AM Pacific (9 AM in summer); the step below keeps the second one
+    - cron: "31 18 * * 2"   # Tuesdays 10 AM Pacific (11 AM in summer); the step below keeps the second one
   workflow_dispatch:
 
 jobs:
