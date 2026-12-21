@@ -167,8 +167,9 @@ Syncthing and the InvokeAI test copy for their local pages. About ten hours.
 (bot checks, logins, regions); those get checked by hand.
 `tools/manual-views.sh <tag>` does that half in your own browser: each site
 in `runs/manual.txt` (logins, bot checks, your router; `--vpn` for the
-region-locked ones), shot in every view by switching OmaWeb's engines, one
-sheet per site in `reports/manual/<tag>/`. Run it once per theme, after
+region-locked ones), shot in every view by switching OmaWeb's engines, plus
+one shot further down in what OmaWeb does (the run's other views are only
+references), one sheet per site in `reports/manual/<tag>/`. Run it once per theme, after
 clicking through any bot check, with the browser in front. On a new box, run
 `tools/local-apps.sh` once first: it installs Syncthing and a test copy of
 InvokeAI (CPU only, no models, about 3 GB) for those local pages.
