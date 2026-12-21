@@ -6,3 +6,13 @@
 /* A hub's game art fills the page behind its text. Valve's text is light on
    it; a light theme turns the text dark on the same dark art. */
 html[data-darkreader-scheme="dimmed"] .apphub_background { background-image: none !important; }
+
+/* Valve's green and blue buttons (Sign in, Join Steam, the cookie banner's
+   Accept All) keep their gradients while their labels take the theme's green
+   and blue: on a light theme the label met its own color and vanished. A
+   solid role with the page color as text reads in every theme. */
+.btn_green_white_innerfade { background: var(--omaweb-green) !important; }
+.btn_blue_steamui { background: var(--omaweb-blue) !important; }
+.btn_green_white_innerfade > span, .btn_blue_steamui > span { background: transparent !important; }
+.btn_green_white_innerfade, .btn_green_white_innerfade > span,
+.btn_blue_steamui, .btn_blue_steamui > span { color: var(--omaweb-base) !important; }
