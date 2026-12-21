@@ -8,7 +8,7 @@ on:
   pull_request:
   workflow_dispatch:
   schedule:
-    - cron: "17 4 * * *"
+    - cron: "17 16 * * *"   # daily, 8 AM Pacific (9 AM in summer)
 
 permissions:
   contents: write
@@ -17,7 +17,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check every fix
         run: python3 tools/check.py
 
@@ -26,7 +26,7 @@ jobs:
     needs: check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Regenerate
         run: python3 tools/regenerate.py
       - name: Check again
