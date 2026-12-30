@@ -37,7 +37,8 @@ active() { hyprctl activewindow -j | python3 -c 'import json,sys;c=json.load(sys
 # Ctrl+W there would close your tabs.
 ours() {
   local pid; pid=$(hyprctl activewindow -j | python3 -c 'import json,sys;print(json.load(sys.stdin).get("pid") or 0)')
-  tr '\0' '\n' <"/proc/$pid/cmdline" 2>/dev/null | grep -qxF -- "--user-data-dir=$PROFILE"
+  # Chrome's lock in the profile names the process that has it open: host-pid.
+  [[ $(readlink "$PROFILE/SingletonLock" 2>/dev/null) == *-"$pid" ]]
 }
 grep -v '^\s*#' runs/manual.txt | grep -v '^\s*$' | while read -r url rest; do
   [ -n "${ONLY:-}" ] && ! [[ $url =~ $ONLY ]] && continue
