@@ -8,6 +8,7 @@
     }
   ],
   "engine": "styles",
+  "manual": true,
   "source": {
     "page": "https://www.tabnews.com.br/",
     "stylesheet": "/_next/static/immutable/chunks/[A-Za-z0-9_-]+\\.css"

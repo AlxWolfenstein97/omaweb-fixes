@@ -44,7 +44,8 @@ each color on your theme's roles by Catppuccin's rules (grays by where they
 sit between the page and its text, colors by hue), and commits only when
 the site changed. A reshuffle on their side is followed within a day. The
 sites are the recipes in `sites/`; one whose stylesheet only shows up in a
-real browser is marked `"manual"` and rebuilt by hand.
+real browser is marked `"manual"` and rebuilt by hand, and so is one that refuses scripts
+(TabNews).
 
 <details>
 <summary><strong>How it works</strong> (writing a fix, the checks, the test runs)</summary>
@@ -113,7 +114,8 @@ are generated instead of hand-written:
 - a daily job reruns it and commits only when the site changed, so a
   reshuffle on the site's side is followed within a day;
 - a recipe marked `"manual"` names its stylesheets as read in a real
-  browser, for sites that serve scripts a different build (ChatGPT). The
+  browser, for sites that serve scripts a different build (ChatGPT) or refuse them
+  (TabNews). The
   daily job skips it; `python3 tools/regenerate.py chatgpt` rebuilds it, and
   the audit notices when it drifts.
 
@@ -171,12 +173,14 @@ came from (`runs/tranco.txt`). New sites that have a front page, each with a
 quick note on how it keeps its colors, and tracked sites that dropped out
 fail the run, so GitHub mails it. Nothing gets added by itself: pick what to
 track in `runs/`, then `python3 tools/survey_diff.py --update` and commit.
-`tools/manual-views.sh <tag>` does that half in your own browser: each site
+`tools/manual-views.sh <tag>` does that half in a Chrome profile of its
+own, apart from your everyday one and never synced: each site
 in `runs/manual.txt` (logins, bot checks, your router; `--vpn` for the
 region-locked ones), shot in every view by switching OmaWeb's engines, plus
 one shot further down in what OmaWeb does (the run's other views are only
-references), one sheet per site in `reports/manual/<tag>/`. Run it once per theme, after
-clicking through any bot check, with the browser in front. On a new box, run
+references), one sheet per site in `reports/manual/<tag>/`. Run
+`tools/manual-views.sh setup` first to log in and click through any bot check,
+then the script once per theme, with the browser in front. On a new box, run
 `tools/local-apps.sh` once first: it installs Syncthing and a test copy of
 InvokeAI (CPU only, no models, about 3 GB) for those local pages.
 
