@@ -14,8 +14,10 @@ before it's written.
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -25,6 +27,8 @@ import remap  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36"
+# The site turned the script away: not a change in its colors.
+BLOCKED = {401, 403, 429}
 
 
 def get(url: str) -> str:
@@ -86,6 +90,14 @@ def main(argv: list[str]) -> int:
     for recipe_id in ids:
         try:
             regenerate(recipe_id)
+        except urllib.error.HTTPError as exc:
+            if exc.code not in BLOCKED:
+                print(f"{recipe_id}: FAILED {exc}", file=sys.stderr)
+                failed += 1
+                continue
+            # The fix it has stays. A warning, so the run is red only for real trouble.
+            note = f"{recipe_id}: skipped, the site refused the request ({exc}); its fix stays as it is"
+            print(f"::warning::{note}" if os.environ.get("GITHUB_ACTIONS") else note)
         except Exception as exc:  # noqa: BLE001 - one site's trouble shouldn't stop the rest
             print(f"{recipe_id}: FAILED {exc}", file=sys.stderr)
             failed += 1
