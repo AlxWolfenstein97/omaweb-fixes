@@ -1,0 +1,19 @@
+/* ==OmaWebFix==
+@name consentmanager cookie box
+@match regexp https?://.*
+@engine reader
+==/OmaWebFix== */
+/* consentmanager.net's box (SourceForge and others), in a shadow root. Under the reader the
+   words on its buttons came out in the page's own background color: two
+   empty boxes until selected. A raised button in the theme's text, the same
+   for yes and no. */
+#cmpbox.cmpbox a.cmpboxbtn.cmpboxbtn {
+  background-color: var(--omaweb-surface0) !important;
+  border-color: var(--omaweb-overlay0) !important;
+}
+#cmpbox.cmpbox a.cmpboxbtn.cmpboxbtn, #cmpbox.cmpbox a.cmpboxbtn.cmpboxbtn span, #cmpbox.cmpbox a.cmpboxbtn.cmpboxbtn::before {
+  color: var(--omaweb-text) !important;
+}
+#cmpbox.cmpbox a.cmpboxbtn.cmpboxbtn:is(:hover, :focus-visible) {
+  background-color: var(--omaweb-surface1) !important;
+}

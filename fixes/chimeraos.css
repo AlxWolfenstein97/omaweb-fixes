@@ -1,0 +1,18 @@
+/* ==OmaWebFix==
+@name ChimeraOS buttons
+@match domain chimeraos.org
+@engine reader
+==/OmaWebFix== */
+/* Pale orange words on a dark red button: the reader turned the red into a
+   light pink and the words went with it. The accent with the base on it. */
+.button, .button i {
+  color: var(--omaweb-base) !important;
+}
+.button {
+  background-color: var(--omaweb-accent) !important;
+  border-color: var(--omaweb-accent) !important;
+}
+a:hover .button {
+  background-color: var(--omaweb-text) !important;
+  border-color: var(--omaweb-text) !important;
+}

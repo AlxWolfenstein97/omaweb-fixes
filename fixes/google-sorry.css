@@ -1,0 +1,8 @@
+/* ==OmaWebFix==
+@name Google's robot check
+@match regexp https?://(www[.])?google[.][a-z.]+/sorry/.*
+@engine styles
+==/OmaWebFix== */
+/* The Catppuccin style paints the page but not its words, which stayed
+   black: unreadable under a dark theme. */
+body, body div { color: var(--omaweb-text) !important; }
