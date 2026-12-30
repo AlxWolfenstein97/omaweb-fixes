@@ -30,3 +30,8 @@ mark.b6AQX {
 .Lrx7Fc.PnNbc { background-color: var(--omaweb-mantle) !important; }
 .Lrx7Fc.PnNbc button, .Lrx7Fc.PnNbc button * { color: var(--omaweb-subtext1) !important; }
 .Lrx7Fc.PnNbc button svg, .Lrx7Fc.PnNbc button svg *:not([fill="none"]) { fill: currentColor !important; }
+/* Hovered once, the rail swaps to another panel (.qEn1od) with a dark gray of
+   its own, and keeps it after the pointer leaves. */
+.qEn1od { --lhs-rail-background: var(--omaweb-mantle) !important; background-color: var(--omaweb-mantle) !important; color: var(--omaweb-text) !important; }
+.qEn1od button, .qEn1od button * { color: var(--omaweb-subtext1) !important; }
+.qEn1od button svg, .qEn1od button svg *:not([fill="none"]) { fill: currentColor !important; }
