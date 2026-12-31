@@ -211,14 +211,22 @@ html[dark] {
 }
 html, html body { background-color: var(--ytm-base) !important; }
 /* The wordmark is a picture, "Music" in white: turned over on a light page,
-   the red keeps its hue. Asked of the browser, which follows the theme. */
+   the red keeps its hue. Asked of the browser, which follows the theme, and
+   of the page: with OmaWeb set to keep each site's own mode it stays dark
+   under a light theme, and the wordmark stays white. */
 @media (prefers-color-scheme: light) {
-  ytmusic-logo img.logo { filter: invert(1) brightness(0.3) hue-rotate(180deg) saturate(4) !important; }
+  @container style(--ytm-base: var(--omaweb-base)) {
+    ytmusic-logo img.logo { filter: invert(1) brightness(0.3) hue-rotate(180deg) saturate(4) !important; }
+  }
 }
 /* The blue hint bubble is the accent now: its words take the background's color. */
 html yt-bubble-hint-renderer[style_="BUBBLE_HINT_STYLE_BLUE_TOOLTIP"] :is(#text, #details-text, yt-formatted-string) { color: var(--ytm-base) !important; }
 /* The newer build */
 html[color-version] {
+  /* The Catppuccin style colors every hint from the theme itself, too dark on
+     a page that kept its own dark mode. */
+  input.ytmusic-search-box { color: var(--ytm-text) !important; }
+  input.ytmusic-search-box::placeholder { color: var(--ytm-subtext0) !important; }
   .ytSpecButtonShapeNextCallToActionOverlay.ytSpecButtonShapeNextFocused { background-color: var(--ytm-base) !important; }
   .ytSpecButtonShapeNextOverlay.ytSpecButtonShapeNextFilled { color: var(--ytm-base) !important; }
   .ytSpecButtonShapeNextOverlay.ytSpecButtonShapeNextOutline { border-color: rgb(from var(--ytm-text) r g b / 0.3) !important; }
