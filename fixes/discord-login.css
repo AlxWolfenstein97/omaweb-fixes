@@ -1,0 +1,11 @@
+/* ==OmaWebFix==
+@name Discord login picture
+@match domain discord.com
+@engine reader
+==/OmaWebFix== */
+/* The reader dims a big picture that has a page's words on it. Discord's login
+   and register pages put theirs in a card of its own, so the art behind it can
+   keep its brightness. */
+img[class*="artwork"][data-omaweb-backdrop] {
+  filter: none !important;
+}
