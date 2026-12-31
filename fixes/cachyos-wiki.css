@@ -1,0 +1,14 @@
+/* ==OmaWebFix==
+@name CachyOS wiki buttons
+@match domain wiki.cachyos.org
+@engine reader
+==/OmaWebFix== */
+/* "Getting Started" is a filled button whose text color the site sets once
+   more on hover, in a rule of its own without the fill: the reader took that
+   for text on the page and made it pale on pale. The arrow was pale all along. */
+.sl-link-button.primary, .sl-link-button.primary:hover {
+  color: var(--omaweb-base) !important;
+}
+.sl-link-button.primary svg {
+  color: inherit !important;
+}
